@@ -15,4 +15,4 @@
 - The blur component-ablation proxy is mixed: full NAVIA improves over no-component ToMe at `r=8`, but not at `r=4`, so this does not justify a `secondary_claims` milestone.
 
 ## Stop Justification
-- Stopped at `core_claim_plus` with a validated, reusable environment. Pushing higher would require acquiring and running the full paper OOD benchmark suite, and the scaled component-ablation proxy does not consistently reproduce the secondary ablation claim.
+- Completed at milestone `core_claim_plus`.
