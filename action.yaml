@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Stable hash-bucket artifact split; 175 train and 175 test metric values. Train/test primary gaps are comparable: blur within about 1.7 pp, contrast test higher by about 1.4-4.7 pp, noise test lower by about 1.7-5.5 pp. Component ablation is a single blur-slice proxy; duplicated OOD aliases are diagnostic-only."
+notes: "Audited fresh-clone packaging; download URLs resolve and scripts/download.sh now fails on HTTP errors, retries fetches, and cleans partial Imagenette extraction."
