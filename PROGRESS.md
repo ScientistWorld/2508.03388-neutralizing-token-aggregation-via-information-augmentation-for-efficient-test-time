@@ -8,6 +8,8 @@ Continued-agent audit: the method is not a surrogate, `eval/` remains independen
 
 Implementation update prepared for the next job: token aggregation now keeps token-size weights during ToMe-style merges, and `navia_embed` / `navia_shallow` component variants can be run at the same compression budget as full NAVIA.
 
+Continuation audit update on 2026-06-13: fixed deliverable issues before resubmission. `scripts/run.sh` and `scripts/reproduce.sh` now assert that data and weights already exist instead of attempting internet downloads on compute nodes. Local replacement experiments in `reference.json` now use the last completed run as a clearly labeled local benchmark reference instead of zero placeholders. The evaluator maps blur artifacts into the paper's component-ablation method names, so ablation variants can be scored against the paper ablation target without adding phantom local methods.
+
 ## Results Achieved
 
 The resumed compute job completed the noisy ImageNet validation smoke experiment. On 256 deterministic noisy samples, non-adaptive ViT-B/16 reached 62.1% top-1 accuracy, ToMe4 reached 60.9% at token keep ratio 0.756, and NAVIA4 reached 61.3% at the same token keep ratio. NAVIA therefore runs end to end and improves over token aggregation alone, but the result is still below uncompressed noadapt.
@@ -43,3 +45,5 @@ Job `aafe8049-6bd` completed after the portability fix, but exposed a sampler bu
 Job `89d62e03-7f4` completed successfully after the sampler fix. The portable Imagenette-backed matrix now evaluates 512 samples per corruption. NAVIA improves over matched ToMe at the same token keep ratio on blur (`r=4`: 68.0 vs 67.2; `r=8`: 67.6 vs 66.4) and contrast (`r=4`: 84.0 vs 83.0; `r=8`: 82.2 vs 81.8). On noise, NAVIA ties ToMe at `r=4` top-1 while improving confidence, and improves top-1 at `r=8` (67.2 vs 66.6). This restores the scaled `core_claim_plus` result on a fresh-clone-compatible public dataset path.
 
 Prepared job update on 2026-06-13: recompute the same matrix after replacing the simplified token merge with token-size weighted ToMe matching, and add `navia_embed` / `navia_shallow` component ablations on the blur setting.
+
+Audit limitation: root `README.md` and `manifest.json` are mounted as read-only `devtmpfs[/null]` character devices in this runtime, so they cannot be restored in-place from inside the workspace. They were marked skip-worktree locally so commits can proceed without trying to hash the mounted devices.

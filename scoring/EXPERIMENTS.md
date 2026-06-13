@@ -8,7 +8,7 @@ This experiment measures whether an online adaptation method improves ImageNet-s
 
 This experiment repeats the same evaluation on Gaussian-blurred ImageNet validation images. It checks whether the compressed adaptation effect holds under a second shift rather than only on noisy images.
 
-The blur setting also hosts the component ablation comparison because it showed the clearest scaled gain in the existing matrix. Future agents should compare ablation artifacts against the full method at the same token keep ratio.
+The blur setting also hosts the scaled component ablation comparison because it showed the clearest gain in the existing matrix. The evaluator maps blur `tome`, `navia_embed`, `navia_shallow`, and full `navia` artifacts into the paper's `component_ablation` method names as a local proxy for that ablation table.
 
 ## imagenet_val_contrast_etta
 

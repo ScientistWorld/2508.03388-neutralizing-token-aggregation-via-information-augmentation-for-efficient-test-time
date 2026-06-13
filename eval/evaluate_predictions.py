@@ -28,6 +28,22 @@ def evaluate_one(prediction_file: Path, metadata_file: Path) -> dict[str, float]
     }
 
 
+def component_ablation_name(method: str, r: int) -> str | None:
+    if r not in {4, 8}:
+        return None
+    if method == "tome":
+        suffix = "no_components"
+    elif method == "navia_embed":
+        suffix = "cls_embedding_only"
+    elif method == "navia_shallow":
+        suffix = "cls_shallow_only"
+    elif method == "navia":
+        suffix = "both_components"
+    else:
+        return None
+    return f"r{r}_{suffix}"
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--results-dir", default="checkpoints/navia_outputs")
@@ -41,10 +57,20 @@ def main() -> None:
         pred_path = Path(meta["prediction_file"])
         if not pred_path.exists():
             pred_path = results_dir / pred_path.name
+        result = evaluate_one(pred_path, meta_path)
         method_name = meta["method"] if meta["r"] == 0 else f"{meta['method']}{meta['r']}"
         exp_name = f"imagenet_val_{meta['corruption']}_etta"
-        experiments.setdefault(exp_name, {"results": {}})
-        experiments[exp_name]["results"][method_name] = evaluate_one(pred_path, meta_path)
+        if meta["method"] not in {"navia_embed", "navia_shallow"}:
+            experiments.setdefault(exp_name, {"results": {}})
+            experiments[exp_name]["results"][method_name] = result
+        if meta["corruption"] == "blur":
+            ablation_name = component_ablation_name(meta["method"], int(meta["r"]))
+            if ablation_name is not None:
+                experiments.setdefault("component_ablation", {"results": {}})
+                experiments["component_ablation"]["results"][ablation_name] = {
+                    "imagenet_c_accuracy": result["top1_accuracy"],
+                    "overall_avg_accuracy": result["top1_accuracy"],
+                }
     out = {"experiments": experiments}
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)

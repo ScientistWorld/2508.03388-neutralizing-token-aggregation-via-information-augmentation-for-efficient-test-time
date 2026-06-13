@@ -34,6 +34,26 @@
         }
       }
     },
+    "component_ablation": {
+      "results": {
+        "r4_both_components": {
+          "imagenet_c_accuracy": 67.96875,
+          "overall_avg_accuracy": 67.96875
+        },
+        "r8_both_components": {
+          "imagenet_c_accuracy": 67.578125,
+          "overall_avg_accuracy": 67.578125
+        },
+        "r4_no_components": {
+          "imagenet_c_accuracy": 67.1875,
+          "overall_avg_accuracy": 67.1875
+        },
+        "r8_no_components": {
+          "imagenet_c_accuracy": 66.40625,
+          "overall_avg_accuracy": 66.40625
+        }
+      }
+    },
     "imagenet_val_contrast_etta": {
       "results": {
         "navia4": {

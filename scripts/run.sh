@@ -3,7 +3,16 @@ set -euo pipefail
 
 cd /home/user
 
-scripts/download.sh
+for REQUIRED in \
+  data/downloads/imagenet_class_index.json \
+  data/downloads/vit_b_16-c867db91.pth \
+  data/downloads/imagenet/train \
+  data/downloads/imagenet/val; do
+  if [ ! -e "$REQUIRED" ]; then
+    echo "Missing $REQUIRED. Run scripts/download.sh on an internet-enabled node before submitting." >&2
+    exit 1
+  fi
+done
 rm -rf checkpoints/navia_outputs
 mkdir -p checkpoints/navia_outputs
 

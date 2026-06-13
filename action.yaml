@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Recompute the scaled NAVIA matrix with token-size weighted ToMe merging and add blur component ablations for navia_embed/navia_shallow."
+notes: "Audited and fixed deliverables; recompute the scaled NAVIA matrix with weighted ToMe merging and add blur component ablations for navia_embed/navia_shallow."
