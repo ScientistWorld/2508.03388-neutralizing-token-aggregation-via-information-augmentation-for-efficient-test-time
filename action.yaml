@@ -30,6 +30,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: none
 milestone: method_runs
 notes: "Run added blur corruption setting; noise artifacts will be skipped, then evaluate noise+blur scores."
