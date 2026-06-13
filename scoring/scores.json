@@ -1,16 +1,52 @@
 {
   "experiments": {
+    "component_ablation": {
+      "results": {
+        "r4_cls_embedding_only": {
+          "imagenet_c_accuracy": 68.1640625,
+          "overall_avg_accuracy": 68.1640625
+        },
+        "r8_cls_embedding_only": {
+          "imagenet_c_accuracy": 67.7734375,
+          "overall_avg_accuracy": 67.7734375
+        },
+        "r4_both_components": {
+          "imagenet_c_accuracy": 67.3828125,
+          "overall_avg_accuracy": 67.3828125
+        },
+        "r8_both_components": {
+          "imagenet_c_accuracy": 68.359375,
+          "overall_avg_accuracy": 68.359375
+        },
+        "r4_cls_shallow_only": {
+          "imagenet_c_accuracy": 68.1640625,
+          "overall_avg_accuracy": 68.1640625
+        },
+        "r8_cls_shallow_only": {
+          "imagenet_c_accuracy": 67.1875,
+          "overall_avg_accuracy": 67.1875
+        },
+        "r4_no_components": {
+          "imagenet_c_accuracy": 67.96875,
+          "overall_avg_accuracy": 67.96875
+        },
+        "r8_no_components": {
+          "imagenet_c_accuracy": 66.6015625,
+          "overall_avg_accuracy": 66.6015625
+        }
+      }
+    },
     "imagenet_val_blur_etta": {
       "results": {
         "navia4": {
-          "top1_accuracy": 67.96875,
-          "mean_confidence": 0.6844193183715106,
+          "top1_accuracy": 67.3828125,
+          "mean_confidence": 0.6863435488339746,
           "token_keep_ratio": 0.7563451776649747,
           "samples": 512
         },
         "navia8": {
-          "top1_accuracy": 67.578125,
-          "mean_confidence": 0.6807738363131648,
+          "top1_accuracy": 68.359375,
+          "mean_confidence": 0.6754612392760464,
           "token_keep_ratio": 0.5126903553299492,
           "samples": 512
         },
@@ -21,50 +57,30 @@
           "samples": 512
         },
         "tome4": {
-          "top1_accuracy": 67.1875,
-          "mean_confidence": 0.6602824860092369,
+          "top1_accuracy": 67.96875,
+          "mean_confidence": 0.659666710489546,
           "token_keep_ratio": 0.7563451776649747,
           "samples": 512
         },
         "tome8": {
-          "top1_accuracy": 66.40625,
-          "mean_confidence": 0.6441581627950654,
+          "top1_accuracy": 66.6015625,
+          "mean_confidence": 0.6468234296626179,
           "token_keep_ratio": 0.5126903553299492,
           "samples": 512
-        }
-      }
-    },
-    "component_ablation": {
-      "results": {
-        "r4_both_components": {
-          "imagenet_c_accuracy": 67.96875,
-          "overall_avg_accuracy": 67.96875
-        },
-        "r8_both_components": {
-          "imagenet_c_accuracy": 67.578125,
-          "overall_avg_accuracy": 67.578125
-        },
-        "r4_no_components": {
-          "imagenet_c_accuracy": 67.1875,
-          "overall_avg_accuracy": 67.1875
-        },
-        "r8_no_components": {
-          "imagenet_c_accuracy": 66.40625,
-          "overall_avg_accuracy": 66.40625
         }
       }
     },
     "imagenet_val_contrast_etta": {
       "results": {
         "navia4": {
-          "top1_accuracy": 83.984375,
-          "mean_confidence": 0.7494288392190356,
+          "top1_accuracy": 84.5703125,
+          "mean_confidence": 0.7497732410265598,
           "token_keep_ratio": 0.7563451776649747,
           "samples": 512
         },
         "navia8": {
-          "top1_accuracy": 82.2265625,
-          "mean_confidence": 0.7341534721490461,
+          "top1_accuracy": 81.8359375,
+          "mean_confidence": 0.7386907181353308,
           "token_keep_ratio": 0.5126903553299492,
           "samples": 512
         },
@@ -75,14 +91,14 @@
           "samples": 512
         },
         "tome4": {
-          "top1_accuracy": 83.0078125,
-          "mean_confidence": 0.719150562552386,
+          "top1_accuracy": 83.3984375,
+          "mean_confidence": 0.7190767297579441,
           "token_keep_ratio": 0.7563451776649747,
           "samples": 512
         },
         "tome8": {
-          "top1_accuracy": 81.8359375,
-          "mean_confidence": 0.6979753117193468,
+          "top1_accuracy": 82.03125,
+          "mean_confidence": 0.7015427839069162,
           "token_keep_ratio": 0.5126903553299492,
           "samples": 512
         }
@@ -91,14 +107,14 @@
     "imagenet_val_noise_etta": {
       "results": {
         "navia4": {
-          "top1_accuracy": 67.7734375,
-          "mean_confidence": 0.6141628881741781,
+          "top1_accuracy": 67.1875,
+          "mean_confidence": 0.6165602791224956,
           "token_keep_ratio": 0.7563451776649747,
           "samples": 512
         },
         "navia8": {
-          "top1_accuracy": 67.1875,
-          "mean_confidence": 0.603687597969838,
+          "top1_accuracy": 67.96875,
+          "mean_confidence": 0.6044419364843634,
           "token_keep_ratio": 0.5126903553299492,
           "samples": 512
         },
@@ -109,14 +125,14 @@
           "samples": 512
         },
         "tome4": {
-          "top1_accuracy": 67.7734375,
-          "mean_confidence": 0.5491281258655363,
+          "top1_accuracy": 67.96875,
+          "mean_confidence": 0.5483250527504424,
           "token_keep_ratio": 0.7563451776649747,
           "samples": 512
         },
         "tome8": {
-          "top1_accuracy": 66.6015625,
-          "mean_confidence": 0.5395273143949453,
+          "top1_accuracy": 66.796875,
+          "mean_confidence": 0.5411610857045162,
           "token_keep_ratio": 0.5126903553299492,
           "samples": 512
         }
