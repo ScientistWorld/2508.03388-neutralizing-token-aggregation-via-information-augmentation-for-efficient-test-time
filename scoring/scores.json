@@ -1,5 +1,27 @@
 {
   "experiments": {
+    "imagenet_val_blur_etta": {
+      "results": {
+        "navia4": {
+          "top1_accuracy": 71.09375,
+          "mean_confidence": 0.6645958835579222,
+          "token_keep_ratio": 0.7563451776649747,
+          "samples": 256
+        },
+        "noadapt": {
+          "top1_accuracy": 71.484375,
+          "mean_confidence": 0.6650691959657706,
+          "token_keep_ratio": 1.0,
+          "samples": 256
+        },
+        "tome4": {
+          "top1_accuracy": 70.3125,
+          "mean_confidence": 0.6540829638252035,
+          "token_keep_ratio": 0.7563451776649747,
+          "samples": 256
+        }
+      }
+    },
     "imagenet_val_noise_etta": {
       "results": {
         "navia4": {
