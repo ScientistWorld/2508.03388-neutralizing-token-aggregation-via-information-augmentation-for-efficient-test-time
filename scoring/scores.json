@@ -34,6 +34,40 @@
         }
       }
     },
+    "imagenet_val_contrast_etta": {
+      "results": {
+        "navia4": {
+          "top1_accuracy": 81.640625,
+          "mean_confidence": 0.742933001180063,
+          "token_keep_ratio": 0.7563451776649747,
+          "samples": 256
+        },
+        "navia8": {
+          "top1_accuracy": 80.46875,
+          "mean_confidence": 0.72820108171436,
+          "token_keep_ratio": 0.5126903553299492,
+          "samples": 256
+        },
+        "noadapt": {
+          "top1_accuracy": 82.421875,
+          "mean_confidence": 0.7417805438453797,
+          "token_keep_ratio": 1.0,
+          "samples": 256
+        },
+        "tome4": {
+          "top1_accuracy": 82.03125,
+          "mean_confidence": 0.7270769805618329,
+          "token_keep_ratio": 0.7563451776649747,
+          "samples": 256
+        },
+        "tome8": {
+          "top1_accuracy": 80.46875,
+          "mean_confidence": 0.7078135814081179,
+          "token_keep_ratio": 0.5126903553299492,
+          "samples": 256
+        }
+      }
+    },
     "imagenet_val_noise_etta": {
       "results": {
         "navia4": {
