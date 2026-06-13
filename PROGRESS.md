@@ -12,13 +12,15 @@ The blur extension also completed. On 256 blurred ImageNet validation samples, n
 
 The high-compression r=8 extension completed. On blur, ToMe8 reached 70.3% top-1 at token keep ratio 0.513, while NAVIA8 reached 72.3% at the same token keep ratio. On noise, ToMe8 and NAVIA8 both reached 61.7% top-1, with NAVIA8 increasing mean confidence from 0.538 to 0.581. This extends the core claim to a stronger compression setting, with the strongest gain on blur.
 
+The contrast extension completed and is included in `scoring/scores.json`. On low-contrast images, NAVIA4 reached 81.6% top-1 versus ToMe4 at 82.0%, while NAVIA8 matched ToMe8 at 80.5% and improved mean confidence from 0.708 to 0.728. This setting is a useful neutral case for future agents: it preserves the same efficiency constraint but does not show a top-1 improvement for NAVIA.
+
 ## Deviations from Paper
 
 The local jobs use deterministic corruptions on the available shared ImageNet validation split rather than ImageNet-C/R/V2/Sketch because those OOD datasets are not present locally. The algorithmic procedure is preserved; only the evaluation data scale/domain is changed for the scaled reproduction.
 
 ## What Remains
 
-Run the contrast corruption setting at r=4 and r=8 to add a third shift type to the reusable local benchmark.
+Higher milestones would require acquiring and running the full paper benchmark suite: ImageNet-C severity 5 plus ImageNet-R, ImageNet-V2, ImageNet-Sketch, and component ablations. The current environment is ready as a scaled reusable gym with three deterministic ImageNet validation shifts and two compression rates.
 
 ## Issues Encountered
 

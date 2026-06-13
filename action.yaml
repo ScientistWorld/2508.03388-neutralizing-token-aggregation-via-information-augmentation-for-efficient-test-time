@@ -27,8 +27,6 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Run contrast corruption at r=4 and r=8; existing noise and blur artifacts will be skipped, then evaluate the three-corruption matrix."
+notes: "Packaged NAVIA reproduction gym with artifact-based evaluation on noise, blur, and contrast at r=4/r=8; core claim reproduced on scaled local benchmarks."

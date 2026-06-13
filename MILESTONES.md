@@ -23,3 +23,7 @@
 ### [2026-06-13 03:05] - core_claim_plus
 - Added the stronger r=8 token aggregation setting on both noise and blur.
 - NAVIA8 substantially improved over ToMe8 on blur at the same token keep ratio; on noise it matched ToMe8 top-1 while increasing mean confidence.
+
+### [2026-06-13 03:10] - core_claim_plus
+- Added a third contrast shift at r=4 and r=8.
+- Contrast is a neutral/negative top-1 case for NAVIA, but it is now measured in the same artifact-based evaluator and keeps the gym honest for future improvements.

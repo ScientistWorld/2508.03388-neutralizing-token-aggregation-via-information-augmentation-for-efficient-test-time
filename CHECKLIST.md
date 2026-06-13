@@ -12,4 +12,4 @@
 - [x] Run a second corruption setting.
 - [x] Run high-compression r=8 setting.
 - [x] Update milestone after job result.
-- [ ] Run contrast corruption setting.
+- [x] Run contrast corruption setting.
