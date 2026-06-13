@@ -2,19 +2,29 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+Briefing and scoring specification docs have been populated for NAVIA from `paper/2508.03388.md`.
+
+Completed documentation:
+- `briefing/problem.md`, `briefing/evaluation.md`, and scoring target/experiment docs are method-agnostic.
+- `briefing/method.md` describes NAVIA's actual method.
+- `scoring/reference.json` records the paper's published ImageNet-C averages/GFLOPs, ImageNet-R/V2/Sketch averages/GFLOPs, and component ablation table.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+No reproduced experiment scores have been generated in this documentation-only pass.
+
+Published reference highlights now recorded:
+- ImageNet-C severity 5: NAVIA4 70.7 average accuracy at 14.29 GFLOPs; NAVIA8 69.8 at 12.22 GFLOPs.
+- ImageNet-R/V2/Sketch: NAVIA4 66.0 average accuracy at 14.29 GFLOPs; NAVIA8 65.6 at 12.22 GFLOPs.
+- Component ablation: both components enabled gives 67.2 overall average at `r=4` and 66.7 at `r=8`.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+Implementation, download/setup scripts, evaluation pipeline, and reproduced `scoring/scores.json` remain to be completed.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+`python validate.py --reference-only` reports `scoring/reference.json` is structurally OK, but the full validator still fails on an existing issue outside this turn's write scope: `baseline/run_baseline.py` imports `method/navia`, and the target is currently gitignored.
 
 ## Deviations from Paper
 
@@ -34,4 +44,3 @@
 
      The test: could someone reading your code identify which algorithm from
      the paper you implemented? If not, you replaced the method. -->
-

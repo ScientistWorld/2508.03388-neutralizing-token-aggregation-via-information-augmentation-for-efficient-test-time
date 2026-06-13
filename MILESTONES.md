@@ -15,7 +15,8 @@
 
 ## Progress Log
 
-<!-- Write your progress here -->
+- Populated NAVIA briefing documents and scoring reference/target documentation from `paper/2508.03388.md`.
+- Current milestone remains `none` because no method implementation or experiments were run in this pass.
 
 ## Stop Justification
 - Completed at milestone `none`.

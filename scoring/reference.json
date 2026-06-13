@@ -1,0 +1,82 @@
+{
+  "experiments": {
+    "imagenet_c_severity5": {
+      "description": "ImageNet-C severity 5 top-1 accuracy averaged over 15 corruptions, with forward-pass GFLOPs reported as the compute constraint.",
+      "weight": 0.4,
+      "primary_metric": "avg_accuracy",
+      "metrics": {
+        "avg_accuracy": {"higher_is_better": true, "coefficient": 1.0},
+        "gflops": {"higher_is_better": false, "coefficient": -0.2}
+      },
+      "results": {
+        "NoAdapt": {"type": "baseline", "avg_accuracy": 55.5, "gflops": 15.71},
+        "Tent": {"type": "baseline", "avg_accuracy": 59.6, "gflops": 15.71},
+        "LAME": {"type": "baseline", "avg_accuracy": 54.1, "gflops": 15.71},
+        "CoTTA": {"type": "baseline", "avg_accuracy": 61.7, "gflops": 31.42},
+        "SAR": {"type": "baseline", "avg_accuracy": 62.7, "gflops": 31.42},
+        "EATA": {"type": "baseline", "avg_accuracy": 66.5, "gflops": 15.71},
+        "DeYO": {"type": "baseline", "avg_accuracy": 68.2, "gflops": 31.42},
+        "FOA": {"type": "baseline", "avg_accuracy": 66.3, "gflops": 446.49},
+        "ToMe4": {"type": "baseline", "avg_accuracy": 69.9, "gflops": 14.29},
+        "ToMe8": {"type": "baseline", "avg_accuracy": 68.9, "gflops": 12.22},
+        "EViT4": {"type": "baseline", "avg_accuracy": 69.1, "gflops": 14.80},
+        "EViT8": {"type": "baseline", "avg_accuracy": 67.2, "gflops": 12.73},
+        "Tofu4": {"type": "baseline", "avg_accuracy": 69.7, "gflops": 14.29},
+        "Tofu8": {"type": "baseline", "avg_accuracy": 68.7, "gflops": 12.22},
+        "NAVIA4": {"type": "proposed", "avg_accuracy": 70.7, "gflops": 14.29},
+        "NAVIA8": {"type": "proposed", "avg_accuracy": 69.8, "gflops": 12.22}
+      }
+    },
+    "imagenet_r_v2_sketch": {
+      "description": "Top-1 accuracy on ImageNet-R, ImageNet-V2, and ImageNet-Sketch, averaged across the three datasets, with GFLOPs for the corresponding inference setting.",
+      "weight": 0.4,
+      "primary_metric": "avg_accuracy",
+      "metrics": {
+        "imagenet_r_accuracy": {"higher_is_better": true, "coefficient": 0.3},
+        "imagenet_v2_accuracy": {"higher_is_better": true, "coefficient": 0.3},
+        "imagenet_sketch_accuracy": {"higher_is_better": true, "coefficient": 0.3},
+        "avg_accuracy": {"higher_is_better": true, "coefficient": 1.0},
+        "gflops": {"higher_is_better": false, "coefficient": -0.2}
+      },
+      "results": {
+        "NoAdapt": {"type": "baseline", "imagenet_r_accuracy": 59.5, "imagenet_v2_accuracy": 75.4, "imagenet_sketch_accuracy": 44.9, "avg_accuracy": 59.9, "gflops": 15.71},
+        "Tent": {"type": "baseline", "imagenet_r_accuracy": 63.9, "imagenet_v2_accuracy": 75.4, "imagenet_sketch_accuracy": 49.9, "avg_accuracy": 63.0, "gflops": 15.71},
+        "CoTTA": {"type": "baseline", "imagenet_r_accuracy": 63.5, "imagenet_v2_accuracy": 75.4, "imagenet_sketch_accuracy": 50.0, "avg_accuracy": 62.9, "gflops": 31.42},
+        "SAR": {"type": "baseline", "imagenet_r_accuracy": 63.3, "imagenet_v2_accuracy": 75.1, "imagenet_sketch_accuracy": 48.7, "avg_accuracy": 62.4, "gflops": 31.42},
+        "EATA": {"type": "baseline", "imagenet_r_accuracy": 63.3, "imagenet_v2_accuracy": 0.6, "imagenet_sketch_accuracy": 50.9, "avg_accuracy": 38.3, "gflops": 15.71},
+        "DeYO": {"type": "baseline", "imagenet_r_accuracy": 66.1, "imagenet_v2_accuracy": 74.8, "imagenet_sketch_accuracy": 52.2, "avg_accuracy": 64.4, "gflops": 31.42},
+        "FOA": {"type": "baseline", "imagenet_r_accuracy": 63.8, "imagenet_v2_accuracy": 75.4, "imagenet_sketch_accuracy": 49.9, "avg_accuracy": 63.0, "gflops": 446.49},
+        "ToMe4": {"type": "baseline", "imagenet_r_accuracy": 67.6, "imagenet_v2_accuracy": 75.3, "imagenet_sketch_accuracy": 52.2, "avg_accuracy": 65.0, "gflops": 14.29},
+        "ToMe8": {"type": "baseline", "imagenet_r_accuracy": 66.8, "imagenet_v2_accuracy": 74.6, "imagenet_sketch_accuracy": 52.0, "avg_accuracy": 64.5, "gflops": 12.22},
+        "EViT4": {"type": "baseline", "imagenet_r_accuracy": 66.0, "imagenet_v2_accuracy": 74.8, "imagenet_sketch_accuracy": 51.3, "avg_accuracy": 64.0, "gflops": 14.80},
+        "EViT8": {"type": "baseline", "imagenet_r_accuracy": 64.4, "imagenet_v2_accuracy": 73.8, "imagenet_sketch_accuracy": 49.9, "avg_accuracy": 62.7, "gflops": 12.73},
+        "Tofu4": {"type": "baseline", "imagenet_r_accuracy": 67.3, "imagenet_v2_accuracy": 75.3, "imagenet_sketch_accuracy": 52.1, "avg_accuracy": 64.9, "gflops": 14.29},
+        "Tofu8": {"type": "baseline", "imagenet_r_accuracy": 66.8, "imagenet_v2_accuracy": 74.9, "imagenet_sketch_accuracy": 51.6, "avg_accuracy": 64.4, "gflops": 12.22},
+        "NAVIA4": {"type": "proposed", "imagenet_r_accuracy": 68.8, "imagenet_v2_accuracy": 75.5, "imagenet_sketch_accuracy": 53.6, "avg_accuracy": 66.0, "gflops": 14.29},
+        "NAVIA8": {"type": "proposed", "imagenet_r_accuracy": 68.4, "imagenet_v2_accuracy": 75.2, "imagenet_sketch_accuracy": 53.4, "avg_accuracy": 65.6, "gflops": 12.22}
+      }
+    },
+    "component_ablation": {
+      "description": "Component ablation on four OOD benchmark averages, comparing variants with neither, either, or both NAVIA components enabled at r=4 and r=8.",
+      "weight": 0.2,
+      "primary_metric": "overall_avg_accuracy",
+      "metrics": {
+        "imagenet_c_accuracy": {"higher_is_better": true, "coefficient": 0.25},
+        "imagenet_r_accuracy": {"higher_is_better": true, "coefficient": 0.25},
+        "imagenet_v2_accuracy": {"higher_is_better": true, "coefficient": 0.25},
+        "imagenet_sketch_accuracy": {"higher_is_better": true, "coefficient": 0.25},
+        "overall_avg_accuracy": {"higher_is_better": true, "coefficient": 1.0}
+      },
+      "results": {
+        "r4_no_components": {"type": "baseline", "imagenet_c_accuracy": 69.9, "imagenet_r_accuracy": 67.6, "imagenet_v2_accuracy": 75.3, "imagenet_sketch_accuracy": 52.2, "overall_avg_accuracy": 66.3},
+        "r4_cls_embedding_only": {"type": "proposed", "imagenet_c_accuracy": 70.3, "imagenet_r_accuracy": 68.2, "imagenet_v2_accuracy": 75.2, "imagenet_sketch_accuracy": 52.6, "overall_avg_accuracy": 66.6},
+        "r4_cls_shallow_only": {"type": "proposed", "imagenet_c_accuracy": 70.4, "imagenet_r_accuracy": 68.0, "imagenet_v2_accuracy": 75.5, "imagenet_sketch_accuracy": 53.4, "overall_avg_accuracy": 66.8},
+        "r4_both_components": {"type": "proposed", "imagenet_c_accuracy": 70.7, "imagenet_r_accuracy": 68.8, "imagenet_v2_accuracy": 75.5, "imagenet_sketch_accuracy": 53.6, "overall_avg_accuracy": 67.2},
+        "r8_no_components": {"type": "baseline", "imagenet_c_accuracy": 68.9, "imagenet_r_accuracy": 66.8, "imagenet_v2_accuracy": 74.6, "imagenet_sketch_accuracy": 52.0, "overall_avg_accuracy": 65.6},
+        "r8_cls_embedding_only": {"type": "proposed", "imagenet_c_accuracy": 69.3, "imagenet_r_accuracy": 67.5, "imagenet_v2_accuracy": 75.0, "imagenet_sketch_accuracy": 52.9, "overall_avg_accuracy": 66.2},
+        "r8_cls_shallow_only": {"type": "proposed", "imagenet_c_accuracy": 69.5, "imagenet_r_accuracy": 67.3, "imagenet_v2_accuracy": 74.7, "imagenet_sketch_accuracy": 53.0, "overall_avg_accuracy": 66.1},
+        "r8_both_components": {"type": "proposed", "imagenet_c_accuracy": 69.8, "imagenet_r_accuracy": 68.4, "imagenet_v2_accuracy": 75.2, "imagenet_sketch_accuracy": 53.4, "overall_avg_accuracy": 66.7}
+      }
+    }
+  }
+}

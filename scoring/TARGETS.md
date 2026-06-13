@@ -1,50 +1,27 @@
 # Evaluation Targets
 
-<!-- Do not edit this unless you decide to stop -->
-
-<!--
-Describe what a scientist could optimize and how to measure it.
-
-If a paper claims "we get X without sacrificing Y." Your targets must
-capture BOTH sides. Without constraint targets, a scientist can trivially
-"improve" by breaking the property the paper was designed to satisfy.
-
-Three kinds of targets:
-
-  PRIMARY    — the main thing the paper optimizes (accuracy, PSNR, etc.)
-  CONSTRAINT — what the paper must maintain (security, fairness, param count,
-               baseline comparison). Constraint metrics guard against cheating:
-               a scientist who ignores the constraint should score WORSE.
-  ABLATION   — what breaks when the key idea is removed (wrong-key test,
-               no-module test). Proves the method actually does something. 
-               This can be ignored if truly not important.
-
-For each target, write:
-- What the experiment tests (one sentence)
-- The primary metric and direction (higher/lower is better)
-- How to run evaluation
-
-Every target here MUST appear in both reference.json and scores.json.
-Do not list targets you cannot measure — phantom targets are worse than
-missing targets.
-
-Example for a steganography paper:
-
-## Primary: reconstruction_quality
-Cover and hidden scene PSNR on Blender Synthetic.
-- **Metric**: psnr (higher is better)
-
-## Constraint: key_security
-Wrong-key rendering must produce incoherent output.
-- **Metric**: wrong_key_psnr (lower is better — high means security is broken)
-
-## Ablation: vs_standalone_baseline
-Cover quality should match standalone model (no hidden scene embedded).
-- **Metric**: psnr_gap (lower is better — large gap means hiding costs quality)
-
-Delete this comment block and fill in your actual targets below.
--->
-
 <!-- This is high-level. IT IS ABOUT CONCEPT, NOT NUMBERS. DO NOT INCLUDE ANY ACTUAL VALUES FROM THE PAPER OR YOUR EXPERIMENTS HERE. -->
 
 <!-- This should EXACTLY corresponds to the structure in your scores.json. -->
+
+## Primary: imagenet_c_severity5
+
+Tests whether an online unlabeled adaptation system improves robustness to severe common corruptions while preserving efficient inference.
+- **Metric**: `avg_accuracy` (higher is better), averaged across all 15 ImageNet-C severity-5 corruptions.
+- **Constraint metric**: `gflops` (lower is better), reported for the evaluated forward-pass setting.
+- **How to run**: Evaluate ViT-B/16 on ImageNet-C severity level 5 in the standard online batch-processing setup and aggregate top-1 accuracy across corruptions.
+
+## Primary: imagenet_r_v2_sketch
+
+Tests whether the same adaptation system generalizes across natural distribution shifts, renditions, and sketch-style images.
+- **Metric**: `avg_accuracy` (higher is better), averaged across ImageNet-R, ImageNet-V2, and ImageNet-Sketch.
+- **Supporting metrics**: `imagenet_r_accuracy`, `imagenet_v2_accuracy`, and `imagenet_sketch_accuracy` (higher is better).
+- **Constraint metric**: `gflops` (lower is better), reported for the evaluated forward-pass setting.
+- **How to run**: Evaluate ViT-B/16 on each dataset with the same online unlabeled adaptation protocol, then average the three top-1 accuracies.
+
+## Ablation: component_ablation
+
+Tests whether the claimed improvement comes from the proposed adaptation components rather than only from the shared efficient-inference setup.
+- **Metric**: `overall_avg_accuracy` (higher is better), averaged across ImageNet-C, ImageNet-R, ImageNet-V2, and ImageNet-Sketch.
+- **Supporting metrics**: `imagenet_c_accuracy`, `imagenet_r_accuracy`, `imagenet_v2_accuracy`, and `imagenet_sketch_accuracy` (higher is better).
+- **How to run**: Evaluate matched efficient settings while disabling neither, either one, or both claimed adaptation components, and compare the benchmark averages.
