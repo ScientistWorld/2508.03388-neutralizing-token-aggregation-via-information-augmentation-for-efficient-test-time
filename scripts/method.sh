@@ -15,6 +15,7 @@ if [ ! -e "$OUT/navia_r${RVAL}_${CORR}_metadata.json" ]; then
     --corruption "$CORR" \
     --max-samples "${MAX_SAMPLES:-512}" \
     --source-samples "${SOURCE_SAMPLES:-128}" \
+    --source-batches "${SOURCE_BATCHES:-2}" \
     --batch-size "${BATCH_SIZE:-32}" \
     --output-dir "$OUT"
 else

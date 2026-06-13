@@ -13,3 +13,6 @@
 - [x] Run high-compression r=8 setting.
 - [x] Update milestone after job result.
 - [x] Run contrast corruption setting.
+- [x] Add token-size weighted ToMe merge.
+- [x] Add NAVIA component ablation variants.
+- [ ] Run recompute job with weighted merge and component ablations.

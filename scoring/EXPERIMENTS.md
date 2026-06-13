@@ -8,6 +8,8 @@ This experiment measures whether an online adaptation method improves ImageNet-s
 
 This experiment repeats the same evaluation on Gaussian-blurred ImageNet validation images. It checks whether the compressed adaptation effect holds under a second shift rather than only on noisy images.
 
+The blur setting also hosts the component ablation comparison because it showed the clearest scaled gain in the existing matrix. Future agents should compare ablation artifacts against the full method at the same token keep ratio.
+
 ## imagenet_val_contrast_etta
 
 This experiment repeats the same evaluation on low-contrast ImageNet validation images. It adds a third deterministic shift so future agents can test whether gains are specific to a single corruption type or persist across different visual degradations.

@@ -94,35 +94,55 @@ class ImageNetStream(Dataset):
         return self.normalize(x), label, str(path)
 
 
-def merge_tokens_tome(x: torch.Tensor, r: int) -> torch.Tensor:
-    """Merge r image tokens per layer with ToMe-style bipartite soft matching."""
+def merge_tokens_tome(
+    x: torch.Tensor, sizes: torch.Tensor | None, r: int
+) -> tuple[torch.Tensor, torch.Tensor | None]:
+    """Merge r image tokens with ToMe bipartite soft matching.
+
+    The merge uses cosine-similarity matching between alternating token
+    partitions and accumulates duplicate destinations with token-size weighted
+    averages, matching the key behavior of ToMe's proportional merging.
+    """
     if r <= 0 or x.shape[1] <= 3:
-        return x
+        return x, sizes
     cls, tokens = x[:, :1], x[:, 1:]
     bsz, n_tokens, dim = tokens.shape
     r = min(r, n_tokens // 2)
     if r <= 0:
-        return x
+        return x, sizes
+    if sizes is None:
+        sizes = torch.ones(bsz, n_tokens, 1, device=x.device, dtype=x.dtype)
     a = tokens[:, 0::2]
     b = tokens[:, 1::2]
+    a_sizes = sizes[:, 0::2]
+    b_sizes = sizes[:, 1::2]
     if b.shape[1] == 0:
-        return x
+        return x, sizes
     scores = torch.matmul(
-        nn.functional.normalize(a, dim=-1),
-        nn.functional.normalize(b, dim=-1).transpose(1, 2),
+        nn.functional.normalize(a.detach(), dim=-1),
+        nn.functional.normalize(b.detach(), dim=-1).transpose(1, 2),
     )
     node_max, node_idx = scores.max(dim=-1)
-    src_idx = node_max.topk(r, dim=-1).indices
-    dst_idx = node_idx.gather(1, src_idx)
-    batch = torch.arange(bsz, device=x.device)[:, None]
-    src = a[batch, src_idx]
-    b_merged = b.clone()
-    b_merged[batch, dst_idx] = (b_merged[batch, dst_idx] + src) * 0.5
-    keep = torch.ones((bsz, a.shape[1]), dtype=torch.bool, device=x.device)
-    keep[batch, src_idx] = False
-    kept_a = a[keep].reshape(bsz, a.shape[1] - r, dim)
-    out = torch.cat([cls, kept_a, b_merged], dim=1)
-    return out
+    edge_idx = node_max.argsort(dim=-1, descending=True).unsqueeze(-1)
+    src_idx = edge_idx[:, :r]
+    keep_idx = edge_idx[:, r:]
+    dst_idx = node_idx.unsqueeze(-1).gather(dim=1, index=src_idx)
+
+    kept_a = a.gather(1, keep_idx.expand(-1, -1, dim))
+    kept_sizes = a_sizes.gather(1, keep_idx)
+    src = a.gather(1, src_idx.expand(-1, -1, dim))
+    src_sizes = a_sizes.gather(1, src_idx)
+
+    weighted_b = b * b_sizes
+    weighted_b = weighted_b.scatter_add(
+        dim=1, index=dst_idx.expand(-1, -1, dim), src=src * src_sizes
+    )
+    merged_sizes = b_sizes.scatter_add(dim=1, index=dst_idx, src=src_sizes)
+    merged_b = weighted_b / merged_sizes.clamp_min(1e-6)
+
+    out = torch.cat([cls, kept_a, merged_b], dim=1)
+    out_sizes = torch.cat([kept_sizes, merged_sizes], dim=1)
+    return out, out_sizes
 
 
 class NaviaViT(nn.Module):
@@ -143,6 +163,9 @@ class NaviaViT(nn.Module):
         cls = self.vit.class_token.expand(n, -1, -1) + self.cls_delta
         x = torch.cat([cls, x], dim=1)
         x = self.vit.encoder.dropout(x + self.vit.encoder.pos_embedding)
+        token_sizes: torch.Tensor | None = torch.ones(
+            n, x.shape[1] - 1, 1, device=x.device, dtype=x.dtype
+        )
         feats: list[torch.Tensor] = []
         for i, block in enumerate(self.vit.encoder.layers):
             if i < self.shallow_layers:
@@ -151,7 +174,7 @@ class NaviaViT(nn.Module):
             x = block(x)
             if return_features:
                 feats.append(x)
-            x = merge_tokens_tome(x, self.r)
+            x, token_sizes = merge_tokens_tome(x, token_sizes, self.r)
         x = self.vit.encoder.ln(x)
         logits = self.vit.heads(x[:, 0])
         return logits, feats
@@ -185,16 +208,18 @@ def configure_trainable(model: NaviaViT, method: str) -> list[nn.Parameter]:
     for p in model.parameters():
         p.requires_grad_(False)
     params: list[nn.Parameter] = []
-    if method in {"tent", "navia"}:
+    if method in {"tent", "navia", "navia_embed", "navia_shallow"}:
         for module in model.modules():
             if isinstance(module, nn.LayerNorm):
                 module.weight.requires_grad_(True)
                 module.bias.requires_grad_(True)
                 params.extend([module.weight, module.bias])
-    if method == "navia":
+    if method in {"navia", "navia_embed"}:
         model.cls_delta.requires_grad_(True)
+        params.append(model.cls_delta)
+    if method in {"navia", "navia_shallow"}:
         model.cls_biases.requires_grad_(True)
-        params.extend([model.cls_delta, model.cls_biases])
+        params.append(model.cls_biases)
     return params
 
 
@@ -241,24 +266,25 @@ class RunConfig:
 def make_optimizer(model: NaviaViT, cfg: RunConfig, params: list[nn.Parameter]) -> torch.optim.Optimizer | None:
     if not params:
         return None
-    if cfg.method == "navia":
+    if cfg.method in {"navia", "navia_embed", "navia_shallow"}:
         ln_params = [p for p in params if p is not model.cls_delta and p is not model.cls_biases]
-        return torch.optim.SGD(
-            [
-                {"params": ln_params, "lr": cfg.lr},
-                {"params": [model.cls_delta], "lr": cfg.cls_lr},
-                {"params": [model.cls_biases], "lr": cfg.bias_lr},
-            ],
-            momentum=0.0,
-        )
+        groups = []
+        if ln_params:
+            groups.append({"params": ln_params, "lr": cfg.lr})
+        if any(p is model.cls_delta for p in params):
+            groups.append({"params": [model.cls_delta], "lr": cfg.cls_lr})
+        if any(p is model.cls_biases for p in params):
+            groups.append({"params": [model.cls_biases], "lr": cfg.bias_lr})
+        return torch.optim.SGD(groups, momentum=0.0)
     return torch.optim.SGD(params, lr=cfg.lr, momentum=0.0)
 
 
 def run(args: argparse.Namespace) -> None:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    compression_methods = {"tome", "navia", "navia_embed", "navia_shallow"}
     cfg = RunConfig(
         method=args.method,
-        r=args.r if args.method in {"tome", "navia"} else 0,
+        r=args.r if args.method in compression_methods else 0,
         shallow_layers=args.shallow_layers,
         batch_size=args.batch_size,
         lr=args.lr,
@@ -311,7 +337,11 @@ def run(args: argparse.Namespace) -> None:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--method", choices=["noadapt", "tome", "tent", "navia"], required=True)
+    parser.add_argument(
+        "--method",
+        choices=["noadapt", "tome", "tent", "navia", "navia_embed", "navia_shallow"],
+        required=True,
+    )
     parser.add_argument("--imagenet-root", default="data/downloads/imagenet")
     parser.add_argument("--class-index", default="data/downloads/imagenet_class_index.json")
     parser.add_argument("--weights", default="data/downloads/vit_b_16-c867db91.pth")
