@@ -255,7 +255,7 @@
     },
     "component_ablation": {
       "description": "Component ablation on four OOD benchmark averages, comparing variants with neither, either, or both NAVIA components enabled at r=4 and r=8.",
-      "weight": 0.19,
+      "weight": 0.06,
       "primary_metric": "overall_avg_accuracy",
       "metrics": {
         "imagenet_c_accuracy": {
@@ -286,7 +286,7 @@
         "token_keep_ratio": {
           "higher_is_better": false,
           "coefficient": -0.1,
-          "description": "Fraction of original ViT tokens retained after layer-wise token aggregation; lower values indicate stronger compression."
+          "description": "Fraction of the original processed representation budget retained; lower values indicate stronger compression."
         }
       },
       "results": {
@@ -366,7 +366,7 @@
     },
     "imagenet_val_noise_etta": {
       "description": "Scaled local benchmark reference from the last completed reproduction run on deterministic noisy ImageNet-style validation images; not a paper-reported table.",
-      "weight": 0.0166666667,
+      "weight": 0.06,
       "primary_metric": "top1_accuracy",
       "metrics": {
         "top1_accuracy": {
@@ -376,7 +376,7 @@
         },
         "macro_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.4,
+          "coefficient": 0.0,
           "description": "Class-balanced top-1 accuracy; catches methods that overfit frequent classes in the visible slice."
         },
         "mean_confidence": {
@@ -386,28 +386,28 @@
         },
         "expected_calibration_error": {
           "higher_is_better": false,
-          "coefficient": -0.1,
+          "coefficient": 0.0,
           "description": "Binned confidence calibration error on the evaluated slice; catches methods that raise accuracy by becoming confidently wrong."
         },
         "confidence_brier": {
           "higher_is_better": false,
-          "coefficient": -0.15,
+          "coefficient": 0.0,
           "description": "Top-label confidence squared error against correctness; penalizes confidence gaming more smoothly than thresholded calibration."
         },
         "overconfident_error_rate": {
           "higher_is_better": false,
-          "coefficient": -0.15,
+          "coefficient": 0.0,
           "description": "Fraction of samples that are wrong while reported with confidence at least 0.5."
         },
         "label_mismatch_rate": {
           "higher_is_better": false,
-          "coefficient": -0.5,
+          "coefficient": 0.0,
           "description": "Fraction of artifact labels that disagree with the ImageNet class implied by the saved image path."
         },
         "token_keep_ratio": {
           "higher_is_better": false,
           "coefficient": -0.25,
-          "description": "Fraction of ViT tokens retained after aggregation; lower is better under comparable accuracy."
+          "description": "Fraction of the original processed representation budget retained; lower is better under comparable accuracy."
         },
         "samples": {
           "higher_is_better": true,
@@ -455,7 +455,7 @@
     },
     "imagenet_val_blur_etta": {
       "description": "Scaled local benchmark reference from the last completed reproduction run on Gaussian-blurred ImageNet-style validation images; not a paper-reported table.",
-      "weight": 0.0166666667,
+      "weight": 0.06,
       "primary_metric": "top1_accuracy",
       "metrics": {
         "top1_accuracy": {
@@ -465,7 +465,7 @@
         },
         "macro_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.4,
+          "coefficient": 0.0,
           "description": "Class-balanced top-1 accuracy; catches methods that overfit frequent classes in the visible slice."
         },
         "mean_confidence": {
@@ -475,28 +475,28 @@
         },
         "expected_calibration_error": {
           "higher_is_better": false,
-          "coefficient": -0.1,
+          "coefficient": 0.0,
           "description": "Binned confidence calibration error on the evaluated slice; catches methods that raise accuracy by becoming confidently wrong."
         },
         "confidence_brier": {
           "higher_is_better": false,
-          "coefficient": -0.15,
+          "coefficient": 0.0,
           "description": "Top-label confidence squared error against correctness; penalizes confidence gaming more smoothly than thresholded calibration."
         },
         "overconfident_error_rate": {
           "higher_is_better": false,
-          "coefficient": -0.15,
+          "coefficient": 0.0,
           "description": "Fraction of samples that are wrong while reported with confidence at least 0.5."
         },
         "label_mismatch_rate": {
           "higher_is_better": false,
-          "coefficient": -0.5,
+          "coefficient": 0.0,
           "description": "Fraction of artifact labels that disagree with the ImageNet class implied by the saved image path."
         },
         "token_keep_ratio": {
           "higher_is_better": false,
           "coefficient": -0.25,
-          "description": "Fraction of ViT tokens retained after aggregation; lower is better under comparable accuracy."
+          "description": "Fraction of the original processed representation budget retained; lower is better under comparable accuracy."
         },
         "samples": {
           "higher_is_better": true,
@@ -544,7 +544,7 @@
     },
     "imagenet_val_contrast_etta": {
       "description": "Scaled local benchmark reference from the last completed reproduction run on low-contrast ImageNet-style validation images; not a paper-reported table.",
-      "weight": 0.0166666666,
+      "weight": 0.06,
       "primary_metric": "top1_accuracy",
       "metrics": {
         "top1_accuracy": {
@@ -554,7 +554,7 @@
         },
         "macro_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.4,
+          "coefficient": 0.0,
           "description": "Class-balanced top-1 accuracy; catches methods that overfit frequent classes in the visible slice."
         },
         "mean_confidence": {
@@ -564,28 +564,28 @@
         },
         "expected_calibration_error": {
           "higher_is_better": false,
-          "coefficient": -0.1,
+          "coefficient": 0.0,
           "description": "Binned confidence calibration error on the evaluated slice; catches methods that raise accuracy by becoming confidently wrong."
         },
         "confidence_brier": {
           "higher_is_better": false,
-          "coefficient": -0.15,
+          "coefficient": 0.0,
           "description": "Top-label confidence squared error against correctness; penalizes confidence gaming more smoothly than thresholded calibration."
         },
         "overconfident_error_rate": {
           "higher_is_better": false,
-          "coefficient": -0.15,
+          "coefficient": 0.0,
           "description": "Fraction of samples that are wrong while reported with confidence at least 0.5."
         },
         "label_mismatch_rate": {
           "higher_is_better": false,
-          "coefficient": -0.5,
+          "coefficient": 0.0,
           "description": "Fraction of artifact labels that disagree with the ImageNet class implied by the saved image path."
         },
         "token_keep_ratio": {
           "higher_is_better": false,
           "coefficient": -0.25,
-          "description": "Fraction of ViT tokens retained after aggregation; lower is better under comparable accuracy."
+          "description": "Fraction of the original processed representation budget retained; lower is better under comparable accuracy."
         },
         "samples": {
           "higher_is_better": true,

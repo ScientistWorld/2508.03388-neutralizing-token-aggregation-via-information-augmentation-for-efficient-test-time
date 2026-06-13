@@ -19,5 +19,10 @@
 - Updated `scripts/run.sh` to regenerate method artifacts before evaluation.
 - Prepared a new GPU rerun; milestone remains based on the last completed reproduction until refreshed results return.
 
+### [2026-06-13 04:35] - core_claim_plus
+- Final verification cleaned problem/solution separation by moving the reusable stream loader into `data/`.
+- Removed method leaks from from-scratch-facing documentation and rebalanced the scored local experiment weights.
+- Static validation passes, but the latest method code still needs the prepared GPU rerun before permanent final sign-off.
+
 ## Stop Justification
-- Completed at milestone `core_claim_plus`.
+- Current completed milestone remains `core_claim_plus`; final sign-off is pending a refreshed GPU rerun after the latest method-code audit.

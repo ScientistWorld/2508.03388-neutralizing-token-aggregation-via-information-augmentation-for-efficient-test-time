@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: true
 milestone: core_claim_plus
-notes: "Rerun the full scaled NAVIA reproduction after tightening ToMe to in-block key-metric merging with proportional attention and after fixing run.sh/evaluator packaging."
+notes: "Rerun the full scaled NAVIA reproduction after final verification fixes to data separation, docs, scoring weights, and stricter in-block ToMe/NAVIA integration."

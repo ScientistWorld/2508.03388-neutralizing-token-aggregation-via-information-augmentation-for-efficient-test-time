@@ -3,13 +3,13 @@
 ## Metrics
 
 - `top1_accuracy`: percentage of examples whose predicted class equals the ImageNet label. Higher is better.
-- `token_keep_ratio`: average final token budget proxy relative to the uncompressed ViT-B/16 sequence. Lower is more efficient.
+- `token_keep_ratio`: normalized processed-representation budget relative to the uncompressed reference classifier. Lower is more efficient.
 - `gflops`: paper-reported floating-point operation count where available. Lower is more efficient.
 - `samples`: number of evaluated images, reported to make scaled reproductions transparent.
 
 ## Baselines and Targets
 
-The paper reports ViT-B/16 on ImageNet-C severity 5, ImageNet-R, ImageNet-V2, and ImageNet-Sketch. The central target is to outperform token aggregation alone at the same compression rate while preserving the efficiency gain.
+The paper reports ImageNet-style robustness results on ImageNet-C severity 5, ImageNet-R, ImageNet-V2, and ImageNet-Sketch. The central target is to outperform non-adaptive and efficiency-constrained baselines while preserving the efficiency gain.
 
 ## Evaluation Protocol
 
