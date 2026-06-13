@@ -352,6 +352,11 @@
           "higher_is_better": true,
           "coefficient": 0.05
         },
+        "expected_calibration_error": {
+          "higher_is_better": false,
+          "coefficient": -0.1,
+          "description": "Binned confidence calibration error on the evaluated slice; catches methods that raise accuracy by becoming confidently wrong."
+        },
         "token_keep_ratio": {
           "higher_is_better": false,
           "coefficient": -0.25
@@ -412,6 +417,11 @@
           "higher_is_better": true,
           "coefficient": 0.05
         },
+        "expected_calibration_error": {
+          "higher_is_better": false,
+          "coefficient": -0.1,
+          "description": "Binned confidence calibration error on the evaluated slice; catches methods that raise accuracy by becoming confidently wrong."
+        },
         "token_keep_ratio": {
           "higher_is_better": false,
           "coefficient": -0.25
@@ -471,6 +481,11 @@
         "mean_confidence": {
           "higher_is_better": true,
           "coefficient": 0.05
+        },
+        "expected_calibration_error": {
+          "higher_is_better": false,
+          "coefficient": -0.1,
+          "description": "Binned confidence calibration error on the evaluated slice; catches methods that raise accuracy by becoming confidently wrong."
         },
         "token_keep_ratio": {
           "higher_is_better": false,
