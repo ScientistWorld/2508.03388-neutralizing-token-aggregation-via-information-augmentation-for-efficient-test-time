@@ -35,3 +35,5 @@ Higher milestones would require acquiring and running the full paper benchmark s
 The first GPU test job was killed with Hive reporting "Job orphaned: node reassigned to a newer running job." Scripts now preserve completed artifacts and skip runs whose metadata already exists.
 
 Audit issue fixed on 2026-06-13: the previous `download.sh` exited if `data/downloads/imagenet` was absent, which made the gym non-portable. The script now uses a verified public Imagenette2-160 fallback.
+
+Job `aafe8049-6bd` completed after the portability fix, but exposed a sampler bug: the dataset loader assumed 1000 ImageNet classes when selecting a per-class subset, so the 10-class Imagenette fallback produced only 10 evaluation samples. The loader now computes the per-class allocation from the actual number of class folders.

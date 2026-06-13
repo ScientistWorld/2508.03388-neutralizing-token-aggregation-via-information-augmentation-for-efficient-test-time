@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: core_claim
-notes: "Audit found and fixed non-portable gated-ImageNet data path. Run full local NAVIA/ToMe/noadapt matrix on verified public Imagenette2-160 fallback and regenerate scores from artifacts."
+notes: "Fix Imagenette sampler that only evaluated 10 samples, then rerun full local NAVIA/ToMe/noadapt matrix at 512 samples per corruption and regenerate artifact-based scores."

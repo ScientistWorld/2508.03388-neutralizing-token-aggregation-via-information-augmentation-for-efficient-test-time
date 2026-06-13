@@ -47,7 +47,13 @@ class ImageNetStream(Dataset):
         self.wnid_to_idx = {v[0]: int(k) for k, v in raw.items()}
         rng = random.Random(seed)
         paths: list[tuple[Path, int]] = []
-        for class_dir in sorted(p for p in self.root.iterdir() if p.is_dir()):
+        class_dirs = [
+            p
+            for p in sorted(self.root.iterdir())
+            if p.is_dir() and p.name in self.wnid_to_idx
+        ]
+        per_class = max(1, math.ceil(max_samples / max(len(class_dirs), 1)))
+        for class_dir in class_dirs:
             if class_dir.name not in self.wnid_to_idx:
                 continue
             label = self.wnid_to_idx[class_dir.name]
@@ -57,7 +63,7 @@ class ImageNetStream(Dataset):
                 if p.suffix.lower() in {".jpg", ".jpeg", ".png"}
             )
             rng.shuffle(images)
-            paths.extend((p, label) for p in images[: max(1, math.ceil(max_samples / 1000))])
+            paths.extend((p, label) for p in images[:per_class])
         rng.shuffle(paths)
         self.items = paths[:max_samples]
         self.corruption = corruption

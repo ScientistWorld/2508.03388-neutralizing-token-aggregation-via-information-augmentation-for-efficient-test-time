@@ -14,5 +14,10 @@
 - Replaced the dataset failure path with a verified public Imagenette2-160 download that preserves ImageNet class IDs and the same online ETTA procedure.
 - Reset current milestone to `core_claim` pending a fresh compute run on the portable dataset path.
 
+### [2026-06-13 03:18] - core_claim
+- Job `aafe8049-6bd` ran successfully but evaluated only 10 samples on Imagenette because the sampler allocated samples assuming 1000 classes.
+- Fixed `ImageNetStream` to allocate samples using the actual number of available class folders.
+- Submitting a rerun to regenerate meaningful portable-dataset scores.
+
 ## Stop Justification
 - Continuing from reset milestone; fresh portable-dataset job pending.
