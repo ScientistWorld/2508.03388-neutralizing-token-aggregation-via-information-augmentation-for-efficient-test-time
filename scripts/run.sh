@@ -9,7 +9,7 @@ mkdir -p checkpoints/navia_outputs
 MAX_SAMPLES="${MAX_SAMPLES:-256}"
 SOURCE_SAMPLES="${SOURCE_SAMPLES:-128}"
 BATCH_SIZE="${BATCH_SIZE:-32}"
-CORRUPTIONS="${CORRUPTIONS:-noise blur}"
+CORRUPTIONS="${CORRUPTIONS:-noise blur contrast}"
 R_VALUES="${R_VALUES:-4 8}"
 
 # Resume-friendly smoke run: verifies baselines, NAVIA, and reusable evaluator.

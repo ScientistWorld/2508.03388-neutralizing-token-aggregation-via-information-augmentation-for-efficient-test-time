@@ -8,4 +8,8 @@ This experiment measures whether an online adaptation method improves ImageNet-s
 
 This experiment repeats the same evaluation on Gaussian-blurred ImageNet validation images. It checks whether the compressed adaptation effect holds under a second shift rather than only on noisy images.
 
+## imagenet_val_contrast_etta
+
+This experiment repeats the same evaluation on low-contrast ImageNet validation images. It adds a third deterministic shift so future agents can test whether gains are specific to a single corruption type or persist across different visual degradations.
+
 The experiment is intentionally artifact-based: methods produce prediction files, and evaluation computes accuracy and efficiency metrics from those files.

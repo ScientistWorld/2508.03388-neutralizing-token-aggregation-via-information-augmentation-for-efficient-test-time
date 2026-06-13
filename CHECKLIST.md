@@ -10,5 +10,6 @@
 - [x] Run compute job and inspect partial result.
 - [x] Run NAVIA method job to completion and inspect scores.
 - [x] Run a second corruption setting.
-- [ ] Run high-compression r=8 setting.
-- [ ] Update milestone after job result.
+- [x] Run high-compression r=8 setting.
+- [x] Update milestone after job result.
+- [ ] Run contrast corruption setting.

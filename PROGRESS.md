@@ -10,13 +10,15 @@ The resumed compute job completed the noisy ImageNet validation smoke experiment
 
 The blur extension also completed. On 256 blurred ImageNet validation samples, non-adaptive ViT-B/16 reached 71.5%, ToMe4 reached 70.3% at token keep ratio 0.756, and NAVIA4 reached 71.1% at the same token keep ratio. NAVIA improves over ToMe4 on both evaluated corruptions, supporting the core compressed-adaptation claim.
 
+The high-compression r=8 extension completed. On blur, ToMe8 reached 70.3% top-1 at token keep ratio 0.513, while NAVIA8 reached 72.3% at the same token keep ratio. On noise, ToMe8 and NAVIA8 both reached 61.7% top-1, with NAVIA8 increasing mean confidence from 0.538 to 0.581. This extends the core claim to a stronger compression setting, with the strongest gain on blur.
+
 ## Deviations from Paper
 
-The first job uses deterministic corruptions on the available shared ImageNet validation split rather than ImageNet-C/R/V2/Sketch because those OOD datasets are not present locally. The algorithmic procedure is preserved; only the evaluation data scale/domain is changed for the initial core-claim smoke run.
+The local jobs use deterministic corruptions on the available shared ImageNet validation split rather than ImageNet-C/R/V2/Sketch because those OOD datasets are not present locally. The algorithmic procedure is preserved; only the evaluation data scale/domain is changed for the scaled reproduction.
 
 ## What Remains
 
-Run the high-compression `r=8` setting on noise and blur to test the paper's claim that NAVIA remains useful when token aggregation is stronger.
+Run the contrast corruption setting at r=4 and r=8 to add a third shift type to the reusable local benchmark.
 
 ## Issues Encountered
 

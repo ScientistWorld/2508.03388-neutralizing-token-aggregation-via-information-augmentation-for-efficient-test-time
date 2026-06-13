@@ -1,6 +1,6 @@
 # Evaluation Targets
 
-Optimize OOD top-1 accuracy under a fixed token aggregation setting. The primary reusable experiment in this workspace is `imagenet_val_noise_etta`, which evaluates saved predictions on a deterministic corrupted ImageNet validation stream.
+Optimize OOD top-1 accuracy under fixed token aggregation settings. The reusable local experiments are `imagenet_val_noise_etta`, `imagenet_val_blur_etta`, and `imagenet_val_contrast_etta`, each evaluating saved predictions on a deterministic corrupted ImageNet validation stream.
 
 Target comparisons:
 

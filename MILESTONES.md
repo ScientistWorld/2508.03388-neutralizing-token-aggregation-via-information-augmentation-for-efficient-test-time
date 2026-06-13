@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -19,3 +19,7 @@
 ### [2026-06-13 03:00] - core_claim
 - NAVIA4 improved over ToMe4 at the same token keep ratio on both noisy and blurred ImageNet validation streams.
 - Efficiency constraint is measured by `token_keep_ratio`; NAVIA and ToMe are compared at the same value.
+
+### [2026-06-13 03:05] - core_claim_plus
+- Added the stronger r=8 token aggregation setting on both noise and blur.
+- NAVIA8 substantially improved over ToMe8 on blur at the same token keep ratio; on noise it matched ToMe8 top-1 while increasing mean confidence.

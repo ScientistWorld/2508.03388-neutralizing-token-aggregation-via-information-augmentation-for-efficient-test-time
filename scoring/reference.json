@@ -80,7 +80,7 @@
     },
     "imagenet_val_noise_etta": {
       "description": "Scaled local reproduction target on deterministic noisy ImageNet validation images; placeholder reference values are zero because this is not a paper-reported table.",
-      "weight": 0.025,
+      "weight": 0.0166666667,
       "primary_metric": "top1_accuracy",
       "metrics": {
         "top1_accuracy": {"higher_is_better": true, "coefficient": 1.0},
@@ -98,7 +98,25 @@
     },
     "imagenet_val_blur_etta": {
       "description": "Scaled local reproduction target on Gaussian-blurred ImageNet validation images; placeholder reference values are zero because this is not a paper-reported table.",
-      "weight": 0.025,
+      "weight": 0.0166666667,
+      "primary_metric": "top1_accuracy",
+      "metrics": {
+        "top1_accuracy": {"higher_is_better": true, "coefficient": 1.0},
+        "mean_confidence": {"higher_is_better": true, "coefficient": 0.05},
+        "token_keep_ratio": {"higher_is_better": false, "coefficient": -0.25},
+        "samples": {"higher_is_better": true, "coefficient": 0.0}
+      },
+      "results": {
+        "noadapt": {"type": "baseline", "top1_accuracy": 0.0, "mean_confidence": 0.0, "token_keep_ratio": 1.0, "samples": 0},
+        "tome4": {"type": "baseline", "top1_accuracy": 0.0, "mean_confidence": 0.0, "token_keep_ratio": 0.7563451777, "samples": 0},
+        "navia4": {"type": "proposed", "top1_accuracy": 0.0, "mean_confidence": 0.0, "token_keep_ratio": 0.7563451777, "samples": 0},
+        "tome8": {"type": "baseline", "top1_accuracy": 0.0, "mean_confidence": 0.0, "token_keep_ratio": 0.5126903553, "samples": 0},
+        "navia8": {"type": "proposed", "top1_accuracy": 0.0, "mean_confidence": 0.0, "token_keep_ratio": 0.5126903553, "samples": 0}
+      }
+    },
+    "imagenet_val_contrast_etta": {
+      "description": "Scaled local reproduction target on low-contrast ImageNet validation images; placeholder reference values are zero because this is not a paper-reported table.",
+      "weight": 0.0166666666,
       "primary_metric": "top1_accuracy",
       "metrics": {
         "top1_accuracy": {"higher_is_better": true, "coefficient": 1.0},
