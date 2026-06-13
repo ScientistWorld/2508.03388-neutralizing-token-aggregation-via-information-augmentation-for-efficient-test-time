@@ -30,4 +30,4 @@
 - The scaled core claim remains supported: NAVIA improves over matched efficiency-constrained baselines on blur and contrast and preserves the fixed efficiency budget, while noise remains mixed at the highest compression setting.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`; the core claim is reproduced on multiple scaled local shifts, while the component-ablation evidence remains partial and does not justify `secondary_claims`.
+- Completed at milestone `core_claim_plus`.
