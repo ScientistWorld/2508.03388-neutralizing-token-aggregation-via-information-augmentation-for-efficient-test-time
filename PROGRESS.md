@@ -2,7 +2,7 @@
 
 ## What Works
 
-Implemented a NAVIA reproduction runner for torchvision ViT-B/16 with ToMe-style token merging, online entropy/statistics adaptation, LayerNorm tuning, CLS embedding augmentation, and shallow CLS bias augmentation. Baseline scripts run non-adaptive and token aggregation variants through the same artifact interface.
+Implemented a NAVIA reproduction runner for torchvision ViT-B/16 with ToMe-style token merging, online entropy/statistics adaptation, LayerNorm tuning, CLS embedding augmentation, and shallow CLS bias augmentation. Baseline scripts run non-adaptive and token aggregation variants through the same artifact interface. The reusable evaluator reads saved prediction artifacts and does not import the method implementation.
 
 ## Results Achieved
 
@@ -13,6 +13,8 @@ The blur extension also completed. On 256 blurred ImageNet validation samples, n
 The high-compression r=8 extension completed. On blur, ToMe8 reached 70.3% top-1 at token keep ratio 0.513, while NAVIA8 reached 72.3% at the same token keep ratio. On noise, ToMe8 and NAVIA8 both reached 61.7% top-1, with NAVIA8 increasing mean confidence from 0.538 to 0.581. This extends the core claim to a stronger compression setting, with the strongest gain on blur.
 
 The contrast extension completed and is included in `scoring/scores.json`. On low-contrast images, NAVIA4 reached 81.6% top-1 versus ToMe4 at 82.0%, while NAVIA8 matched ToMe8 at 80.5% and improved mean confidence from 0.708 to 0.728. This setting is a useful neutral case for future agents: it preserves the same efficiency constraint but does not show a top-1 improvement for NAVIA.
+
+`python validate.py --compare` passes. The environment is packaged with `scripts/run.sh`, `scripts/reproduce.sh`, `scripts/evaluate.sh`, `environment/container.def`, and `environment/setup.sh`.
 
 ## Deviations from Paper
 
