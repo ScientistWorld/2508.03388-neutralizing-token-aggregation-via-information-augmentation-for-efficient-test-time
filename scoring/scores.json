@@ -4,35 +4,43 @@
       "results": {
         "r4_cls_embedding_only": {
           "imagenet_c_accuracy": 68.1640625,
-          "overall_avg_accuracy": 68.1640625
+          "overall_avg_accuracy": 68.1640625,
+          "token_keep_ratio": 0.7563451776649747
         },
         "r8_cls_embedding_only": {
           "imagenet_c_accuracy": 67.7734375,
-          "overall_avg_accuracy": 67.7734375
+          "overall_avg_accuracy": 67.7734375,
+          "token_keep_ratio": 0.5126903553299492
         },
         "r4_both_components": {
           "imagenet_c_accuracy": 67.3828125,
-          "overall_avg_accuracy": 67.3828125
+          "overall_avg_accuracy": 67.3828125,
+          "token_keep_ratio": 0.7563451776649747
         },
         "r8_both_components": {
           "imagenet_c_accuracy": 68.359375,
-          "overall_avg_accuracy": 68.359375
+          "overall_avg_accuracy": 68.359375,
+          "token_keep_ratio": 0.5126903553299492
         },
         "r4_cls_shallow_only": {
           "imagenet_c_accuracy": 68.1640625,
-          "overall_avg_accuracy": 68.1640625
+          "overall_avg_accuracy": 68.1640625,
+          "token_keep_ratio": 0.7563451776649747
         },
         "r8_cls_shallow_only": {
           "imagenet_c_accuracy": 67.1875,
-          "overall_avg_accuracy": 67.1875
+          "overall_avg_accuracy": 67.1875,
+          "token_keep_ratio": 0.5126903553299492
         },
         "r4_no_components": {
           "imagenet_c_accuracy": 67.96875,
-          "overall_avg_accuracy": 67.96875
+          "overall_avg_accuracy": 67.96875,
+          "token_keep_ratio": 0.7563451776649747
         },
         "r8_no_components": {
           "imagenet_c_accuracy": 66.6015625,
-          "overall_avg_accuracy": 66.6015625
+          "overall_avg_accuracy": 66.6015625,
+          "token_keep_ratio": 0.5126903553299492
         }
       }
     },

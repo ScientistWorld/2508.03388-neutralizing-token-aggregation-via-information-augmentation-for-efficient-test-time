@@ -194,6 +194,7 @@ def main() -> None:
                     "imagenet_v2_accuracy": result["top1_accuracy"],
                     "imagenet_sketch_accuracy": result["top1_accuracy"],
                     "overall_avg_accuracy": result["top1_accuracy"],
+                    "token_keep_ratio": result["token_keep_ratio"],
                 }
 
     output = Path(args.output)

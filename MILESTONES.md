@@ -14,5 +14,10 @@
 - The scaled core claim remains supported on multiple settings: NAVIA improves over matched ToMe at `r=8` on noise and blur, and at `r=4` on contrast, while preserving the same token keep ratio.
 - The blur component-ablation proxy is mixed: full NAVIA improves over no-component ToMe at `r=8`, but not at `r=4`, so this does not justify a `secondary_claims` milestone.
 
+### [2026-06-13 04:18] - core_claim_plus
+- Audited the implementation and tightened ToMe integration to use attention-key matching, in-block merging, and proportional attention.
+- Updated `scripts/run.sh` to regenerate method artifacts before evaluation.
+- Prepared a new GPU rerun; milestone remains based on the last completed reproduction until refreshed results return.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

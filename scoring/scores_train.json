@@ -8,56 +8,64 @@
           "imagenet_r_accuracy": 68.87966804979253,
           "imagenet_v2_accuracy": 68.87966804979253,
           "imagenet_sketch_accuracy": 68.87966804979253,
-          "overall_avg_accuracy": 68.87966804979253
+          "overall_avg_accuracy": 68.87966804979253,
+          "token_keep_ratio": 0.7563451776649747
         },
         "r8_cls_embedding_only": {
           "imagenet_c_accuracy": 67.21991701244814,
           "imagenet_r_accuracy": 67.21991701244814,
           "imagenet_v2_accuracy": 67.21991701244814,
           "imagenet_sketch_accuracy": 67.21991701244814,
-          "overall_avg_accuracy": 67.21991701244814
+          "overall_avg_accuracy": 67.21991701244814,
+          "token_keep_ratio": 0.5126903553299492
         },
         "r4_both_components": {
           "imagenet_c_accuracy": 68.04979253112033,
           "imagenet_r_accuracy": 68.04979253112033,
           "imagenet_v2_accuracy": 68.04979253112033,
           "imagenet_sketch_accuracy": 68.04979253112033,
-          "overall_avg_accuracy": 68.04979253112033
+          "overall_avg_accuracy": 68.04979253112033,
+          "token_keep_ratio": 0.7563451776649747
         },
         "r8_both_components": {
           "imagenet_c_accuracy": 67.63485477178423,
           "imagenet_r_accuracy": 67.63485477178423,
           "imagenet_v2_accuracy": 67.63485477178423,
           "imagenet_sketch_accuracy": 67.63485477178423,
-          "overall_avg_accuracy": 67.63485477178423
+          "overall_avg_accuracy": 67.63485477178423,
+          "token_keep_ratio": 0.5126903553299492
         },
         "r4_cls_shallow_only": {
           "imagenet_c_accuracy": 68.46473029045643,
           "imagenet_r_accuracy": 68.46473029045643,
           "imagenet_v2_accuracy": 68.46473029045643,
           "imagenet_sketch_accuracy": 68.46473029045643,
-          "overall_avg_accuracy": 68.46473029045643
+          "overall_avg_accuracy": 68.46473029045643,
+          "token_keep_ratio": 0.7563451776649747
         },
         "r8_cls_shallow_only": {
           "imagenet_c_accuracy": 66.39004149377594,
           "imagenet_r_accuracy": 66.39004149377594,
           "imagenet_v2_accuracy": 66.39004149377594,
           "imagenet_sketch_accuracy": 66.39004149377594,
-          "overall_avg_accuracy": 66.39004149377594
+          "overall_avg_accuracy": 66.39004149377594,
+          "token_keep_ratio": 0.5126903553299492
         },
         "r4_no_components": {
           "imagenet_c_accuracy": 68.46473029045643,
           "imagenet_r_accuracy": 68.46473029045643,
           "imagenet_v2_accuracy": 68.46473029045643,
           "imagenet_sketch_accuracy": 68.46473029045643,
-          "overall_avg_accuracy": 68.46473029045643
+          "overall_avg_accuracy": 68.46473029045643,
+          "token_keep_ratio": 0.7563451776649747
         },
         "r8_no_components": {
           "imagenet_c_accuracy": 65.97510373443983,
           "imagenet_r_accuracy": 65.97510373443983,
           "imagenet_v2_accuracy": 65.97510373443983,
           "imagenet_sketch_accuracy": 65.97510373443983,
-          "overall_avg_accuracy": 65.97510373443983
+          "overall_avg_accuracy": 65.97510373443983,
+          "token_keep_ratio": 0.5126903553299492
         }
       }
     },
@@ -65,7 +73,7 @@
       "results": {
         "navia4": {
           "top1_accuracy": 68.04979253112033,
-          "macro_accuracy": 69.1058410188845,
+          "macro_accuracy": 69.10584101888449,
           "mean_confidence": 0.6738429854766956,
           "expected_calibration_error": 0.06450656217163528,
           "confidence_brier": 0.12325609164070593,
@@ -76,7 +84,7 @@
         },
         "navia8": {
           "top1_accuracy": 67.63485477178423,
-          "macro_accuracy": 68.66941150636801,
+          "macro_accuracy": 68.66941150636804,
           "mean_confidence": 0.665592618271152,
           "expected_calibration_error": 0.04813673735221391,
           "confidence_brier": 0.12790197669215828,
@@ -109,7 +117,7 @@
         },
         "tome8": {
           "top1_accuracy": 65.97510373443983,
-          "macro_accuracy": 67.06752305665347,
+          "macro_accuracy": 67.06752305665349,
           "mean_confidence": 0.6336461091684603,
           "expected_calibration_error": 0.0674365219733527,
           "confidence_brier": 0.13228770184151972,
@@ -205,7 +213,7 @@
         },
         "noadapt": {
           "top1_accuracy": 70.53941908713693,
-          "macro_accuracy": 71.32202459376373,
+          "macro_accuracy": 71.32202459376371,
           "mean_confidence": 0.5746884479175836,
           "expected_calibration_error": 0.13545208151502483,
           "confidence_brier": 0.1596838076707154,

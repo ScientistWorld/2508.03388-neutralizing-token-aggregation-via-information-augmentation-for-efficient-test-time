@@ -70,6 +70,7 @@ def main() -> None:
                 experiments["component_ablation"]["results"][ablation_name] = {
                     "imagenet_c_accuracy": result["top1_accuracy"],
                     "overall_avg_accuracy": result["top1_accuracy"],
+                    "token_keep_ratio": result["token_keep_ratio"],
                 }
     out = {"experiments": experiments}
     output = Path(args.output)

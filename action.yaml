@@ -1,5 +1,5 @@
-action: done
-gpus: 0
-test: false
+action: submit
+gpus: 1
+test: true
 milestone: core_claim_plus
-notes: "Audited fresh-clone packaging; download URLs resolve and scripts/download.sh now fails on HTTP errors, retries fetches, and cleans partial Imagenette extraction."
+notes: "Rerun the full scaled NAVIA reproduction after tightening ToMe to in-block key-metric merging with proportional attention and after fixing run.sh/evaluator packaging."

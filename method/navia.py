@@ -95,7 +95,7 @@ class ImageNetStream(Dataset):
 
 
 def merge_tokens_tome(
-    x: torch.Tensor, sizes: torch.Tensor | None, r: int
+    x: torch.Tensor, sizes: torch.Tensor | None, r: int, metric: torch.Tensor | None = None
 ) -> tuple[torch.Tensor, torch.Tensor | None]:
     """Merge r image tokens with ToMe bipartite soft matching.
 
@@ -106,6 +106,7 @@ def merge_tokens_tome(
     if r <= 0 or x.shape[1] <= 3:
         return x, sizes
     cls, tokens = x[:, :1], x[:, 1:]
+    metric_tokens = tokens if metric is None else metric[:, 1:]
     bsz, n_tokens, dim = tokens.shape
     r = min(r, n_tokens // 2)
     if r <= 0:
@@ -114,13 +115,15 @@ def merge_tokens_tome(
         sizes = torch.ones(bsz, n_tokens, 1, device=x.device, dtype=x.dtype)
     a = tokens[:, 0::2]
     b = tokens[:, 1::2]
+    metric_a = metric_tokens[:, 0::2]
+    metric_b = metric_tokens[:, 1::2]
     a_sizes = sizes[:, 0::2]
     b_sizes = sizes[:, 1::2]
     if b.shape[1] == 0:
         return x, sizes
     scores = torch.matmul(
-        nn.functional.normalize(a.detach(), dim=-1),
-        nn.functional.normalize(b.detach(), dim=-1).transpose(1, 2),
+        nn.functional.normalize(metric_a.detach(), dim=-1),
+        nn.functional.normalize(metric_b.detach(), dim=-1).transpose(1, 2),
     )
     node_max, node_idx = scores.max(dim=-1)
     edge_idx = node_max.argsort(dim=-1, descending=True).unsqueeze(-1)
@@ -143,6 +146,34 @@ def merge_tokens_tome(
     out = torch.cat([cls, kept_a, merged_b], dim=1)
     out_sizes = torch.cat([kept_sizes, merged_sizes], dim=1)
     return out, out_sizes
+
+
+def self_attention_with_tome_metric(
+    attn: nn.MultiheadAttention, x: torch.Tensor, sizes: torch.Tensor | None
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """Run ViT self-attention and expose ToMe's key metric.
+
+    Official ToMe patches ViT attention to use the averaged key tensor as the
+    merge metric. When token sizes are available, proportional attention adds
+    log token size to attention logits so larger merged tokens retain weight.
+    """
+    bsz, n_tokens, dim = x.shape
+    heads = attn.num_heads
+    head_dim = dim // heads
+    qkv = nn.functional.linear(x, attn.in_proj_weight, attn.in_proj_bias)
+    qkv = qkv.reshape(bsz, n_tokens, 3, heads, head_dim).permute(2, 0, 3, 1, 4)
+    q, k, v = qkv.unbind(dim=0)
+    logits = torch.matmul(q, k.transpose(-2, -1)) / math.sqrt(head_dim)
+    if sizes is not None:
+        cls_size = torch.ones(bsz, 1, 1, device=x.device, dtype=x.dtype)
+        all_sizes = torch.cat([cls_size, sizes], dim=1).clamp_min(1e-6)
+        logits = logits + all_sizes.log().transpose(1, 2).unsqueeze(1)
+    probs = logits.softmax(dim=-1)
+    probs = nn.functional.dropout(probs, p=attn.dropout, training=attn.training)
+    out = torch.matmul(probs, v).transpose(1, 2).reshape(bsz, n_tokens, dim)
+    out = attn.out_proj(out)
+    metric = k.mean(dim=1)
+    return out, metric
 
 
 class NaviaViT(nn.Module):
@@ -171,10 +202,15 @@ class NaviaViT(nn.Module):
             if i < self.shallow_layers:
                 x = x.clone()
                 x[:, 0, :] = x[:, 0, :] + self.cls_biases[i]
-            x = block(x)
+            y = block.ln_1(x)
+            y, metric = self_attention_with_tome_metric(block.self_attention, y, token_sizes)
+            x = x + block.dropout(y)
+            x, token_sizes = merge_tokens_tome(x, token_sizes, self.r, metric=metric)
+            y = block.ln_2(x)
+            y = block.mlp(y)
+            x = x + y
             if return_features:
                 feats.append(x)
-            x, token_sizes = merge_tokens_tome(x, token_sizes, self.r)
         x = self.vit.encoder.ln(x)
         logits = self.vit.heads(x[:, 0])
         return logits, feats
