@@ -30,5 +30,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: method_runs
-notes: "Run added blur corruption setting; noise artifacts will be skipped, then evaluate noise+blur scores."
+milestone: core_claim
+notes: "Run high-compression r=8 extension for noise and blur; existing r=4 artifacts will be skipped, then evaluate the expanded matrix."

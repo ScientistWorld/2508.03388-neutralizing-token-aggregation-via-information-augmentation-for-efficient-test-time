@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -15,3 +15,7 @@
 ### [2026-06-13 02:55] - method_runs
 - NAVIA completed end to end on 256 noisy ImageNet validation samples.
 - NAVIA4 improved over ToMe4 at the same token budget, but additional settings are needed before a stronger claim.
+
+### [2026-06-13 03:00] - core_claim
+- NAVIA4 improved over ToMe4 at the same token keep ratio on both noisy and blurred ImageNet validation streams.
+- Efficiency constraint is measured by `token_keep_ratio`; NAVIA and ToMe are compared at the same value.

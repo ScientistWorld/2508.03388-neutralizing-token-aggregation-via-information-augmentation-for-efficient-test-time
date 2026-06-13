@@ -91,7 +91,9 @@
       "results": {
         "noadapt": {"type": "baseline", "top1_accuracy": 0.0, "mean_confidence": 0.0, "token_keep_ratio": 1.0, "samples": 0},
         "tome4": {"type": "baseline", "top1_accuracy": 0.0, "mean_confidence": 0.0, "token_keep_ratio": 0.7563451777, "samples": 0},
-        "navia4": {"type": "proposed", "top1_accuracy": 0.0, "mean_confidence": 0.0, "token_keep_ratio": 0.7563451777, "samples": 0}
+        "navia4": {"type": "proposed", "top1_accuracy": 0.0, "mean_confidence": 0.0, "token_keep_ratio": 0.7563451777, "samples": 0},
+        "tome8": {"type": "baseline", "top1_accuracy": 0.0, "mean_confidence": 0.0, "token_keep_ratio": 0.5126903553, "samples": 0},
+        "navia8": {"type": "proposed", "top1_accuracy": 0.0, "mean_confidence": 0.0, "token_keep_ratio": 0.5126903553, "samples": 0}
       }
     },
     "imagenet_val_blur_etta": {
@@ -107,7 +109,9 @@
       "results": {
         "noadapt": {"type": "baseline", "top1_accuracy": 0.0, "mean_confidence": 0.0, "token_keep_ratio": 1.0, "samples": 0},
         "tome4": {"type": "baseline", "top1_accuracy": 0.0, "mean_confidence": 0.0, "token_keep_ratio": 0.7563451777, "samples": 0},
-        "navia4": {"type": "proposed", "top1_accuracy": 0.0, "mean_confidence": 0.0, "token_keep_ratio": 0.7563451777, "samples": 0}
+        "navia4": {"type": "proposed", "top1_accuracy": 0.0, "mean_confidence": 0.0, "token_keep_ratio": 0.7563451777, "samples": 0},
+        "tome8": {"type": "baseline", "top1_accuracy": 0.0, "mean_confidence": 0.0, "token_keep_ratio": 0.5126903553, "samples": 0},
+        "navia8": {"type": "proposed", "top1_accuracy": 0.0, "mean_confidence": 0.0, "token_keep_ratio": 0.5126903553, "samples": 0}
       }
     }
   }

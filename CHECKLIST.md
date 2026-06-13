@@ -9,5 +9,6 @@
 - [x] Add container and setup scripts.
 - [x] Run compute job and inspect partial result.
 - [x] Run NAVIA method job to completion and inspect scores.
-- [ ] Run a second corruption setting.
+- [x] Run a second corruption setting.
+- [ ] Run high-compression r=8 setting.
 - [ ] Update milestone after job result.
