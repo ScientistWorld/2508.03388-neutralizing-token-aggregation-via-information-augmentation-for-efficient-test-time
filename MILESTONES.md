@@ -9,5 +9,10 @@
 - NAVIA matches or beats matched ToMe at the same token keep ratio across noise, blur, and contrast settings, with top-1 gains on blur, contrast, and high-compression noise.
 - Added a fidelity pass for weighted ToMe merging and prepared component ablation variants for the next job.
 
+### [2026-06-13 03:42] - core_claim_plus
+- Job `097d1d19-212` completed with the token-size weighted ToMe merge and NAVIA component ablations.
+- The scaled core claim remains supported on multiple settings: NAVIA improves over matched ToMe at `r=8` on noise and blur, and at `r=4` on contrast, while preserving the same token keep ratio.
+- The blur component-ablation proxy is mixed: full NAVIA improves over no-component ToMe at `r=8`, but not at `r=4`, so this does not justify a `secondary_claims` milestone.
+
 ## Stop Justification
-- Not stopped; submitting a follow-up job to recompute scores with the weighted merge and ablations.
+- Stopped at `core_claim_plus` with a validated, reusable environment. Pushing higher would require acquiring and running the full paper OOD benchmark suite, and the scaled component-ablation proxy does not consistently reproduce the secondary ablation claim.

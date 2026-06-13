@@ -18,4 +18,4 @@
 - [x] Remove compute-node downloads from run scripts.
 - [x] Replace zero local reference placeholders with completed local benchmark values.
 - [x] Remove generated job and trajectory artifacts from git tracking.
-- [ ] Run recompute job with weighted merge and component ablations.
+- [x] Run recompute job with weighted merge and component ablations.

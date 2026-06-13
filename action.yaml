@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Audited and fixed deliverables; recompute the scaled NAVIA matrix with weighted ToMe merging and add blur component ablations for navia_embed/navia_shallow."
+notes: "Weighted-ToMe recompute and blur component ablations completed; core claim remains supported on multiple scaled settings, with mixed secondary ablation results."
