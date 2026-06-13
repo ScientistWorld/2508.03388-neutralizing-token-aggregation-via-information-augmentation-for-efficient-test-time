@@ -365,7 +365,7 @@
       }
     },
     "imagenet_val_noise_etta": {
-      "description": "Scaled local benchmark reference from the last completed reproduction run on deterministic noisy ImageNet-style validation images; not a paper-reported table.",
+      "description": "Scaled local benchmark reference from the final verified local reproduction run on deterministic noisy ImageNet-style validation images; not a paper-reported table.",
       "weight": 0.06,
       "primary_metric": "top1_accuracy",
       "metrics": {
@@ -418,43 +418,43 @@
       "results": {
         "navia4": {
           "type": "proposed",
-          "top1_accuracy": 67.7734375,
-          "mean_confidence": 0.6141628881741781,
+          "top1_accuracy": 68.1640625,
+          "mean_confidence": 0.625479840033222,
           "token_keep_ratio": 0.7563451776649747,
           "samples": 512
         },
         "navia8": {
           "type": "proposed",
-          "top1_accuracy": 67.1875,
-          "mean_confidence": 0.603687597969838,
+          "top1_accuracy": 65.625,
+          "mean_confidence": 0.6159255708553246,
           "token_keep_ratio": 0.5126903553299492,
           "samples": 512
         },
         "noadapt": {
           "type": "baseline",
           "top1_accuracy": 68.359375,
-          "mean_confidence": 0.5647825297019153,
+          "mean_confidence": 0.5647824751031294,
           "token_keep_ratio": 1.0,
           "samples": 512
         },
         "tome4": {
           "type": "baseline",
-          "top1_accuracy": 67.7734375,
-          "mean_confidence": 0.5491281258655363,
+          "top1_accuracy": 67.1875,
+          "mean_confidence": 0.559446009050589,
           "token_keep_ratio": 0.7563451776649747,
           "samples": 512
         },
         "tome8": {
           "type": "baseline",
-          "top1_accuracy": 66.6015625,
-          "mean_confidence": 0.5395273143949453,
+          "top1_accuracy": 66.015625,
+          "mean_confidence": 0.5504379020385386,
           "token_keep_ratio": 0.5126903553299492,
           "samples": 512
         }
       }
     },
     "imagenet_val_blur_etta": {
-      "description": "Scaled local benchmark reference from the last completed reproduction run on Gaussian-blurred ImageNet-style validation images; not a paper-reported table.",
+      "description": "Scaled local benchmark reference from the final verified local reproduction run on Gaussian-blurred ImageNet-style validation images; not a paper-reported table.",
       "weight": 0.06,
       "primary_metric": "top1_accuracy",
       "metrics": {
@@ -508,42 +508,42 @@
         "navia4": {
           "type": "proposed",
           "top1_accuracy": 67.96875,
-          "mean_confidence": 0.6844193183715106,
+          "mean_confidence": 0.6946442582266172,
           "token_keep_ratio": 0.7563451776649747,
           "samples": 512
         },
         "navia8": {
           "type": "proposed",
-          "top1_accuracy": 67.578125,
-          "mean_confidence": 0.6807738363131648,
+          "top1_accuracy": 67.96875,
+          "mean_confidence": 0.6886794955426012,
           "token_keep_ratio": 0.5126903553299492,
           "samples": 512
         },
         "noadapt": {
           "type": "baseline",
           "top1_accuracy": 67.96875,
-          "mean_confidence": 0.6727187784345006,
+          "mean_confidence": 0.6727187604628853,
           "token_keep_ratio": 1.0,
           "samples": 512
         },
         "tome4": {
           "type": "baseline",
-          "top1_accuracy": 67.1875,
-          "mean_confidence": 0.6602824860092369,
+          "top1_accuracy": 67.7734375,
+          "mean_confidence": 0.6704268695684732,
           "token_keep_ratio": 0.7563451776649747,
           "samples": 512
         },
         "tome8": {
           "type": "baseline",
-          "top1_accuracy": 66.40625,
-          "mean_confidence": 0.6441581627950654,
+          "top1_accuracy": 67.1875,
+          "mean_confidence": 0.6656127400055993,
           "token_keep_ratio": 0.5126903553299492,
           "samples": 512
         }
       }
     },
     "imagenet_val_contrast_etta": {
-      "description": "Scaled local benchmark reference from the last completed reproduction run on low-contrast ImageNet-style validation images; not a paper-reported table.",
+      "description": "Scaled local benchmark reference from the final verified local reproduction run on low-contrast ImageNet-style validation images; not a paper-reported table.",
       "weight": 0.06,
       "primary_metric": "top1_accuracy",
       "metrics": {
@@ -597,35 +597,35 @@
         "navia4": {
           "type": "proposed",
           "top1_accuracy": 83.984375,
-          "mean_confidence": 0.7494288392190356,
+          "mean_confidence": 0.7572811836143956,
           "token_keep_ratio": 0.7563451776649747,
           "samples": 512
         },
         "navia8": {
           "type": "proposed",
-          "top1_accuracy": 82.2265625,
-          "mean_confidence": 0.7341534721490461,
+          "top1_accuracy": 83.3984375,
+          "mean_confidence": 0.7518077471177094,
           "token_keep_ratio": 0.5126903553299492,
           "samples": 512
         },
         "noadapt": {
           "type": "baseline",
           "top1_accuracy": 83.203125,
-          "mean_confidence": 0.7349076844693627,
+          "mean_confidence": 0.7349076357349986,
           "token_keep_ratio": 1.0,
           "samples": 512
         },
         "tome4": {
           "type": "baseline",
-          "top1_accuracy": 83.0078125,
-          "mean_confidence": 0.719150562552386,
+          "top1_accuracy": 83.3984375,
+          "mean_confidence": 0.73189722445386,
           "token_keep_ratio": 0.7563451776649747,
           "samples": 512
         },
         "tome8": {
           "type": "baseline",
-          "top1_accuracy": 81.8359375,
-          "mean_confidence": 0.6979753117193468,
+          "top1_accuracy": 82.6171875,
+          "mean_confidence": 0.7247685286711203,
           "token_keep_ratio": 0.5126903553299492,
           "samples": 512
         }

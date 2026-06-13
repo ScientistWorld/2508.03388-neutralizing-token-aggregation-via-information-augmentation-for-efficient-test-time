@@ -24,5 +24,10 @@
 - Removed method leaks from from-scratch-facing documentation and rebalanced the scored local experiment weights.
 - Static validation passes, but the latest method code still needs the prepared GPU rerun before permanent final sign-off.
 
+### [2026-06-13 04:45] - core_claim_plus
+- Job `c5d3990d-83b` completed successfully with the stricter in-block ToMe/NAVIA implementation.
+- `python validate.py --compare` passes on the refreshed `scores.json`, `scores_train.json`, and `scores_test.json`.
+- The scaled core claim remains supported: NAVIA improves over matched efficiency-constrained baselines on blur and contrast and preserves the fixed efficiency budget, while noise remains mixed at the highest compression setting.
+
 ## Stop Justification
-- Current completed milestone remains `core_claim_plus`; final sign-off is pending a refreshed GPU rerun after the latest method-code audit.
+- Completed at milestone `core_claim_plus`; the core claim is reproduced on multiple scaled local shifts, while the component-ablation evidence remains partial and does not justify `secondary_claims`.

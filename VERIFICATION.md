@@ -2,7 +2,7 @@
 
 ## Initial Assessment
 
-The workspace claimed `core_claim_plus` from a completed scaled reproduction run. The claim was broadly justified by existing artifacts, but the method implementation had been revised after the last completed GPU run, so the current `scores.json` is stale relative to the latest code.
+The workspace claimed `core_claim_plus` from a completed scaled reproduction run. After final packaging fixes, job `c5d3990d-83b` reran the stricter method implementation and refreshed the scored artifacts successfully.
 
 ## Issues Found
 
@@ -10,7 +10,7 @@ The workspace claimed `core_claim_plus` from a completed scaled reproduction run
 - minor: Method-agnostic documentation leaked architecture and implementation-family wording in `briefing/problem.md`, `briefing/evaluation.md`, and `scoring/EXPERIMENTS.md`.
 - minor: The reproduced-experiment weights in `reference.json` overemphasized the diagnostic ablation after gym-side renormalization.
 - minor: Nonzero coefficients existed for auxiliary local metrics that are not emitted by the current `scores.json` artifact contract.
-- blocking-for-final-done: Latest method code has not yet been rerun on GPU after the implementation tightening.
+- minor: The component-ablation evidence remains mixed in the scaled local setting, so the milestone should stay at `core_claim_plus`.
 
 ## Fixes Applied
 
@@ -19,13 +19,14 @@ The workspace claimed `core_claim_plus` from a completed scaled reproduction run
 - Rebalanced `reference.json` so the reproduced local distribution-shift experiments carry most of the renormalized gym weight, with the ablation as a lower-weight diagnostic.
 - Set unproduced auxiliary local metric coefficients to `0.0`; scoring now rewards top-1 accuracy and the efficiency constraint.
 - Verified all `scripts/download.sh` URLs return HTTP 200 with `curl -I -L --max-time 15`.
-- Ran `python validate.py --compare`; all checks passed after staging the new tracked data module.
+- Ran job `c5d3990d-83b`; it completed with exit code 0 and refreshed `scoring/scores.json`, `scores_train.json`, and `scores_test.json`.
+- Ran `python validate.py --compare`; all checks passed on the refreshed artifacts.
 
 ## Final Judgment
 
-The workspace is structurally ready for gym use, and the previous `core_claim_plus` milestone should not be downgraded. However, final permanent `done` should wait for the prepared GPU rerun because the latest method implementation differs from the artifacts currently in `scoring/scores.json`.
+The workspace is ready for gym use. The stricter method implementation runs end to end, evaluation is artifact-based and method-agnostic, download URLs are verified, and the refreshed scores support the scaled core claim on multiple local shifts. The milestone should remain `core_claim_plus` because the secondary ablation claim is only partially reproduced.
 
 - Milestone: core_claim_plus
-- Ready for gym use: partial
-- Confidence: medium
-- Key limitation: latest code requires a refreshed GPU rerun before final done
+- Ready for gym use: yes
+- Confidence: high
+- Key limitation: scaled Imagenette-backed shifts rather than the full ImageNet-C/R/V2/Sketch benchmark suite
