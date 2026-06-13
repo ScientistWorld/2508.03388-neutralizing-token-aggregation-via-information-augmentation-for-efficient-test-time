@@ -1,3 +1,3 @@
 action: done
 milestone: core_claim_plus
-notes: "Final validation passed with python validate.py --compare; refreshed scores from rerun c5d3990d-83b validate and the gym is ready at core_claim_plus."
+notes: "Final verifier pass complete: documentation, scoring, downloads, and train/test wiring validate; gym is ready at core_claim_plus."

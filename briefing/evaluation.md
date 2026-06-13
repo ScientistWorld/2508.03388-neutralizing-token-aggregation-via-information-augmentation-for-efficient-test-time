@@ -13,4 +13,4 @@ The paper reports ImageNet-style robustness results on ImageNet-C severity 5, Im
 
 ## Evaluation Protocol
 
-Methods write prediction JSONL artifacts containing `label`, `prediction`, and `confidence`. `scripts/evaluate.sh` reads those artifacts only and writes `scoring/scores.json`; it does not import or rerun `method/`. The initial reproduction uses a deterministic corrupted ImageNet validation stream so the pipeline can run with available data while preserving the online unlabeled evaluation procedure.
+Methods write prediction JSONL artifacts containing `label`, `prediction`, and `confidence`. `scripts/evaluate.sh` reads those artifacts only and writes `scoring/scores.json`; it does not import or rerun `method/`. This benchmark uses a deterministic corrupted ImageNet validation stream so the pipeline can run with available data while preserving the online unlabeled evaluation procedure.

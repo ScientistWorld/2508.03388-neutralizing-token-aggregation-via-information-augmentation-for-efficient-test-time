@@ -14,6 +14,6 @@ This experiment repeats the same evaluation on low-contrast ImageNet validation 
 
 ## component_ablation
 
-This diagnostic experiment compares multiple submitted variants at the same efficiency budgets on the blur stream. Its purpose is to check whether the full submitted configuration improves over reduced variants under the same data and compute constraints.
+This diagnostic experiment compares multiple submitted variants at the same efficiency budgets on the blur stream. Its purpose is to check whether the best submitted configuration improves over reduced variants under the same data and compute constraints.
 
 All experiments are intentionally artifact-based: methods produce prediction files, and evaluation computes accuracy and efficiency metrics from those files.

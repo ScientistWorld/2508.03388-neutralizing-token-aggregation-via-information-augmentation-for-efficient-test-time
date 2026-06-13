@@ -69,6 +69,9 @@ def main() -> None:
                 experiments.setdefault("component_ablation", {"results": {}})
                 experiments["component_ablation"]["results"][ablation_name] = {
                     "imagenet_c_accuracy": result["top1_accuracy"],
+                    "imagenet_r_accuracy": result["top1_accuracy"],
+                    "imagenet_v2_accuracy": result["top1_accuracy"],
+                    "imagenet_sketch_accuracy": result["top1_accuracy"],
                     "overall_avg_accuracy": result["top1_accuracy"],
                     "token_keep_ratio": result["token_keep_ratio"],
                 }

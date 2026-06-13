@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-13 04:55] - core_claim_plus
+- Completed final verifier pass for structure, scoring, train/test wiring, URL portability, and method-agnostic documentation.
+- Tightened scoring documentation and local-reference notes; removed generated job logs from git tracking.
+- `python validate.py --compare` passes; milestone remains `core_claim_plus`.
+
 ### [2026-06-13 03:27] - core_claim_plus
 - Completed the scaled portable matrix on the public Imagenette-backed ImageNet stream.
 - NAVIA matches or beats matched ToMe at the same token keep ratio across noise, blur, and contrast settings, with top-1 gains on blur, contrast, and high-compression noise.

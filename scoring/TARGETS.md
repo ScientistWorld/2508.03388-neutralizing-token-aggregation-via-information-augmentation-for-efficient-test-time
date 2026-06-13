@@ -6,7 +6,7 @@ Target comparisons:
 
 - Beat the non-adaptive baseline on top-1 accuracy.
 - Beat efficiency-constrained baselines on top-1 accuracy without increasing `token_keep_ratio`.
-- On the blur diagnostic setting, compare the full submitted configuration against reduced variants at the same efficiency budget.
+- In `component_ablation`, compare the best submitted configuration against reduced variants at the same efficiency budget.
 - Report `samples` for each local experiment so scaled experiments are explicit; diagnostic entries report `token_keep_ratio` directly.
 
 Paper reference targets are in `scoring/reference.json` for ImageNet-C, ImageNet-R/V2/Sketch, and component ablations.

@@ -10,4 +10,4 @@ Test-time adaptation can improve robustness to corruptions and style shifts, but
 
 ## Success Criteria
 
-A successful method should improve top-1 accuracy on shifted ImageNet-style evaluation streams relative to non-adaptive or efficiency-constrained baselines, while keeping an explicit efficiency constraint such as reduced compute, limited processed representation size, or limited parameter updates.
+A successful method should improve top-1 accuracy on shifted ImageNet-style evaluation streams relative to non-adaptive or efficiency-constrained baselines, while keeping an explicit efficiency constraint such as reduced compute, limited processed input/representation budget, or limited parameter updates.
