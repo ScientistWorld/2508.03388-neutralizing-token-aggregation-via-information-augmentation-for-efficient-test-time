@@ -2,10 +2,22 @@
   "experiments": {
     "imagenet_val_noise_etta": {
       "results": {
+        "navia4": {
+          "top1_accuracy": 61.328125,
+          "mean_confidence": 0.5887326085794484,
+          "token_keep_ratio": 0.7563451776649747,
+          "samples": 256
+        },
         "noadapt": {
           "top1_accuracy": 62.109375,
           "mean_confidence": 0.5633318949767272,
           "token_keep_ratio": 1.0,
+          "samples": 256
+        },
+        "tome4": {
+          "top1_accuracy": 60.9375,
+          "mean_confidence": 0.5492780061467784,
+          "token_keep_ratio": 0.7563451776649747,
           "samples": 256
         }
       }
