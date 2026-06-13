@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -9,5 +9,10 @@
 - Ran artifact-based evaluations on deterministic ImageNet validation shifts for noise, blur, and contrast at r=4 and r=8 compression.
 - NAVIA improves over matched ToMe compression on blur and noise, with the strongest gain on blur at r=8, while preserving the reduced token keep ratio.
 
+### [2026-06-13 03:13] - core_claim
+- Continued-agent audit found the implementation and evaluator are real, but `scripts/download.sh` could not populate the dataset path on a fresh clone because full ImageNet is gated.
+- Replaced the dataset failure path with a verified public Imagenette2-160 download that preserves ImageNet class IDs and the same online ETTA procedure.
+- Reset current milestone to `core_claim` pending a fresh compute run on the portable dataset path.
+
 ## Stop Justification
-- Completed at milestone `core_claim_plus`.
+- Continuing from reset milestone; fresh portable-dataset job pending.

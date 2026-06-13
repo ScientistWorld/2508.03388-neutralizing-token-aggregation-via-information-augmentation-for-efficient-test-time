@@ -7,6 +7,16 @@ cd "$ROOT"
 scripts/download.sh
 rm -rf checkpoints/navia_outputs
 mkdir -p checkpoints/navia_outputs
-MAX_SAMPLES="${MAX_SAMPLES:-512}" SOURCE_SAMPLES="${SOURCE_SAMPLES:-128}" scripts/baseline.sh
-MAX_SAMPLES="${MAX_SAMPLES:-512}" SOURCE_SAMPLES="${SOURCE_SAMPLES:-128}" scripts/method.sh
+MAX_SAMPLES="${MAX_SAMPLES:-512}"
+SOURCE_SAMPLES="${SOURCE_SAMPLES:-128}"
+BATCH_SIZE="${BATCH_SIZE:-32}"
+CORRUPTIONS="${CORRUPTIONS:-noise blur contrast}"
+R_VALUES="${R_VALUES:-4 8}"
+
+for CORR in $CORRUPTIONS; do
+  for RVAL in $R_VALUES; do
+    CORRUPTION="$CORR" R="$RVAL" MAX_SAMPLES="$MAX_SAMPLES" SOURCE_SAMPLES="$SOURCE_SAMPLES" BATCH_SIZE="$BATCH_SIZE" scripts/baseline.sh
+    CORRUPTION="$CORR" R="$RVAL" MAX_SAMPLES="$MAX_SAMPLES" SOURCE_SAMPLES="$SOURCE_SAMPLES" BATCH_SIZE="$BATCH_SIZE" scripts/method.sh
+  done
+done
 scripts/evaluate.sh

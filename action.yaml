@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: submit
 gpus: 1
-test: false
-milestone: core_claim_plus
-notes: "NAVIA reproduction gym is packaged and validated. Scaled ImageNet validation shifts show NAVIA improving over matched ToMe compression on blur/noise and preserving token-efficiency constraints; contrast is documented as a neutral setting."
+test: true
+milestone: core_claim
+notes: "Audit found and fixed non-portable gated-ImageNet data path. Run full local NAVIA/ToMe/noadapt matrix on verified public Imagenette2-160 fallback and regenerate scores from artifacts."

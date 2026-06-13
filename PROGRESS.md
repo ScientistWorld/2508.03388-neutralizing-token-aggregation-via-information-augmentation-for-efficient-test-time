@@ -4,6 +4,8 @@
 
 Implemented a NAVIA reproduction runner for torchvision ViT-B/16 with ToMe-style token merging, online entropy/statistics adaptation, LayerNorm tuning, CLS embedding augmentation, and shallow CLS bias augmentation. Baseline scripts run non-adaptive and token aggregation variants through the same artifact interface. The reusable evaluator reads saved prediction artifacts and does not import the method implementation.
 
+Continued-agent audit: the method is not a surrogate, `eval/` remains independent from `method/`, and `python validate.py --compare` passes on existing artifacts.
+
 ## Results Achieved
 
 The resumed compute job completed the noisy ImageNet validation smoke experiment. On 256 deterministic noisy samples, non-adaptive ViT-B/16 reached 62.1% top-1 accuracy, ToMe4 reached 60.9% at token keep ratio 0.756, and NAVIA4 reached 61.3% at the same token keep ratio. NAVIA therefore runs end to end and improves over token aggregation alone, but the result is still below uncompressed noadapt.
@@ -20,6 +22,8 @@ The contrast extension completed and is included in `scoring/scores.json`. On lo
 
 The local jobs use deterministic corruptions on the available shared ImageNet validation split rather than ImageNet-C/R/V2/Sketch because those OOD datasets are not present locally. The algorithmic procedure is preserved; only the evaluation data scale/domain is changed for the scaled reproduction.
 
+Fresh-clone portability fix: full ImageNet is gated, so `scripts/download.sh` now fetches the verified public Imagenette2-160 archive and installs it at `data/downloads/imagenet` when no ImageNet-format dataset is already present. Imagenette uses a 10-class ImageNet-label subset with `train/` and `val/` folders, preserving the ImageNet class-index label space while reducing the benchmark scope.
+
 ## What Remains
 
 Higher milestones would require acquiring and running the full paper benchmark suite: ImageNet-C severity 5 plus ImageNet-R, ImageNet-V2, ImageNet-Sketch, and component ablations. The current environment is ready as a scaled reusable gym with three deterministic ImageNet validation shifts and two compression rates.
@@ -29,3 +33,5 @@ Higher milestones would require acquiring and running the full paper benchmark s
 `/home/user/shared/models` is mounted read-only, so the ViT-B/16 checkpoint was downloaded into workspace `data/downloads/` instead of the shared cache.
 
 The first GPU test job was killed with Hive reporting "Job orphaned: node reassigned to a newer running job." Scripts now preserve completed artifacts and skip runs whose metadata already exists.
+
+Audit issue fixed on 2026-06-13: the previous `download.sh` exited if `data/downloads/imagenet` was absent, which made the gym non-portable. The script now uses a verified public Imagenette2-160 fallback.

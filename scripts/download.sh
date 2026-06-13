@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Estimated downloads: 331 MB for torchvision ViT-B/16 weights plus 35 KB class map.
-# Disk usage: about 332 MB in data/downloads, excluding any externally provided ImageNet.
+# Estimated downloads: 331 MB for torchvision ViT-B/16 weights, 35 KB class map,
+# and 94.4 MB for Imagenette2-160 when a local ImageNet-format dataset is absent.
+# Disk usage: about 760 MB after extracting Imagenette2-160.
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
@@ -18,10 +19,9 @@ mkdir -p data/downloads
     -o data/downloads/vit_b_16-c867db91.pth
 
 if [ ! -e data/downloads/imagenet ]; then
-  cat >&2 <<'MSG'
-ImageNet is required at data/downloads/imagenet with train/ and val/ class folders.
-The original ImageNet download is gated by its license, so this script cannot fetch it
-without user credentials. Place or symlink an authorized copy before running jobs.
-MSG
-  exit 1
+  [ -e data/downloads/imagenette2-160.tgz ] || \
+    curl -L https://s3.amazonaws.com/fast-ai-imageclas/imagenette2-160.tgz \
+      -o data/downloads/imagenette2-160.tgz
+  tar -xzf data/downloads/imagenette2-160.tgz -C data/downloads
+  mv data/downloads/imagenette2-160 data/downloads/imagenet
 fi
