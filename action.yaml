@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "CPU scoring run: execute evaluate_train.sh and evaluate_test.sh against existing checkpoints/navia_outputs; write split score files."
+notes: "Stable hash-bucket artifact split; 175 train and 175 test metric values. Train/test primary gaps are comparable: blur within about 1.7 pp, contrast test higher by about 1.4-4.7 pp, noise test lower by about 1.7-5.5 pp. Component ablation is a single blur-slice proxy; duplicated OOD aliases are diagnostic-only."

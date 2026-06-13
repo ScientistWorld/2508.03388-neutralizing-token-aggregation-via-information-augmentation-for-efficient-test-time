@@ -260,28 +260,28 @@
       "metrics": {
         "imagenet_c_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.25,
-          "description": "ImageNet-C accuracy contribution for the component comparison."
+          "coefficient": 0.0,
+          "description": "Diagnostic alias for the scaled blur-slice component proxy; not independently rewarded in the train/test split."
         },
         "imagenet_r_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.25,
-          "description": "ImageNet-R accuracy contribution for the component comparison."
+          "coefficient": 0.0,
+          "description": "Diagnostic alias for the scaled blur-slice component proxy; not independently rewarded in the train/test split."
         },
         "imagenet_v2_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.25,
-          "description": "ImageNet-V2 accuracy contribution for the component comparison."
+          "coefficient": 0.0,
+          "description": "Diagnostic alias for the scaled blur-slice component proxy; not independently rewarded in the train/test split."
         },
         "imagenet_sketch_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.25,
-          "description": "ImageNet-Sketch accuracy contribution for the component comparison."
+          "coefficient": 0.0,
+          "description": "Diagnostic alias for the scaled blur-slice component proxy; not independently rewarded in the train/test split."
         },
         "overall_avg_accuracy": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Average accuracy across the component-ablation benchmark settings."
+          "description": "Single measured accuracy proxy for the local component-ablation split."
         }
       },
       "results": {
