@@ -8,6 +8,12 @@
           "token_keep_ratio": 0.7563451776649747,
           "samples": 256
         },
+        "navia8": {
+          "top1_accuracy": 72.265625,
+          "mean_confidence": 0.6553733960172394,
+          "token_keep_ratio": 0.5126903553299492,
+          "samples": 256
+        },
         "noadapt": {
           "top1_accuracy": 71.484375,
           "mean_confidence": 0.6650691959657706,
@@ -18,6 +24,12 @@
           "top1_accuracy": 70.3125,
           "mean_confidence": 0.6540829638252035,
           "token_keep_ratio": 0.7563451776649747,
+          "samples": 256
+        },
+        "tome8": {
+          "top1_accuracy": 70.3125,
+          "mean_confidence": 0.6408112189383246,
+          "token_keep_ratio": 0.5126903553299492,
           "samples": 256
         }
       }
@@ -30,6 +42,12 @@
           "token_keep_ratio": 0.7563451776649747,
           "samples": 256
         },
+        "navia8": {
+          "top1_accuracy": 61.71875,
+          "mean_confidence": 0.5808629971143091,
+          "token_keep_ratio": 0.5126903553299492,
+          "samples": 256
+        },
         "noadapt": {
           "top1_accuracy": 62.109375,
           "mean_confidence": 0.5633318949767272,
@@ -40,6 +58,12 @@
           "top1_accuracy": 60.9375,
           "mean_confidence": 0.5492780061467784,
           "token_keep_ratio": 0.7563451776649747,
+          "samples": 256
+        },
+        "tome8": {
+          "top1_accuracy": 61.71875,
+          "mean_confidence": 0.5380288918386213,
+          "token_keep_ratio": 0.5126903553299492,
           "samples": 256
         }
       }
