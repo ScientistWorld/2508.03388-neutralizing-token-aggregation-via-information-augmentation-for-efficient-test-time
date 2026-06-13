@@ -6,7 +6,7 @@ Implemented a NAVIA reproduction runner for torchvision ViT-B/16 with ToMe-style
 
 ## Results Achieved
 
-No compute-node results yet in this turn. `scripts/run.sh` is configured to run a smoke-size ImageNet validation corruption experiment and write `scoring/scores.json`.
+The first compute job completed the non-adaptive baseline before the scheduler orphaned the job. On 256 deterministic noisy ImageNet validation samples, non-adaptive ViT-B/16 reached 62.1% top-1 accuracy. Token aggregation and NAVIA did not finish in that job, so no method milestone is claimed yet.
 
 ## Deviations from Paper
 
@@ -19,3 +19,5 @@ Run the submitted job, inspect accuracy versus baselines, and expand to larger s
 ## Issues Encountered
 
 `/home/user/shared/models` is mounted read-only, so the ViT-B/16 checkpoint was downloaded into workspace `data/downloads/` instead of the shared cache.
+
+The first GPU test job was killed with Hive reporting "Job orphaned: node reassigned to a newer running job." Scripts now preserve completed artifacts and skip runs whose metadata already exists.

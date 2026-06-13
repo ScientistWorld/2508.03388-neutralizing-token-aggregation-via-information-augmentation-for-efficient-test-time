@@ -1,0 +1,14 @@
+{
+  "experiments": {
+    "imagenet_val_noise_etta": {
+      "results": {
+        "noadapt": {
+          "top1_accuracy": 62.109375,
+          "mean_confidence": 0.5633318949767272,
+          "token_keep_ratio": 1.0,
+          "samples": 256
+        }
+      }
+    }
+  }
+}

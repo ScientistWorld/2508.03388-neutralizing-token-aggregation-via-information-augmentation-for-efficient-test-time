@@ -29,6 +29,6 @@
 
 action: submit
 gpus: 1
-test: true
+test: false
 milestone: none
-notes: "GPU smoke job for NAVIA: run noadapt, ToMe4, NAVIA4 on 256 corrupted ImageNet-val samples and write scoring/scores.json."
+notes: "Resume NAVIA smoke run on normal GPU pool after test-node orphaning; skip completed noadapt, run ToMe4 and NAVIA4, then evaluate."

@@ -2,7 +2,7 @@
   "experiments": {
     "imagenet_c_severity5": {
       "description": "ImageNet-C severity 5 top-1 accuracy averaged over 15 corruptions, with forward-pass GFLOPs reported as the compute constraint.",
-      "weight": 0.4,
+      "weight": 0.38,
       "primary_metric": "avg_accuracy",
       "metrics": {
         "avg_accuracy": {"higher_is_better": true, "coefficient": 1.0},
@@ -29,7 +29,7 @@
     },
     "imagenet_r_v2_sketch": {
       "description": "Top-1 accuracy on ImageNet-R, ImageNet-V2, and ImageNet-Sketch, averaged across the three datasets, with GFLOPs for the corresponding inference setting.",
-      "weight": 0.4,
+      "weight": 0.38,
       "primary_metric": "avg_accuracy",
       "metrics": {
         "imagenet_r_accuracy": {"higher_is_better": true, "coefficient": 0.3},
@@ -58,7 +58,7 @@
     },
     "component_ablation": {
       "description": "Component ablation on four OOD benchmark averages, comparing variants with neither, either, or both NAVIA components enabled at r=4 and r=8.",
-      "weight": 0.2,
+      "weight": 0.19,
       "primary_metric": "overall_avg_accuracy",
       "metrics": {
         "imagenet_c_accuracy": {"higher_is_better": true, "coefficient": 0.25},
@@ -76,6 +76,22 @@
         "r8_cls_embedding_only": {"type": "proposed", "imagenet_c_accuracy": 69.3, "imagenet_r_accuracy": 67.5, "imagenet_v2_accuracy": 75.0, "imagenet_sketch_accuracy": 52.9, "overall_avg_accuracy": 66.2},
         "r8_cls_shallow_only": {"type": "proposed", "imagenet_c_accuracy": 69.5, "imagenet_r_accuracy": 67.3, "imagenet_v2_accuracy": 74.7, "imagenet_sketch_accuracy": 53.0, "overall_avg_accuracy": 66.1},
         "r8_both_components": {"type": "proposed", "imagenet_c_accuracy": 69.8, "imagenet_r_accuracy": 68.4, "imagenet_v2_accuracy": 75.2, "imagenet_sketch_accuracy": 53.4, "overall_avg_accuracy": 66.7}
+      }
+    },
+    "imagenet_val_noise_etta": {
+      "description": "Scaled local reproduction target on deterministic noisy ImageNet validation images; placeholder reference values are zero because this is not a paper-reported table.",
+      "weight": 0.05,
+      "primary_metric": "top1_accuracy",
+      "metrics": {
+        "top1_accuracy": {"higher_is_better": true, "coefficient": 1.0},
+        "mean_confidence": {"higher_is_better": true, "coefficient": 0.05},
+        "token_keep_ratio": {"higher_is_better": false, "coefficient": -0.25},
+        "samples": {"higher_is_better": true, "coefficient": 0.0}
+      },
+      "results": {
+        "noadapt": {"type": "baseline", "top1_accuracy": 0.0, "mean_confidence": 0.0, "token_keep_ratio": 1.0, "samples": 0},
+        "tome4": {"type": "baseline", "top1_accuracy": 0.0, "mean_confidence": 0.0, "token_keep_ratio": 0.7563451777, "samples": 0},
+        "navia4": {"type": "proposed", "top1_accuracy": 0.0, "mean_confidence": 0.0, "token_keep_ratio": 0.7563451777, "samples": 0}
       }
     }
   }

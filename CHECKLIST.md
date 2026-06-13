@@ -7,5 +7,6 @@
 - [x] Implement artifact-based evaluator.
 - [x] Add verified download script for weights and class map.
 - [x] Add container and setup scripts.
-- [ ] Run compute job and inspect scores.
+- [x] Run compute job and inspect partial result.
+- [ ] Run NAVIA method job to completion and inspect scores.
 - [ ] Update milestone after job result.
