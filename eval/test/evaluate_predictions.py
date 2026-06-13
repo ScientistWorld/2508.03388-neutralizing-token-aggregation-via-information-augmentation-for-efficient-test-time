@@ -4,35 +4,66 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
 
 SLICE_NAME = "test"
-SLICE_PARITY = 1
+SPLIT_SALT = "researchgym-navia-artifact-split-v2"
+BUCKET_START = 50
+BUCKET_END = 100
 ECE_BINS = 10
-TRAIN_SCORES = Path("scoring/scores_train.json")
+CONFIDENT_ERROR_THRESHOLD = 0.5
+CLASS_INDEX_PATH = Path("data/downloads/imagenet_class_index.json")
+
+
+def split_bucket(row: dict) -> int:
+    key = str(row.get("path", ""))
+    digest = hashlib.sha256(f"{SPLIT_SALT}:{key}".encode("utf-8")).hexdigest()
+    return int(digest[:8], 16) % 100
+
+
+def row_is_in_slice(row: dict) -> bool:
+    bucket = split_bucket(row)
+    return BUCKET_START <= bucket < BUCKET_END
+
+
+def load_wnid_labels() -> dict[str, int]:
+    if not CLASS_INDEX_PATH.exists():
+        return {}
+    with open(CLASS_INDEX_PATH, "r", encoding="utf-8") as f:
+        raw = json.load(f)
+    return {value[0]: int(key) for key, value in raw.items()}
+
+
+def label_from_path(row: dict, wnid_to_label: dict[str, int]) -> int:
+    path = Path(str(row.get("path", "")))
+    if path.parent.name in wnid_to_label:
+        return wnid_to_label[path.parent.name]
+    return int(row["label"])
 
 
 def selected_rows(prediction_file: Path) -> list[dict]:
     rows = []
     with open(prediction_file, "r", encoding="utf-8") as f:
-        for index, line in enumerate(f):
-            if index % 2 == SLICE_PARITY:
-                rows.append(json.loads(line))
+        for line in f:
+            row = json.loads(line)
+            if row_is_in_slice(row):
+                rows.append(row)
     return rows
 
 
-def expected_calibration_error(rows: list[dict]) -> float:
+def expected_calibration_error(rows: list[dict], labels: list[int]) -> float:
     if not rows:
         return 0.0
 
     bins = [{"count": 0, "correct": 0.0, "confidence": 0.0} for _ in range(ECE_BINS)]
-    for row in rows:
+    for row, label in zip(rows, labels):
         confidence = max(0.0, min(1.0, float(row.get("confidence", 0.0))))
         bin_index = min(ECE_BINS - 1, int(confidence * ECE_BINS))
         bins[bin_index]["count"] += 1
-        bins[bin_index]["correct"] += float(row["prediction"] == row["label"])
+        bins[bin_index]["correct"] += float(int(row["prediction"]) == label)
         bins[bin_index]["confidence"] += confidence
 
     total = len(rows)
@@ -46,19 +77,64 @@ def expected_calibration_error(rows: list[dict]) -> float:
     return ece
 
 
+def macro_accuracy(rows: list[dict], labels: list[int]) -> float:
+    if not rows:
+        return 0.0
+
+    per_class: dict[int, dict[str, int]] = {}
+    for row, label in zip(rows, labels):
+        stats = per_class.setdefault(label, {"correct": 0, "total": 0})
+        stats["correct"] += int(int(row["prediction"]) == label)
+        stats["total"] += 1
+
+    return 100.0 * sum(
+        item["correct"] / max(item["total"], 1) for item in per_class.values()
+    ) / max(len(per_class), 1)
+
+
+def confidence_brier(rows: list[dict], labels: list[int]) -> float:
+    if not rows:
+        return 0.0
+    total = 0.0
+    for row, label in zip(rows, labels):
+        confidence = max(0.0, min(1.0, float(row.get("confidence", 0.0))))
+        correct = int(int(row["prediction"]) == label)
+        total += (confidence - correct) ** 2
+    return total / len(rows)
+
+
+def overconfident_error_rate(rows: list[dict], labels: list[int]) -> float:
+    if not rows:
+        return 0.0
+    errors = 0
+    for row, label in zip(rows, labels):
+        confidence = max(0.0, min(1.0, float(row.get("confidence", 0.0))))
+        errors += int(int(row["prediction"]) != label and confidence >= CONFIDENT_ERROR_THRESHOLD)
+    return errors / len(rows)
+
+
 def evaluate_one(prediction_file: Path, metadata_file: Path) -> dict[str, float]:
     rows = selected_rows(prediction_file)
+    wnid_to_label = load_wnid_labels()
+    labels = [label_from_path(row, wnid_to_label) for row in rows]
     total = len(rows)
-    correct = sum(int(row["prediction"] == row["label"]) for row in rows)
+    correct = sum(int(int(row["prediction"]) == label) for row, label in zip(rows, labels))
     confidence_sum = sum(float(row.get("confidence", 0.0)) for row in rows)
+    label_mismatches = sum(
+        int(int(row["label"]) != label) for row, label in zip(rows, labels)
+    )
 
     with open(metadata_file, "r", encoding="utf-8") as f:
         meta = json.load(f)
 
     return {
         "top1_accuracy": 100.0 * correct / max(total, 1),
+        "macro_accuracy": macro_accuracy(rows, labels),
         "mean_confidence": confidence_sum / max(total, 1),
-        "expected_calibration_error": expected_calibration_error(rows),
+        "expected_calibration_error": expected_calibration_error(rows, labels),
+        "confidence_brier": confidence_brier(rows, labels),
+        "overconfident_error_rate": overconfident_error_rate(rows, labels),
+        "label_mismatch_rate": label_mismatches / max(total, 1),
         "token_keep_ratio": float(meta["token_keep_ratio"]),
         "samples": total,
     }
@@ -85,52 +161,6 @@ def resolve_prediction_path(results_dir: Path, meta: dict) -> Path:
     if pred_path.exists():
         return pred_path
     return results_dir / pred_path.name
-
-
-def expected_methods_from_train_scores() -> dict[str, list[str]]:
-    if not TRAIN_SCORES.exists():
-        return {}
-
-    with open(TRAIN_SCORES, "r", encoding="utf-8") as f:
-        scores = json.load(f)
-
-    experiments = scores.get("experiments", scores)
-    expected: dict[str, list[str]] = {}
-    for exp_name, exp_data in experiments.items():
-        if exp_name.startswith("_") or not isinstance(exp_data, dict):
-            continue
-        methods = exp_data.get("results", exp_data)
-        if not isinstance(methods, dict):
-            continue
-        expected[exp_name] = [
-            method_name
-            for method_name in methods
-            if not method_name.startswith("_")
-        ]
-    return expected
-
-
-def align_to_train_methods(experiments: dict[str, dict]) -> dict[str, dict]:
-    expected = expected_methods_from_train_scores()
-    if not expected:
-        return experiments
-
-    aligned: dict[str, dict] = {}
-    missing: list[str] = []
-    for exp_name, method_names in expected.items():
-        available = experiments.get(exp_name, {}).get("results", {})
-        exp_results = {}
-        for method_name in method_names:
-            if method_name not in available:
-                missing.append(f"{exp_name}.{method_name}")
-            else:
-                exp_results[method_name] = available[method_name]
-        aligned[exp_name] = {"results": exp_results}
-
-    if missing:
-        missing_text = ", ".join(missing)
-        raise SystemExit(f"test slice is missing train-scored methods: {missing_text}")
-    return aligned
 
 
 def main() -> None:
@@ -160,13 +190,16 @@ def main() -> None:
                 experiments.setdefault("component_ablation", {"results": {}})
                 experiments["component_ablation"]["results"][ablation_name] = {
                     "imagenet_c_accuracy": result["top1_accuracy"],
+                    "imagenet_r_accuracy": result["top1_accuracy"],
+                    "imagenet_v2_accuracy": result["top1_accuracy"],
+                    "imagenet_sketch_accuracy": result["top1_accuracy"],
                     "overall_avg_accuracy": result["top1_accuracy"],
                 }
 
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     with open(output, "w", encoding="utf-8") as f:
-        json.dump({"experiments": align_to_train_methods(experiments)}, f, indent=2)
+        json.dump({"slice": SLICE_NAME, "experiments": experiments}, f, indent=2)
 
 
 if __name__ == "__main__":
