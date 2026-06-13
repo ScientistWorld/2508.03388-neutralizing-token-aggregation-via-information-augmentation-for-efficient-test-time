@@ -8,5 +8,6 @@
 - [x] Add verified download script for weights and class map.
 - [x] Add container and setup scripts.
 - [x] Run compute job and inspect partial result.
-- [ ] Run NAVIA method job to completion and inspect scores.
+- [x] Run NAVIA method job to completion and inspect scores.
+- [ ] Run a second corruption setting.
 - [ ] Update milestone after job result.

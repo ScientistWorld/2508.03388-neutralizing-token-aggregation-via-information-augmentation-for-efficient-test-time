@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -11,3 +11,7 @@
 ### [2026-06-13 02:45] - none
 - First GPU test job completed the non-adaptive baseline but was orphaned by the scheduler before ToMe or NAVIA ran.
 - Recorded the partial baseline score and patched scripts to resume from completed metadata.
+
+### [2026-06-13 02:55] - method_runs
+- NAVIA completed end to end on 256 noisy ImageNet validation samples.
+- NAVIA4 improved over ToMe4 at the same token budget, but additional settings are needed before a stronger claim.

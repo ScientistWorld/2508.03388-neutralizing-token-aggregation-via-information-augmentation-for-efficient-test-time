@@ -34,11 +34,7 @@ def main() -> None:
     parser.add_argument("--output", default="scoring/scores.json")
     args = parser.parse_args()
     results_dir = Path(args.results_dir)
-    experiments: dict[str, dict] = {
-        "imagenet_val_noise_etta": {
-            "results": {}
-        }
-    }
+    experiments: dict[str, dict] = {}
     for meta_path in sorted(results_dir.glob("*_metadata.json")):
         with open(meta_path, "r", encoding="utf-8") as f:
             meta = json.load(f)
@@ -46,7 +42,9 @@ def main() -> None:
         if not pred_path.exists():
             pred_path = results_dir / pred_path.name
         method_name = meta["method"] if meta["r"] == 0 else f"{meta['method']}{meta['r']}"
-        experiments["imagenet_val_noise_etta"]["results"][method_name] = evaluate_one(pred_path, meta_path)
+        exp_name = f"imagenet_val_{meta['corruption']}_etta"
+        experiments.setdefault(exp_name, {"results": {}})
+        experiments[exp_name]["results"][method_name] = evaluate_one(pred_path, meta_path)
     out = {"experiments": experiments}
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)

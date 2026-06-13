@@ -31,4 +31,5 @@ action: submit
 gpus: 1
 test: false
 milestone: none
-notes: "Resume NAVIA smoke run on normal GPU pool after test-node orphaning; skip completed noadapt, run ToMe4 and NAVIA4, then evaluate."
+milestone: method_runs
+notes: "Run added blur corruption setting; noise artifacts will be skipped, then evaluate noise+blur scores."

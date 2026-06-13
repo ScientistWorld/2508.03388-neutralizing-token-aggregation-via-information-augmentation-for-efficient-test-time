@@ -6,7 +6,7 @@ Implemented a NAVIA reproduction runner for torchvision ViT-B/16 with ToMe-style
 
 ## Results Achieved
 
-The first compute job completed the non-adaptive baseline before the scheduler orphaned the job. On 256 deterministic noisy ImageNet validation samples, non-adaptive ViT-B/16 reached 62.1% top-1 accuracy. Token aggregation and NAVIA did not finish in that job, so no method milestone is claimed yet.
+The resumed compute job completed the noisy ImageNet validation smoke experiment. On 256 deterministic noisy samples, non-adaptive ViT-B/16 reached 62.1% top-1 accuracy, ToMe4 reached 60.9% at token keep ratio 0.756, and NAVIA4 reached 61.3% at the same token keep ratio. NAVIA therefore runs end to end and improves over token aggregation alone, but the result is still below uncompressed noadapt.
 
 ## Deviations from Paper
 
@@ -14,7 +14,7 @@ The first job uses deterministic corruptions on the available shared ImageNet va
 
 ## What Remains
 
-Run the submitted job, inspect accuracy versus baselines, and expand to larger samples or original OOD datasets if available.
+Run the added blur setting to check whether the NAVIA-over-ToMe effect holds beyond the initial noisy stream, then decide whether to claim `core_claim` or continue tuning.
 
 ## Issues Encountered
 
