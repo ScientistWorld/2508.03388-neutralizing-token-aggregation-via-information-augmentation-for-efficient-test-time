@@ -3,102 +3,102 @@
     "imagenet_val_blur_etta": {
       "results": {
         "navia4": {
-          "top1_accuracy": 70.0,
-          "mean_confidence": 0.7500328838825225,
+          "top1_accuracy": 67.96875,
+          "mean_confidence": 0.6844193183715106,
           "token_keep_ratio": 0.7563451776649747,
-          "samples": 10
+          "samples": 512
         },
         "navia8": {
-          "top1_accuracy": 70.0,
-          "mean_confidence": 0.7315925002098084,
+          "top1_accuracy": 67.578125,
+          "mean_confidence": 0.6807738363131648,
           "token_keep_ratio": 0.5126903553299492,
-          "samples": 10
+          "samples": 512
         },
         "noadapt": {
-          "top1_accuracy": 80.0,
-          "mean_confidence": 0.7738273411989212,
+          "top1_accuracy": 67.96875,
+          "mean_confidence": 0.6727187784345006,
           "token_keep_ratio": 1.0,
-          "samples": 10
+          "samples": 512
         },
         "tome4": {
-          "top1_accuracy": 70.0,
-          "mean_confidence": 0.7472856521606446,
+          "top1_accuracy": 67.1875,
+          "mean_confidence": 0.6602824860092369,
           "token_keep_ratio": 0.7563451776649747,
-          "samples": 10
+          "samples": 512
         },
         "tome8": {
-          "top1_accuracy": 70.0,
-          "mean_confidence": 0.7277982771396637,
+          "top1_accuracy": 66.40625,
+          "mean_confidence": 0.6441581627950654,
           "token_keep_ratio": 0.5126903553299492,
-          "samples": 10
+          "samples": 512
         }
       }
     },
     "imagenet_val_contrast_etta": {
       "results": {
         "navia4": {
-          "top1_accuracy": 80.0,
-          "mean_confidence": 0.743634170293808,
+          "top1_accuracy": 83.984375,
+          "mean_confidence": 0.7494288392190356,
           "token_keep_ratio": 0.7563451776649747,
-          "samples": 10
+          "samples": 512
         },
         "navia8": {
-          "top1_accuracy": 80.0,
-          "mean_confidence": 0.7394102960824966,
+          "top1_accuracy": 82.2265625,
+          "mean_confidence": 0.7341534721490461,
           "token_keep_ratio": 0.5126903553299492,
-          "samples": 10
+          "samples": 512
         },
         "noadapt": {
-          "top1_accuracy": 80.0,
-          "mean_confidence": 0.76753751039505,
+          "top1_accuracy": 83.203125,
+          "mean_confidence": 0.7349076844693627,
           "token_keep_ratio": 1.0,
-          "samples": 10
+          "samples": 512
         },
         "tome4": {
-          "top1_accuracy": 80.0,
-          "mean_confidence": 0.7443369954824448,
+          "top1_accuracy": 83.0078125,
+          "mean_confidence": 0.719150562552386,
           "token_keep_ratio": 0.7563451776649747,
-          "samples": 10
+          "samples": 512
         },
         "tome8": {
-          "top1_accuracy": 80.0,
-          "mean_confidence": 0.7377174735069275,
+          "top1_accuracy": 81.8359375,
+          "mean_confidence": 0.6979753117193468,
           "token_keep_ratio": 0.5126903553299492,
-          "samples": 10
+          "samples": 512
         }
       }
     },
     "imagenet_val_noise_etta": {
       "results": {
         "navia4": {
-          "top1_accuracy": 90.0,
-          "mean_confidence": 0.6084508165717125,
+          "top1_accuracy": 67.7734375,
+          "mean_confidence": 0.6141628881741781,
           "token_keep_ratio": 0.7563451776649747,
-          "samples": 10
+          "samples": 512
         },
         "navia8": {
-          "top1_accuracy": 90.0,
-          "mean_confidence": 0.5991310983896255,
+          "top1_accuracy": 67.1875,
+          "mean_confidence": 0.603687597969838,
           "token_keep_ratio": 0.5126903553299492,
-          "samples": 10
+          "samples": 512
         },
         "noadapt": {
-          "top1_accuracy": 90.0,
-          "mean_confidence": 0.612895841896534,
+          "top1_accuracy": 68.359375,
+          "mean_confidence": 0.5647825297019153,
           "token_keep_ratio": 1.0,
-          "samples": 10
+          "samples": 512
         },
         "tome4": {
-          "top1_accuracy": 90.0,
-          "mean_confidence": 0.6059803038835525,
+          "top1_accuracy": 67.7734375,
+          "mean_confidence": 0.5491281258655363,
           "token_keep_ratio": 0.7563451776649747,
-          "samples": 10
+          "samples": 512
         },
         "tome8": {
-          "top1_accuracy": 90.0,
-          "mean_confidence": 0.5974041491746902,
+          "top1_accuracy": 66.6015625,
+          "mean_confidence": 0.5395273143949453,
           "token_keep_ratio": 0.5126903553299492,
-          "samples": 10
+          "samples": 512
         }
       }
     }
