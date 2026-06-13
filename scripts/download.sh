@@ -1,30 +1,27 @@
-#!/bin/bash
-# Download all data and models needed for this environment.
-#
-# Run on a node with internet access BEFORE building the container
-# or submitting compute jobs.
-#
-# This script should be idempotent — safe to run multiple times.
-# It should skip files that already exist.
-#
-# Update the storage estimate below as you add downloads.
-#
-# Estimated total download size: TODO GB
-# Estimated disk usage after extraction: TODO GB
-#
-# During reproduction, prefer downloading to shared directories
-# (shared/datasets/, shared/models/) so other papers can reuse them.
-# You do not need to run this script during reproduction — it exists
-# for future portability. Write it to download to workspace-local
-# paths (data/, checkpoints/) instead of the shared directories
-# so a future user with just the workspace can run this script and get everything they need.
+#!/usr/bin/env bash
+set -euo pipefail
 
-set -e
+# Estimated downloads: 331 MB for torchvision ViT-B/16 weights plus 35 KB class map.
+# Disk usage: about 332 MB in data/downloads, excluding any externally provided ImageNet.
 
-cd "$(dirname "$0")"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
 
-# TODO: implement downloads
-# Examples:
-#   wget -nc https://example.com/dataset.tar.gz -P data/
-#   python -c "from huggingface_hub import snapshot_download; snapshot_download('model/name', local_dir='checkpoints/')"
-#   huggingface-cli download Qwen/Qwen3-1.7B --local-dir /checkpoints/Qwen3-1.7B
+mkdir -p data/downloads
+
+[ -e data/downloads/imagenet_class_index.json ] || \
+  curl -L https://s3.amazonaws.com/deep-learning-models/image-models/imagenet_class_index.json \
+    -o data/downloads/imagenet_class_index.json
+
+[ -e data/downloads/vit_b_16-c867db91.pth ] || \
+  curl -L https://download.pytorch.org/models/vit_b_16-c867db91.pth \
+    -o data/downloads/vit_b_16-c867db91.pth
+
+if [ ! -e data/downloads/imagenet ]; then
+  cat >&2 <<'MSG'
+ImageNet is required at data/downloads/imagenet with train/ and val/ class folders.
+The original ImageNet download is gated by its license, so this script cannot fetch it
+without user credentials. Place or symlink an authorized copy before running jobs.
+MSG
+  exit 1
+fi

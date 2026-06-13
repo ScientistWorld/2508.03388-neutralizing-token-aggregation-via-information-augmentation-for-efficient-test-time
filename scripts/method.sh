@@ -1,14 +1,14 @@
-#!/bin/bash
-# Run the paper's proposed method.
-#
-# This script trains/runs the paper's method using code in method/.
-#
-# Usage:
-#   bash scripts/method.sh
+#!/usr/bin/env bash
+set -euo pipefail
 
-set -e
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
 
-cd /home/user
-
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+python -m method.navia \
+  --method navia \
+  --r "${R:-4}" \
+  --corruption "${CORRUPTION:-noise}" \
+  --max-samples "${MAX_SAMPLES:-512}" \
+  --source-samples "${SOURCE_SAMPLES:-128}" \
+  --batch-size "${BATCH_SIZE:-32}" \
+  --output-dir "${OUTPUT_DIR:-checkpoints/navia_outputs}"

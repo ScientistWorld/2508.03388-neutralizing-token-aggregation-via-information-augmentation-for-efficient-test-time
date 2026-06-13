@@ -1,17 +1,13 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here - only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
-How can a pretrained ViT image classifier be adapted online to unlabeled out-of-distribution test batches while also reducing inference compute? The challenge is to improve robustness under distribution shifts without relying on target-domain labels, offline retraining, larger backbones, or substantially more inference work than a standard forward pass.
+How can an image classifier adapt online to unlabeled, distribution-shifted test images while reducing Vision Transformer inference computation?
 
 ## Why It Matters
 
-Practical deployments often face changing visual domains and limited compute budgets. A useful solution should handle severe corruptions and style shifts while remaining viable for latency-sensitive or resource-constrained inference.
+Test-time adaptation can improve robustness to corruptions and style shifts, but many adaptation methods are too expensive for real-time or edge deployment. A useful solution should preserve or improve OOD accuracy while processing fewer transformer tokens.
 
 ## Success Criteria
 
-A successful system should improve top-1 accuracy on standard OOD ImageNet benchmarks and maintain a favorable compute profile. Evaluation must report both benefit metrics, such as average accuracy, and constraint metrics, such as GFLOPs or latency-equivalent compute cost.
+A successful method should improve top-1 accuracy on shifted ImageNet-style evaluation streams relative to non-adaptive or compressed baselines, while keeping an explicit efficiency constraint such as reduced token count, FLOPs, or parameter updates.

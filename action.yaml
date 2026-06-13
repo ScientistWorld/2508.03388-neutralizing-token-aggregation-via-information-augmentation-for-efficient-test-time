@@ -27,8 +27,8 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: done
-gpus: 0
-test: false
+action: submit
+gpus: 1
+test: true
 milestone: none
-notes: "Filled NAVIA briefing and scoring docs only; no job submitted."
+notes: "GPU smoke job for NAVIA: run noadapt, ToMe4, NAVIA4 on 256 corrupted ImageNet-val samples and write scoring/scores.json."
