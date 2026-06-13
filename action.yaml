@@ -1,9 +1,5 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Improvements: stable hash train/test split, added macro/calibration/artifact-integrity metrics, removed test dependency on train scores, completed metric descriptions. Notes: see DESIGN_NOTES.md; no experiments run."
+notes: "CPU scoring run: execute evaluate_train.sh and evaluate_test.sh against existing checkpoints/navia_outputs; write split score files."
