@@ -37,3 +37,5 @@ The first GPU test job was killed with Hive reporting "Job orphaned: node reassi
 Audit issue fixed on 2026-06-13: the previous `download.sh` exited if `data/downloads/imagenet` was absent, which made the gym non-portable. The script now uses a verified public Imagenette2-160 fallback.
 
 Job `aafe8049-6bd` completed after the portability fix, but exposed a sampler bug: the dataset loader assumed 1000 ImageNet classes when selecting a per-class subset, so the 10-class Imagenette fallback produced only 10 evaluation samples. The loader now computes the per-class allocation from the actual number of class folders.
+
+Job `89d62e03-7f4` completed successfully after the sampler fix. The portable Imagenette-backed matrix now evaluates 512 samples per corruption. NAVIA improves over matched ToMe at the same token keep ratio on blur (`r=4`: 68.0 vs 67.2; `r=8`: 67.6 vs 66.4) and contrast (`r=4`: 84.0 vs 83.0; `r=8`: 82.2 vs 81.8). On noise, NAVIA ties ToMe at `r=4` top-1 while improving confidence, and improves top-1 at `r=8` (67.2 vs 66.6). This restores the scaled `core_claim_plus` result on a fresh-clone-compatible public dataset path.

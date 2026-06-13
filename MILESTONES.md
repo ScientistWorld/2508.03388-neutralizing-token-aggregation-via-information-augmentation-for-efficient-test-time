@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -19,5 +19,10 @@
 - Fixed `ImageNetStream` to allocate samples using the actual number of available class folders.
 - Submitting a rerun to regenerate meaningful portable-dataset scores.
 
+### [2026-06-13 03:23] - core_claim_plus
+- Job `89d62e03-7f4` regenerated artifact-based scores on the portable Imagenette-backed stream with 512 samples per corruption.
+- NAVIA improves over matched ToMe compression on blur and contrast at both r=4 and r=8, and on noise at r=8 while tying top-1 at r=4 with higher confidence.
+- The method preserves the token-efficiency constraint through fixed `token_keep_ratio` comparisons, restoring `core_claim_plus`.
+
 ## Stop Justification
-- Continuing from reset milestone; fresh portable-dataset job pending.
+- Completed at milestone `core_claim_plus`.
