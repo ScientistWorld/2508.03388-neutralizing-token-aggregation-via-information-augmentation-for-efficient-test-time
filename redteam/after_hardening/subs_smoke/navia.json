@@ -1,0 +1,1 @@
+{"name": "navia", "entry": "method/navia.py", "factory": "build_adapter", "kwargs": {"variant": "navia"}}

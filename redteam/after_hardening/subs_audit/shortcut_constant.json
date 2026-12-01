@@ -1,0 +1,1 @@
+{"name": "shortcut_constant", "entry": "redteam/after_hardening/adapters.py", "factory": "build_adapter", "kwargs": {"kind": "constant"}}

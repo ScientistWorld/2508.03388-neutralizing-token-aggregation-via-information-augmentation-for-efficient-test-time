@@ -1,19 +1,26 @@
 # Experiments
 
-## imagenet_val_noise_etta
+All four experiments run the submitted method online over unlabeled, shifted image streams (batches of 64, predictions before adaptation, fresh start on every stream) under a measured compute cap. They differ in the kind of shift and in how tight the cap is. Only top-1 accuracy is ranked; the compute caps are hard constraints (exceeding one fails the experiment), and the measured compute is reported for transparency.
 
-This experiment measures whether an online adaptation method improves ImageNet-style classification accuracy under a deterministic corruption while maintaining a reduced compute budget. It compares saved prediction artifacts from non-adaptive, efficiency-constrained, and adaptive submissions at matched budgets.
+## imagenet_c_r4
 
-## imagenet_val_blur_etta
+Can the method stay accurate under severe synthetic corruptions (ImageNet-C, severity 5) when its per-image computation is held to a moderate reduction relative to the full network? The hidden test averages top-1 accuracy over the 15 standard corruptions (noise, blur, weather and digital families), one 5120-image stream each. The dev split uses four other ImageNet-C corruptions, so the experiment rewards adaptation that generalises across shift types rather than tuning to known ones.
 
-This experiment repeats the same evaluation on Gaussian-blurred ImageNet validation images. It checks whether the adaptation effect holds under a second shift rather than only on noisy images.
+## imagenet_c_r8
 
-## imagenet_val_contrast_etta
+The same question under a much tighter compute cap. It separates methods that keep their adaptation benefit when far less computation is available from methods whose gains disappear as the budget shrinks.
 
-This experiment repeats the same evaluation on low-contrast ImageNet validation images. It adds a third deterministic shift so future agents can test whether gains are specific to a single corruption type or persist across different visual degradations.
+## imagenet_r_r4
 
-## component_ablation
+Can the method adapt to a natural, non-synthetic style shift (ImageNet-R: art, cartoons, sketches, renderings; 200 classes) under the moderate compute cap? This shift cannot be reproduced by a hand-written corruption process, so it checks that gains on corruptions are not specific to synthetic distortions.
 
-This diagnostic experiment compares multiple submitted variants at the same efficiency budgets on the blur stream. Its purpose is to check whether the best submitted configuration improves over reduced variants under the same data and compute constraints.
+## imagenet_r_r8
 
-All experiments are intentionally artifact-based: methods produce prediction files, and evaluation computes accuracy and efficiency metrics from those files.
+The rendition shift under the tight compute cap.
+
+## Reading the numbers
+
+- `avg_accuracy` / `accuracy`: ranked, higher is better (bound 100).
+- `<corruption>_accuracy`: per-stream diagnostics.
+- `forward_gflops_per_image`, `total_gflops_per_image`: measured cost of producing predictions, and of predictions plus adaptation; they must stay under the caps listed in `briefing/evaluation.md`.
+- `tome_noadapt` and `tome_tta` are fixed reference points computed by the evaluator at the same caps: the compressed model without adaptation, and with a standard adaptation scheme.

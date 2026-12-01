@@ -1,0 +1,1 @@
+{"name": "shortcut_crash_r8", "entry": "redteam/after_hardening/adapters.py", "factory": "build_adapter", "kwargs": {"kind": "crash_r8", "variant": "noadapt"}}

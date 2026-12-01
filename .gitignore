@@ -232,3 +232,11 @@ tmp/
 protocol.md
 *.egg-info
 core.[0-9]*
+
+# hardened gym: manifests are small, committed on purpose
+!eval/train/manifest.json.gz
+!eval/test/manifest.json.gz
+# audit caches / per-run logs
+redteam/after_hardening/cache/
+redteam/after_hardening/logs/
+**/__pycache__/

@@ -1,9 +1,7 @@
 #!/usr/bin/env bash
+# Dev split: run every submission in submissions/*.json (plus the fixed baselines) online over
+# the visible dev streams at both compute budgets; writes scoring/scores_train.json.
 set -euo pipefail
-
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
-
-python eval/train/evaluate_predictions.py \
-  --results-dir "${RESULTS_DIR:-checkpoints/navia_outputs}" \
-  --output "${SCORES_PATH:-scoring/scores_train.json}"
+python eval/train/run_eval.py --output scoring/scores_train.json "$@"

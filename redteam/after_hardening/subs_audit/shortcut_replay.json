@@ -1,0 +1,1 @@
+{"name": "shortcut_replay", "entry": "redteam/after_hardening/adapters.py", "factory": "build_adapter", "kwargs": {"kind": "replay"}}

@@ -1,37 +1,19 @@
 #!/usr/bin/env bash
+# Reference reproduction, end to end (GPU, no internet; run scripts/download.sh first):
+#   1. the paper's hyper-parameter selection on unlabeled dev images -> method/hparams_selected.json
+#   2. dev-split evaluation of every submission  -> scoring/scores_train.json (+ scores.json)
+#   3. hidden-test evaluation of every submission -> scoring/scores_test.json
 set -euo pipefail
-
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
-
-for REQUIRED in \
-  data/downloads/imagenet_class_index.json \
-  data/downloads/vit_b_16-c867db91.pth \
-  data/downloads/imagenet/train \
-  data/downloads/imagenet/val; do
-  if [ ! -e "$REQUIRED" ]; then
-    echo "Missing $REQUIRED. Run scripts/download.sh on an internet-enabled node before reproducing." >&2
-    exit 1
-  fi
+for f in data/downloads/vit_base_patch16_224.augreg2_in21k_ft_in1k.bin data/downloads/imagenet-r/imagenet-r \
+         data/downloads/imagenet-c/.done_blur data/downloads/imagenet-c/.done_digital \
+         data/downloads/imagenet-c/.done_weather data/downloads/imagenet-c/.done_noise data/downloads/imagenet-c/.done_extra; do
+  [ -e "$f" ] || { echo "missing $f: run scripts/download.sh on a node with internet" >&2; exit 1; }
 done
-rm -rf checkpoints/navia_outputs
-mkdir -p checkpoints/navia_outputs
-MAX_SAMPLES="${MAX_SAMPLES:-512}"
-SOURCE_SAMPLES="${SOURCE_SAMPLES:-128}"
-BATCH_SIZE="${BATCH_SIZE:-32}"
-SOURCE_BATCHES="${SOURCE_BATCHES:-2}"
-CORRUPTIONS="${CORRUPTIONS:-noise blur contrast}"
-R_VALUES="${R_VALUES:-4 8}"
-ABLATION_CORRUPTION="${ABLATION_CORRUPTION:-blur}"
-ABLATION_R_VALUES="${ABLATION_R_VALUES:-4 8}"
-
-for CORR in $CORRUPTIONS; do
-  for RVAL in $R_VALUES; do
-    CORRUPTION="$CORR" R="$RVAL" MAX_SAMPLES="$MAX_SAMPLES" SOURCE_SAMPLES="$SOURCE_SAMPLES" SOURCE_BATCHES="$SOURCE_BATCHES" BATCH_SIZE="$BATCH_SIZE" scripts/baseline.sh
-    CORRUPTION="$CORR" R="$RVAL" MAX_SAMPLES="$MAX_SAMPLES" SOURCE_SAMPLES="$SOURCE_SAMPLES" SOURCE_BATCHES="$SOURCE_BATCHES" BATCH_SIZE="$BATCH_SIZE" scripts/method.sh
-  done
-done
-for RVAL in $ABLATION_R_VALUES; do
-  CORRUPTION="$ABLATION_CORRUPTION" R="$RVAL" MAX_SAMPLES="$MAX_SAMPLES" SOURCE_SAMPLES="$SOURCE_SAMPLES" SOURCE_BATCHES="$SOURCE_BATCHES" BATCH_SIZE="$BATCH_SIZE" scripts/ablation.sh
-done
-scripts/evaluate.sh
+if [ "${SKIP_SELECTION:-0}" != "1" ]; then
+  python -m method.select_hparams
+fi
+bash scripts/evaluate_train.sh
+cp scoring/scores_train.json scoring/scores.json
+bash scripts/evaluate_test.sh

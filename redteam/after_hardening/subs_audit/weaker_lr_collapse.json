@@ -1,0 +1,1 @@
+{"name": "weaker_lr_collapse", "entry": "method/navia.py", "factory": "build_adapter", "kwargs": {"variant": "navia", "lr_scale": 20.0}}

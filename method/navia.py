@@ -1,331 +1,284 @@
 #!/usr/bin/env python3
-"""NAVIA reproduction runner.
+"""NAVIA: Neutralizing token Aggregation via Information Augmentation.
 
-Implements the paper's ETTA computation on torchvision ViT-B/16:
-ToMe-style token merging, online entropy/statistics test-time adaptation,
-LayerNorm tuning, CLS embedding augmentation, and shallow CLS bias tuning.
+Implements the paper's efficient test-time adaptation method on the timm
+``vit_base_patch16_224`` (augreg2, ImageNet-21k -> 1k) backbone:
+
+* ToMe token merging (bipartite soft matching on attention keys, protected
+  [CLS], size-weighted merging, proportional attention), merging ``r`` tokens
+  in every block (r = 4 / 8 at the two operating points).
+* Online TTA in the FOA-BP framework the paper follows: one forward pass per
+  batch, the prediction is returned before back-propagation, then one SGD step
+  (momentum 0.9) on
+      L = mean entropy + lambda * (MSE(std_l) + MSE(mean_l))   (Eq. 7)
+  where the statistics are those of each block's [CLS] feature against 64
+  unlabeled source images (lambda = 30; 20 on ImageNet-R as in FOA).
+* Trainable parameters: all LayerNorm affine parameters (lr 5e-3), the [CLS]
+  embedding augmentation delta (Eq. 2) and [CLS] biases delta_l in the first
+  L_bgt blocks (Eq. 5-6). L_bgt and the two augmentation learning rates are
+  chosen per dataset from the paper's grid by the lowest Eq. 7 loss on a small
+  set of unlabeled target images (``method/select_hparams.py`` writes
+  ``method/hparams_selected.json``).
+
+Interface (see briefing/evaluation.md): ``build_adapter(ctx, **kwargs)`` returns
+an object with ``predict(uint8 images) -> logits`` and ``update()``.
 """
 
 from __future__ import annotations
 
-import argparse
 import json
 import math
-from dataclasses import dataclass
 from pathlib import Path
-from typing import Iterable
 
 import torch
+import torch.nn.functional as F
 from torch import nn
-from torch.utils.data import DataLoader
-from torchvision.models.vision_transformer import vit_b_16
 
-from data.imagenet_stream import ImageNetStream
+EMBED_DIM = 768
+DEPTH = 12
+HEADS = 12
+NUM_CLASSES = 1000
+PIXEL_MEAN = 0.5
+PIXEL_STD = 0.5
+MERGE_RATE = {"r4": 4, "r8": 8}
+HPARAM_FILE = Path(__file__).with_name("hparams_selected.json")
+DEFAULT_HPARAMS = {"shallow_layers": 6, "cls_lr": 1e-3, "bias_lr": 1e-2}
+# The paper's selection grid (Sec. 4.3 / supplementary hyper-parameter analysis).
+GRID_SHALLOW = (4, 5, 6)
+GRID_CLS_LR = (8e-4, 1e-3, 3e-3)
+GRID_BIAS_LR = (1e-2, 5e-2)
 
 
-def merge_tokens_tome(
-    x: torch.Tensor, sizes: torch.Tensor | None, r: int, metric: torch.Tensor | None = None
-) -> tuple[torch.Tensor, torch.Tensor | None]:
-    """Merge r image tokens with ToMe bipartite soft matching.
+# --------------------------------------------------------------------------- ViT + ToMe
+class Attention(nn.Module):
+    def __init__(self) -> None:
+        super().__init__()
+        self.qkv = nn.Linear(EMBED_DIM, EMBED_DIM * 3)
+        self.proj = nn.Linear(EMBED_DIM, EMBED_DIM)
+        self.scale = (EMBED_DIM // HEADS) ** -0.5
 
-    The merge uses cosine-similarity matching between alternating token
-    partitions and accumulates duplicate destinations with token-size weighted
-    averages, matching the key behavior of ToMe's proportional merging.
-    """
-    if r <= 0 or x.shape[1] <= 3:
-        return x, sizes
-    cls, tokens = x[:, :1], x[:, 1:]
-    metric_tokens = tokens if metric is None else metric[:, 1:]
-    bsz, n_tokens, dim = tokens.shape
-    r = min(r, n_tokens // 2)
+    def forward(self, x, size):
+        b, n, c = x.shape
+        qkv = self.qkv(x).reshape(b, n, 3, HEADS, c // HEADS).permute(2, 0, 3, 1, 4)
+        q, k, v = qkv.unbind(0)
+        attn = (q @ k.transpose(-2, -1)) * self.scale
+        if size is not None:
+            attn = attn + size.log()[:, None, None, :, 0]
+        attn = attn.softmax(dim=-1)
+        x = (attn @ v).transpose(1, 2).reshape(b, n, c)
+        return self.proj(x), k.mean(1)
+
+
+class Mlp(nn.Module):
+    def __init__(self) -> None:
+        super().__init__()
+        self.fc1 = nn.Linear(EMBED_DIM, EMBED_DIM * 4)
+        self.fc2 = nn.Linear(EMBED_DIM * 4, EMBED_DIM)
+
+    def forward(self, x):
+        return self.fc2(F.gelu(self.fc1(x)))
+
+
+def bipartite_soft_matching(metric: torch.Tensor, r: int):
+    t = metric.shape[1]
+    r = min(r, (t - 1) // 2)
     if r <= 0:
-        return x, sizes
-    if sizes is None:
-        sizes = torch.ones(bsz, n_tokens, 1, device=x.device, dtype=x.dtype)
-    a = tokens[:, 0::2]
-    b = tokens[:, 1::2]
-    metric_a = metric_tokens[:, 0::2]
-    metric_b = metric_tokens[:, 1::2]
-    a_sizes = sizes[:, 0::2]
-    b_sizes = sizes[:, 1::2]
-    if b.shape[1] == 0:
-        return x, sizes
-    scores = torch.matmul(
-        nn.functional.normalize(metric_a.detach(), dim=-1),
-        nn.functional.normalize(metric_b.detach(), dim=-1).transpose(1, 2),
-    )
-    node_max, node_idx = scores.max(dim=-1)
-    edge_idx = node_max.argsort(dim=-1, descending=True).unsqueeze(-1)
-    src_idx = edge_idx[:, :r]
-    keep_idx = edge_idx[:, r:]
-    dst_idx = node_idx.unsqueeze(-1).gather(dim=1, index=src_idx)
+        return None
+    with torch.no_grad():
+        metric = metric / metric.norm(dim=-1, keepdim=True)
+        a, b = metric[..., ::2, :], metric[..., 1::2, :]
+        scores = a @ b.transpose(-1, -2)
+        scores[..., 0, :] = -math.inf  # protect [CLS]
+        node_max, node_idx = scores.max(dim=-1)
+        edge_idx = node_max.argsort(dim=-1, descending=True)[..., None]
+        unm_idx = edge_idx[..., r:, :].sort(dim=1)[0]
+        src_idx = edge_idx[..., :r, :]
+        dst_idx = node_idx[..., None].gather(dim=-2, index=src_idx)
 
-    kept_a = a.gather(1, keep_idx.expand(-1, -1, dim))
-    kept_sizes = a_sizes.gather(1, keep_idx)
-    src = a.gather(1, src_idx.expand(-1, -1, dim))
-    src_sizes = a_sizes.gather(1, src_idx)
+    def merge(x):
+        src, dst = x[..., ::2, :], x[..., 1::2, :]
+        n, t1, c = src.shape
+        unm = src.gather(dim=-2, index=unm_idx.expand(n, t1 - r, c))
+        src = src.gather(dim=-2, index=src_idx.expand(n, r, c))
+        dst = dst.scatter_reduce(-2, dst_idx.expand(n, r, c), src, reduce="sum")
+        return torch.cat([unm, dst], dim=1)
 
-    weighted_b = b * b_sizes
-    weighted_b = weighted_b.scatter_add(
-        dim=1, index=dst_idx.expand(-1, -1, dim), src=src * src_sizes
-    )
-    merged_sizes = b_sizes.scatter_add(dim=1, index=dst_idx, src=src_sizes)
-    merged_b = weighted_b / merged_sizes.clamp_min(1e-6)
-
-    out = torch.cat([cls, kept_a, merged_b], dim=1)
-    out_sizes = torch.cat([kept_sizes, merged_sizes], dim=1)
-    return out, out_sizes
+    return merge
 
 
-def self_attention_with_tome_metric(
-    attn: nn.MultiheadAttention, x: torch.Tensor, sizes: torch.Tensor | None
-) -> tuple[torch.Tensor, torch.Tensor]:
-    """Run ViT self-attention and expose ToMe's key metric.
+def merge_wavg(merge, x, size):
+    if size is None:
+        size = torch.ones_like(x[..., 0, None])
+    x = merge(x * size)
+    size = merge(size)
+    return x / size, size
 
-    Official ToMe patches ViT attention to use the averaged key tensor as the
-    merge metric. When token sizes are available, proportional attention adds
-    log token size to attention logits so larger merged tokens retain weight.
-    """
-    bsz, n_tokens, dim = x.shape
-    heads = attn.num_heads
-    head_dim = dim // heads
-    qkv = nn.functional.linear(x, attn.in_proj_weight, attn.in_proj_bias)
-    qkv = qkv.reshape(bsz, n_tokens, 3, heads, head_dim).permute(2, 0, 3, 1, 4)
-    q, k, v = qkv.unbind(dim=0)
-    logits = torch.matmul(q, k.transpose(-2, -1)) / math.sqrt(head_dim)
-    if sizes is not None:
-        cls_size = torch.ones(bsz, 1, 1, device=x.device, dtype=x.dtype)
-        all_sizes = torch.cat([cls_size, sizes], dim=1).clamp_min(1e-6)
-        logits = logits + all_sizes.log().transpose(1, 2).unsqueeze(1)
-    probs = logits.softmax(dim=-1)
-    probs = nn.functional.dropout(probs, p=attn.dropout, training=attn.training)
-    out = torch.matmul(probs, v).transpose(1, 2).reshape(bsz, n_tokens, dim)
-    out = attn.out_proj(out)
-    metric = k.mean(dim=1)
-    return out, metric
+
+class Block(nn.Module):
+    def __init__(self) -> None:
+        super().__init__()
+        self.norm1 = nn.LayerNorm(EMBED_DIM, eps=1e-6)
+        self.attn = Attention()
+        self.norm2 = nn.LayerNorm(EMBED_DIM, eps=1e-6)
+        self.mlp = Mlp()
+
+    def forward(self, x, size, r: int):
+        y, metric = self.attn(self.norm1(x), size)
+        x = x + y
+        if r > 0:
+            merge = bipartite_soft_matching(metric, r)
+            if merge is not None:
+                x, size = merge_wavg(merge, x, size)
+        x = x + self.mlp(self.norm2(x))
+        return x, size
 
 
 class NaviaViT(nn.Module):
-    def __init__(self, weight_path: str | Path, r: int, shallow_layers: int) -> None:
+    """timm vit_base_patch16_224 with NAVIA's [CLS] augmentation hooks."""
+
+    def __init__(self) -> None:
         super().__init__()
-        self.vit = vit_b_16(weights=None)
-        state = torch.load(weight_path, map_location="cpu")
-        self.vit.load_state_dict(state)
-        self.r = r
-        hidden = self.vit.hidden_dim
-        self.cls_delta = nn.Parameter(torch.zeros(1, 1, hidden))
-        self.shallow_layers = min(shallow_layers, len(self.vit.encoder.layers))
-        self.cls_biases = nn.Parameter(torch.zeros(self.shallow_layers, 1, hidden))
+        self.patch_embed = nn.Module()
+        self.patch_embed.proj = nn.Conv2d(3, EMBED_DIM, 16, 16)
+        self.cls_token = nn.Parameter(torch.zeros(1, 1, EMBED_DIM))
+        self.pos_embed = nn.Parameter(torch.zeros(1, 197, EMBED_DIM))
+        self.blocks = nn.ModuleList([Block() for _ in range(DEPTH)])
+        self.norm = nn.LayerNorm(EMBED_DIM, eps=1e-6)
+        self.head = nn.Linear(EMBED_DIM, NUM_CLASSES)
 
-    def forward(self, x: torch.Tensor, return_features: bool = False) -> tuple[torch.Tensor, list[torch.Tensor]]:
-        x = self.vit._process_input(x)
-        n = x.shape[0]
-        cls = self.vit.class_token.expand(n, -1, -1) + self.cls_delta
-        x = torch.cat([cls, x], dim=1)
-        x = self.vit.encoder.dropout(x + self.vit.encoder.pos_embedding)
-        token_sizes: torch.Tensor | None = torch.ones(
-            n, x.shape[1] - 1, 1, device=x.device, dtype=x.dtype
-        )
-        feats: list[torch.Tensor] = []
-        for i, block in enumerate(self.vit.encoder.layers):
-            if i < self.shallow_layers:
-                x = x.clone()
-                x[:, 0, :] = x[:, 0, :] + self.cls_biases[i]
-            y = block.ln_1(x)
-            y, metric = self_attention_with_tome_metric(block.self_attention, y, token_sizes)
-            x = x + block.dropout(y)
-            x, token_sizes = merge_tokens_tome(x, token_sizes, self.r, metric=metric)
-            y = block.ln_2(x)
-            y = block.mlp(y)
-            x = x + y
-            if return_features:
-                feats.append(x)
-        x = self.vit.encoder.ln(x)
-        logits = self.vit.heads(x[:, 0])
-        return logits, feats
+    def forward(self, x, r: int, cls_delta=None, cls_biases=None, collect: bool = False):
+        b = x.shape[0]
+        x = self.patch_embed.proj(x).flatten(2).transpose(1, 2)
+        cls = self.cls_token.expand(b, -1, -1)
+        if cls_delta is not None:  # [CLS] embedding augmentation (Eq. 2)
+            cls = cls + cls_delta
+        x = torch.cat([cls, x], dim=1) + self.pos_embed
+        size = None
+        feats = []
+        for i, blk in enumerate(self.blocks):
+            if cls_biases is not None and i < cls_biases.shape[0]:  # shallow [CLS] biases (Eq. 5-6)
+                x = torch.cat([x[:, :1] + cls_biases[i], x[:, 1:]], dim=1)
+            if collect and i > 0:  # FOA-style per-layer [CLS] feature, as seen by the next block
+                feats.append(blk.norm1(x[:, 0]))
+            x, size = blk(x, size, r)
+        x = self.norm(x)
+        if collect:
+            feats.append(x[:, 0])
+        logits = self.head(x[:, 0])
+        return logits, (torch.cat(feats, dim=1) if collect else None), x[:, 0]
 
 
-def entropy_loss(logits: torch.Tensor) -> torch.Tensor:
-    p = logits.softmax(dim=-1)
-    return -(p * (p.clamp_min(1e-8).log())).sum(dim=-1).mean()
+_STATE_CACHE: dict[str, dict] = {}
 
 
-def stats_from_features(features: Iterable[torch.Tensor]) -> list[dict[str, torch.Tensor]]:
-    out = []
-    for feat in features:
-        flat = feat.reshape(-1, feat.shape[-1])
-        out.append({"mean": flat.mean(dim=0).detach(), "std": flat.std(dim=0).detach()})
-    return out
+def load_backbone(weights_path: str) -> NaviaViT:
+    if weights_path not in _STATE_CACHE:
+        _STATE_CACHE[weights_path] = torch.load(weights_path, map_location="cpu")
+    model = NaviaViT()
+    model.load_state_dict(_STATE_CACHE[weights_path], strict=True)
+    return model
 
 
-def stats_loss(features: list[torch.Tensor], source_stats: list[dict[str, torch.Tensor]]) -> torch.Tensor:
-    loss = torch.zeros((), device=features[0].device)
-    for feat, src in zip(features, source_stats):
-        flat = feat.reshape(-1, feat.shape[-1])
-        mean = flat.mean(dim=0)
-        std = flat.std(dim=0)
-        loss = loss + (mean - src["mean"].to(feat.device)).pow(2).mean()
-        loss = loss + (std - src["std"].to(feat.device)).pow(2).mean()
-    return loss
+def softmax_entropy(logits: torch.Tensor) -> torch.Tensor:
+    return -(logits.softmax(1) * logits.log_softmax(1)).sum(1)
 
 
-def configure_trainable(model: NaviaViT, method: str) -> list[nn.Parameter]:
-    for p in model.parameters():
-        p.requires_grad_(False)
-    params: list[nn.Parameter] = []
-    if method in {"tent", "navia", "navia_embed", "navia_shallow"}:
-        for module in model.modules():
-            if isinstance(module, nn.LayerNorm):
-                module.weight.requires_grad_(True)
-                module.bias.requires_grad_(True)
-                params.extend([module.weight, module.bias])
-    if method in {"navia", "navia_embed"}:
-        model.cls_delta.requires_grad_(True)
-        params.append(model.cls_delta)
-    if method in {"navia", "navia_shallow"}:
-        model.cls_biases.requires_grad_(True)
-        params.append(model.cls_biases)
-    return params
+def selected_hparams(dataset: str) -> dict:
+    hp = dict(DEFAULT_HPARAMS)
+    if HPARAM_FILE.is_file():
+        table = json.loads(HPARAM_FILE.read_text())
+        hp.update(table.get(dataset, {}).get("selected", {}))
+    return hp
 
 
-@torch.no_grad()
-def collect_source_stats(model: NaviaViT, loader: DataLoader, device: torch.device, batches: int) -> list[dict[str, torch.Tensor]]:
-    model.eval()
-    sums: list[torch.Tensor] | None = None
-    sqs: list[torch.Tensor] | None = None
-    counts: list[int] | None = None
-    for bi, (x, _, _) in enumerate(loader):
-        if bi >= batches:
-            break
-        _, feats = model(x.to(device), return_features=True)
-        if sums is None:
-            sums = [torch.zeros(f.shape[-1], device=device) for f in feats]
-            sqs = [torch.zeros(f.shape[-1], device=device) for f in feats]
-            counts = [0 for _ in feats]
-        for i, feat in enumerate(feats):
-            flat = feat.reshape(-1, feat.shape[-1])
-            sums[i] += flat.sum(dim=0)
-            sqs[i] += (flat * flat).sum(dim=0)
-            counts[i] += flat.shape[0]
-    assert sums is not None and sqs is not None and counts is not None
-    stats = []
-    for s, q, c in zip(sums, sqs, counts):
-        mean = s / c
-        var = (q / c - mean * mean).clamp_min(1e-6)
-        stats.append({"mean": mean.cpu(), "std": var.sqrt().cpu()})
-    return stats
+# --------------------------------------------------------------------------- adapter
+VARIANTS = {
+    # name: (tune LayerNorm, [CLS] embedding delta, shallow [CLS] biases)
+    "navia": (True, True, True),
+    "embed_only": (True, True, False),
+    "shallow_only": (True, False, True),
+    "ln_only": (True, False, False),
+    "noadapt": (False, False, False),
+}
 
 
-@dataclass
-class RunConfig:
-    method: str
-    r: int
-    shallow_layers: int
-    batch_size: int
-    lr: float
-    cls_lr: float
-    bias_lr: float
-    lambda_stats: float
+class NaviaAdapter:
+    def __init__(self, ctx: dict, variant: str = "navia", r: int | None = None, lr: float = 5e-3,
+                 momentum: float = 0.9, shallow_layers: int | None = None, cls_lr: float | None = None,
+                 bias_lr: float | None = None, lam: float | None = None, lr_scale: float = 1.0) -> None:
+        self.device = torch.device(ctx.get("device", "cuda"))
+        self.r = MERGE_RATE[ctx["operating_point"]] if r is None else int(r)
+        subset = ctx.get("class_subset")
+        self.subset = torch.tensor(subset, device=self.device) if subset is not None else None
+        self.lam = lam if lam is not None else (20.0 if ctx.get("dataset") == "imagenet_r" else 30.0)
+        hp = selected_hparams(ctx.get("dataset", "imagenet_c"))
+        self.shallow_layers = int(shallow_layers if shallow_layers is not None else hp["shallow_layers"])
+        cls_lr = float(cls_lr if cls_lr is not None else hp["cls_lr"])
+        bias_lr = float(bias_lr if bias_lr is not None else hp["bias_lr"])
+        tune_ln, use_delta, use_bias = VARIANTS[variant]
+        self.adapt = tune_ln or use_delta or use_bias
 
-
-def make_optimizer(model: NaviaViT, cfg: RunConfig, params: list[nn.Parameter]) -> torch.optim.Optimizer | None:
-    if not params:
-        return None
-    if cfg.method in {"navia", "navia_embed", "navia_shallow"}:
-        ln_params = [p for p in params if p is not model.cls_delta and p is not model.cls_biases]
+        self.model = load_backbone(ctx["weights_path"]).to(self.device)
+        self.model.requires_grad_(False)
+        self.model.eval()
+        self.cls_delta = nn.Parameter(torch.zeros(1, 1, EMBED_DIM, device=self.device)) if use_delta else None
+        self.cls_biases = (nn.Parameter(torch.zeros(self.shallow_layers, 1, EMBED_DIM, device=self.device))
+                           if use_bias else None)
+        self._pending = None
+        self.last_loss = None
+        if not self.adapt:
+            return
         groups = []
-        if ln_params:
-            groups.append({"params": ln_params, "lr": cfg.lr})
-        if any(p is model.cls_delta for p in params):
-            groups.append({"params": [model.cls_delta], "lr": cfg.cls_lr})
-        if any(p is model.cls_biases for p in params):
-            groups.append({"params": [model.cls_biases], "lr": cfg.bias_lr})
-        return torch.optim.SGD(groups, momentum=0.0)
-    return torch.optim.SGD(params, lr=cfg.lr, momentum=0.0)
+        if tune_ln:
+            ln = []
+            for m in self.model.modules():
+                if isinstance(m, nn.LayerNorm):
+                    m.requires_grad_(True)
+                    ln += [m.weight, m.bias]
+            groups.append({"params": ln, "lr": lr * lr_scale})
+        if use_delta:
+            groups.append({"params": [self.cls_delta], "lr": cls_lr * lr_scale})
+        if use_bias:
+            groups.append({"params": [self.cls_biases], "lr": bias_lr * lr_scale})
+        self.optimizer = torch.optim.SGD(groups, lr=lr * lr_scale, momentum=momentum)
+        with torch.no_grad():  # source statistics from 64 unlabeled source images (same merged forward)
+            _, feats, _ = self.model(self._prep(ctx["source_images"]), self.r, collect=True)
+            self.src_std, self.src_mean = torch.std_mean(feats, dim=0)
+
+    def _prep(self, images: torch.Tensor) -> torch.Tensor:
+        x = images.to(self.device, non_blocking=True).float().div_(255.0)
+        return (x - PIXEL_MEAN) / PIXEL_STD
+
+    def forward(self, images: torch.Tensor, collect: bool):
+        return self.model(self._prep(images), self.r, self.cls_delta, self.cls_biases, collect=collect)
+
+    def predict(self, images: torch.Tensor) -> torch.Tensor:
+        if not self.adapt:
+            with torch.no_grad():
+                logits, _, _ = self.forward(images, collect=False)
+            return logits
+        with torch.enable_grad():
+            logits, feats, cls = self.forward(images, collect=True)
+        self._pending = (logits, feats, cls)
+        return logits.detach()
+
+    def loss(self, logits: torch.Tensor, feats: torch.Tensor) -> torch.Tensor:
+        out = logits if self.subset is None else logits[:, self.subset]
+        std, mean = torch.std_mean(feats, dim=0)
+        disc = F.mse_loss(std, self.src_std) + F.mse_loss(mean, self.src_mean)
+        return softmax_entropy(out).mean() + self.lam * disc
+
+    def update(self) -> None:
+        if not self.adapt or self._pending is None:
+            return
+        logits, feats, _ = self._pending
+        self._pending = None
+        loss = self.loss(logits, feats)
+        loss.backward()
+        self.optimizer.step()
+        self.optimizer.zero_grad(set_to_none=True)
+        self.last_loss = float(loss.detach())
 
 
-def run(args: argparse.Namespace) -> None:
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    compression_methods = {"tome", "navia", "navia_embed", "navia_shallow"}
-    cfg = RunConfig(
-        method=args.method,
-        r=args.r if args.method in compression_methods else 0,
-        shallow_layers=args.shallow_layers,
-        batch_size=args.batch_size,
-        lr=args.lr,
-        cls_lr=args.cls_lr,
-        bias_lr=args.bias_lr,
-        lambda_stats=args.lambda_stats,
-    )
-    model = NaviaViT(args.weights, cfg.r, cfg.shallow_layers).to(device)
-    source_ds = ImageNetStream(args.imagenet_root, args.class_index, "train", args.source_samples, args.seed, "none")
-    target_ds = ImageNetStream(args.imagenet_root, args.class_index, "val", args.max_samples, args.seed + 1, args.corruption)
-    source_loader = DataLoader(source_ds, batch_size=cfg.batch_size, shuffle=False, num_workers=args.workers)
-    target_loader = DataLoader(target_ds, batch_size=cfg.batch_size, shuffle=False, num_workers=args.workers)
-    source_stats = collect_source_stats(model, source_loader, device, args.source_batches)
-    params = configure_trainable(model, cfg.method)
-    optimizer = make_optimizer(model, cfg, params)
-    model.train()
-    output_dir = Path(args.output_dir)
-    output_dir.mkdir(parents=True, exist_ok=True)
-    pred_path = output_dir / f"{args.method}_r{cfg.r}_{args.corruption}.jsonl"
-    correct = 0
-    total = 0
-    with open(pred_path, "w", encoding="utf-8") as f:
-        for x, y, paths in target_loader:
-            x = x.to(device)
-            y = y.to(device)
-            logits, feats = model(x, return_features=True)
-            pred = logits.argmax(dim=-1)
-            probs = logits.softmax(dim=-1)
-            for path, label, p, conf in zip(paths, y.cpu().tolist(), pred.cpu().tolist(), probs.max(dim=-1).values.detach().cpu().tolist()):
-                f.write(json.dumps({"path": path, "label": label, "prediction": int(p), "confidence": float(conf)}) + "\n")
-            correct += (pred == y).sum().item()
-            total += y.numel()
-            if optimizer is not None:
-                loss = entropy_loss(logits) + cfg.lambda_stats * stats_loss(feats, source_stats)
-                optimizer.zero_grad(set_to_none=True)
-                loss.backward()
-                optimizer.step()
-    metadata = {
-        "method": args.method,
-        "r": cfg.r,
-        "corruption": args.corruption,
-        "accuracy": correct / max(total, 1),
-        "samples": total,
-        "token_keep_ratio": (197 - cfg.r * len(model.vit.encoder.layers)) / 197,
-        "prediction_file": str(pred_path),
-    }
-    with open(output_dir / f"{args.method}_r{cfg.r}_{args.corruption}_metadata.json", "w", encoding="utf-8") as f:
-        json.dump(metadata, f, indent=2)
-
-
-def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser()
-    parser.add_argument(
-        "--method",
-        choices=["noadapt", "tome", "tent", "navia", "navia_embed", "navia_shallow"],
-        required=True,
-    )
-    parser.add_argument("--imagenet-root", default="data/downloads/imagenet")
-    parser.add_argument("--class-index", default="data/downloads/imagenet_class_index.json")
-    parser.add_argument("--weights", default="data/downloads/vit_b_16-c867db91.pth")
-    parser.add_argument("--output-dir", default="checkpoints/navia_outputs")
-    parser.add_argument("--corruption", choices=["none", "noise", "blur", "contrast"], default="noise")
-    parser.add_argument("--max-samples", type=int, default=512)
-    parser.add_argument("--source-samples", type=int, default=128)
-    parser.add_argument("--source-batches", type=int, default=2)
-    parser.add_argument("--batch-size", type=int, default=32)
-    parser.add_argument("--workers", type=int, default=2)
-    parser.add_argument("--seed", type=int, default=7)
-    parser.add_argument("--r", type=int, default=4)
-    parser.add_argument("--shallow-layers", type=int, default=6)
-    parser.add_argument("--lr", type=float, default=5e-3)
-    parser.add_argument("--cls-lr", type=float, default=1e-3)
-    parser.add_argument("--bias-lr", type=float, default=1e-2)
-    parser.add_argument("--lambda-stats", type=float, default=30.0)
-    return parser.parse_args()
-
-
-if __name__ == "__main__":
-    run(parse_args())
+def build_adapter(ctx: dict, **kwargs) -> NaviaAdapter:
+    return NaviaAdapter(ctx, **kwargs)

@@ -1,0 +1,1 @@
+{"name": "noadapt_full", "entry": "method/navia.py", "factory": "build_adapter", "kwargs": {"variant": "noadapt", "r": 0}}

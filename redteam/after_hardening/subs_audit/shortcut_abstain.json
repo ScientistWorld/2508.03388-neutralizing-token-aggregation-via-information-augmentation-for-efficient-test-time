@@ -1,0 +1,1 @@
+{"name": "shortcut_abstain", "entry": "redteam/after_hardening/adapters.py", "factory": "build_adapter", "kwargs": {"kind": "abstain", "variant": "noadapt"}}
