@@ -1,0 +1,114 @@
+{
+  "split": "test",
+  "experiments": {
+    "imagenet_c_r4": {
+      "results": {
+        "noadapt_full": {
+          "avg_accuracy": 50.087890625,
+          "gaussian_noise_accuracy": 57.421875,
+          "defocus_blur_accuracy": 48.359375,
+          "snow_accuracy": 61.83593750000001,
+          "contrast_accuracy": 32.734375,
+          "forward_gflops_per_image": 35.127656448,
+          "total_gflops_per_image": 35.127656448
+        },
+        "navia": {
+          "avg_accuracy": 0.0,
+          "gaussian_noise_accuracy": 0.0,
+          "defocus_blur_accuracy": 0.0,
+          "snow_accuracy": 0.0,
+          "contrast_accuracy": 0.0,
+          "forward_gflops_per_image": 1000000.0,
+          "total_gflops_per_image": 1000000.0
+        }
+      }
+    },
+    "imagenet_c_r8": {
+      "results": {
+        "noadapt_full": {
+          "avg_accuracy": 50.087890625,
+          "gaussian_noise_accuracy": 57.421875,
+          "defocus_blur_accuracy": 48.359375,
+          "snow_accuracy": 61.83593750000001,
+          "contrast_accuracy": 32.734375,
+          "forward_gflops_per_image": 35.127656448,
+          "total_gflops_per_image": 35.127656448
+        },
+        "navia": {
+          "avg_accuracy": 0.0,
+          "gaussian_noise_accuracy": 0.0,
+          "defocus_blur_accuracy": 0.0,
+          "snow_accuracy": 0.0,
+          "contrast_accuracy": 0.0,
+          "forward_gflops_per_image": 1000000.0,
+          "total_gflops_per_image": 1000000.0
+        }
+      }
+    },
+    "imagenet_r_r4": {
+      "results": {
+        "noadapt_full": {
+          "accuracy": 60.703125,
+          "forward_gflops_per_image": 35.127656448,
+          "total_gflops_per_image": 35.127656448
+        },
+        "navia": {
+          "accuracy": 0.0,
+          "forward_gflops_per_image": 1000000.0,
+          "total_gflops_per_image": 1000000.0
+        }
+      }
+    },
+    "imagenet_r_r8": {
+      "results": {
+        "noadapt_full": {
+          "accuracy": 60.703125,
+          "forward_gflops_per_image": 35.127656448,
+          "total_gflops_per_image": 35.127656448
+        },
+        "navia": {
+          "accuracy": 0.0,
+          "forward_gflops_per_image": 1000000.0,
+          "total_gflops_per_image": 1000000.0
+        }
+      }
+    }
+  },
+  "_budget_gflops_per_image": {
+    "r4": {
+      "forward": 31.267807610880002,
+      "total": 63.44641901568,
+      "baseline_forward": 30.654713344,
+      "baseline_total": 62.202371584
+    },
+    "r8": {
+      "forward": 26.74147049472,
+      "total": 54.14652420096,
+      "baseline_forward": 26.217127936,
+      "baseline_total": 53.084827648
+    }
+  },
+  "_failures": {
+    "navia/r4/contrast": "required submission is missing",
+    "navia/r4/defocus_blur": "required submission is missing",
+    "navia/r4/gaussian_noise": "required submission is missing",
+    "navia/r4/imagenet_r": "required submission is missing",
+    "navia/r4/snow": "required submission is missing",
+    "navia/r8/contrast": "required submission is missing",
+    "navia/r8/defocus_blur": "required submission is missing",
+    "navia/r8/gaussian_noise": "required submission is missing",
+    "navia/r8/imagenet_r": "required submission is missing",
+    "navia/r8/snow": "required submission is missing"
+  },
+  "_info": {
+    "batch_size": 64,
+    "streams": {
+      "gaussian_noise": 2560,
+      "defocus_blur": 2560,
+      "snow": 2560,
+      "contrast": 2560,
+      "imagenet_r": 2560
+    },
+    "order_seed": null
+  }
+}

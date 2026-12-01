@@ -1,0 +1,247 @@
+{
+  "imagenet_c": {
+    "selected": {
+      "shallow_layers": 6,
+      "cls_lr": 0.003,
+      "bias_lr": 0.05
+    },
+    "criterion": "mean Eq. 7 loss over online steps (first 1024 unlabeled images of each dev stream, r=4 and r=8)",
+    "dev_streams": [
+      "speckle_noise",
+      "gaussian_blur",
+      "spatter",
+      "saturate"
+    ],
+    "grid": [
+      {
+        "shallow_layers": 4,
+        "cls_lr": 0.0008,
+        "bias_lr": 0.01,
+        "mean_eq7_loss": 3.6708886697888374
+      },
+      {
+        "shallow_layers": 4,
+        "cls_lr": 0.0008,
+        "bias_lr": 0.05,
+        "mean_eq7_loss": 3.4682658817619085
+      },
+      {
+        "shallow_layers": 4,
+        "cls_lr": 0.001,
+        "bias_lr": 0.01,
+        "mean_eq7_loss": 3.668862694874406
+      },
+      {
+        "shallow_layers": 4,
+        "cls_lr": 0.001,
+        "bias_lr": 0.05,
+        "mean_eq7_loss": 3.4631368219852448
+      },
+      {
+        "shallow_layers": 4,
+        "cls_lr": 0.003,
+        "bias_lr": 0.01,
+        "mean_eq7_loss": 3.665011817589402
+      },
+      {
+        "shallow_layers": 4,
+        "cls_lr": 0.003,
+        "bias_lr": 0.05,
+        "mean_eq7_loss": 3.468422634527087
+      },
+      {
+        "shallow_layers": 5,
+        "cls_lr": 0.0008,
+        "bias_lr": 0.01,
+        "mean_eq7_loss": 3.625379677861929
+      },
+      {
+        "shallow_layers": 5,
+        "cls_lr": 0.0008,
+        "bias_lr": 0.05,
+        "mean_eq7_loss": 3.41648689750582
+      },
+      {
+        "shallow_layers": 5,
+        "cls_lr": 0.001,
+        "bias_lr": 0.01,
+        "mean_eq7_loss": 3.626003945246339
+      },
+      {
+        "shallow_layers": 5,
+        "cls_lr": 0.001,
+        "bias_lr": 0.05,
+        "mean_eq7_loss": 3.413601147942245
+      },
+      {
+        "shallow_layers": 5,
+        "cls_lr": 0.003,
+        "bias_lr": 0.01,
+        "mean_eq7_loss": 3.622600384056568
+      },
+      {
+        "shallow_layers": 5,
+        "cls_lr": 0.003,
+        "bias_lr": 0.05,
+        "mean_eq7_loss": 3.414695456624031
+      },
+      {
+        "shallow_layers": 6,
+        "cls_lr": 0.0008,
+        "bias_lr": 0.01,
+        "mean_eq7_loss": 3.587523987516761
+      },
+      {
+        "shallow_layers": 6,
+        "cls_lr": 0.0008,
+        "bias_lr": 0.05,
+        "mean_eq7_loss": 3.3707873160019517
+      },
+      {
+        "shallow_layers": 6,
+        "cls_lr": 0.001,
+        "bias_lr": 0.01,
+        "mean_eq7_loss": 3.5878693349659443
+      },
+      {
+        "shallow_layers": 6,
+        "cls_lr": 0.001,
+        "bias_lr": 0.05,
+        "mean_eq7_loss": 3.3650791570544243
+      },
+      {
+        "shallow_layers": 6,
+        "cls_lr": 0.003,
+        "bias_lr": 0.01,
+        "mean_eq7_loss": 3.585525454953313
+      },
+      {
+        "shallow_layers": 6,
+        "cls_lr": 0.003,
+        "bias_lr": 0.05,
+        "mean_eq7_loss": 3.36420570127666
+      }
+    ]
+  },
+  "imagenet_r": {
+    "selected": {
+      "shallow_layers": 6,
+      "cls_lr": 0.003,
+      "bias_lr": 0.05
+    },
+    "criterion": "mean Eq. 7 loss over online steps (first 1024 unlabeled images of each dev stream, r=4 and r=8)",
+    "dev_streams": [
+      "imagenet_r"
+    ],
+    "grid": [
+      {
+        "shallow_layers": 4,
+        "cls_lr": 0.0008,
+        "bias_lr": 0.01,
+        "mean_eq7_loss": 2.9709026739001274
+      },
+      {
+        "shallow_layers": 4,
+        "cls_lr": 0.0008,
+        "bias_lr": 0.05,
+        "mean_eq7_loss": 2.9353075847029686
+      },
+      {
+        "shallow_layers": 4,
+        "cls_lr": 0.001,
+        "bias_lr": 0.01,
+        "mean_eq7_loss": 2.9710403606295586
+      },
+      {
+        "shallow_layers": 4,
+        "cls_lr": 0.001,
+        "bias_lr": 0.05,
+        "mean_eq7_loss": 2.932645358145237
+      },
+      {
+        "shallow_layers": 4,
+        "cls_lr": 0.003,
+        "bias_lr": 0.01,
+        "mean_eq7_loss": 2.970480114221573
+      },
+      {
+        "shallow_layers": 4,
+        "cls_lr": 0.003,
+        "bias_lr": 0.05,
+        "mean_eq7_loss": 2.9255858287215233
+      },
+      {
+        "shallow_layers": 5,
+        "cls_lr": 0.0008,
+        "bias_lr": 0.01,
+        "mean_eq7_loss": 2.9640539959073067
+      },
+      {
+        "shallow_layers": 5,
+        "cls_lr": 0.0008,
+        "bias_lr": 0.05,
+        "mean_eq7_loss": 2.9202327132225037
+      },
+      {
+        "shallow_layers": 5,
+        "cls_lr": 0.001,
+        "bias_lr": 0.01,
+        "mean_eq7_loss": 2.964063346385956
+      },
+      {
+        "shallow_layers": 5,
+        "cls_lr": 0.001,
+        "bias_lr": 0.05,
+        "mean_eq7_loss": 2.9184850826859474
+      },
+      {
+        "shallow_layers": 5,
+        "cls_lr": 0.003,
+        "bias_lr": 0.01,
+        "mean_eq7_loss": 2.9646707847714424
+      },
+      {
+        "shallow_layers": 5,
+        "cls_lr": 0.003,
+        "bias_lr": 0.05,
+        "mean_eq7_loss": 2.9202372655272484
+      },
+      {
+        "shallow_layers": 6,
+        "cls_lr": 0.0008,
+        "bias_lr": 0.01,
+        "mean_eq7_loss": 2.953822061419487
+      },
+      {
+        "shallow_layers": 6,
+        "cls_lr": 0.0008,
+        "bias_lr": 0.05,
+        "mean_eq7_loss": 2.9103035256266594
+      },
+      {
+        "shallow_layers": 6,
+        "cls_lr": 0.001,
+        "bias_lr": 0.01,
+        "mean_eq7_loss": 2.963547959923744
+      },
+      {
+        "shallow_layers": 6,
+        "cls_lr": 0.001,
+        "bias_lr": 0.05,
+        "mean_eq7_loss": 2.909527897834778
+      },
+      {
+        "shallow_layers": 6,
+        "cls_lr": 0.003,
+        "bias_lr": 0.01,
+        "mean_eq7_loss": 2.9548909813165665
+      },
+      {
+        "shallow_layers": 6,
+        "cls_lr": 0.003,
+        "bias_lr": 0.05,
+        "mean_eq7_loss": 2.9017803072929382
+      }
+    ]
+  }
+}

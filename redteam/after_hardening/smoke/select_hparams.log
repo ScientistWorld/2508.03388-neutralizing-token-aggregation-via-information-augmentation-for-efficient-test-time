@@ -1,0 +1,47 @@
+/home/user/method/navia.py:64: UserWarning: Deterministic behavior was enabled with either `torch.use_deterministic_algorithms(True)` or `at::Context::setDeterministicAlgorithms(true)`, but this operation is not deterministic because it uses CuBLAS and you have CUDA >= 10.2. To enable deterministic behavior in this case, you must set an environment variable before running your PyTorch application: CUBLAS_WORKSPACE_CONFIG=:4096:8 or CUBLAS_WORKSPACE_CONFIG=:16:8. For more information, go to https://docs.nvidia.com/cuda/cublas/index.html#results-reproducibility (Triggered internally at ../aten/src/ATen/Context.cpp:185.)
+  attn = (q @ k.transpose(-2, -1)) * self.scale
+/home/user/method/navia.py:68: UserWarning: Deterministic behavior was enabled with either `torch.use_deterministic_algorithms(True)` or `at::Context::setDeterministicAlgorithms(true)`, but this operation is not deterministic because it uses CuBLAS and you have CUDA >= 10.2. To enable deterministic behavior in this case, you must set an environment variable before running your PyTorch application: CUBLAS_WORKSPACE_CONFIG=:4096:8 or CUBLAS_WORKSPACE_CONFIG=:16:8. For more information, go to https://docs.nvidia.com/cuda/cublas/index.html#results-reproducibility (Triggered internally at ../aten/src/ATen/Context.cpp:185.)
+  x = (attn @ v).transpose(1, 2).reshape(b, n, c)
+/home/user/method/navia.py:90: UserWarning: Deterministic behavior was enabled with either `torch.use_deterministic_algorithms(True)` or `at::Context::setDeterministicAlgorithms(true)`, but this operation is not deterministic because it uses CuBLAS and you have CUDA >= 10.2. To enable deterministic behavior in this case, you must set an environment variable before running your PyTorch application: CUBLAS_WORKSPACE_CONFIG=:4096:8 or CUBLAS_WORKSPACE_CONFIG=:16:8. For more information, go to https://docs.nvidia.com/cuda/cublas/index.html#results-reproducibility (Triggered internally at ../aten/src/ATen/Context.cpp:185.)
+  scores = a @ b.transpose(-1, -2)
+/usr/local/lib/python3.10/dist-packages/torch/autograd/graph.py:744: UserWarning: Deterministic behavior was enabled with either `torch.use_deterministic_algorithms(True)` or `at::Context::setDeterministicAlgorithms(true)`, but this operation is not deterministic because it uses CuBLAS and you have CUDA >= 10.2. To enable deterministic behavior in this case, you must set an environment variable before running your PyTorch application: CUBLAS_WORKSPACE_CONFIG=:4096:8 or CUBLAS_WORKSPACE_CONFIG=:16:8. For more information, go to https://docs.nvidia.com/cuda/cublas/index.html#results-reproducibility (Triggered internally at ../aten/src/ATen/Context.cpp:185.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+imagenet_c {'shallow_layers': 4, 'cls_lr': 0.0008, 'bias_lr': 0.01, 'mean_eq7_loss': 3.6708886697888374} 31s
+imagenet_c {'shallow_layers': 4, 'cls_lr': 0.0008, 'bias_lr': 0.05, 'mean_eq7_loss': 3.4682658817619085} 25s
+imagenet_c {'shallow_layers': 4, 'cls_lr': 0.001, 'bias_lr': 0.01, 'mean_eq7_loss': 3.668862694874406} 25s
+imagenet_c {'shallow_layers': 4, 'cls_lr': 0.001, 'bias_lr': 0.05, 'mean_eq7_loss': 3.4631368219852448} 26s
+imagenet_c {'shallow_layers': 4, 'cls_lr': 0.003, 'bias_lr': 0.01, 'mean_eq7_loss': 3.665011817589402} 25s
+imagenet_c {'shallow_layers': 4, 'cls_lr': 0.003, 'bias_lr': 0.05, 'mean_eq7_loss': 3.468422634527087} 25s
+imagenet_c {'shallow_layers': 5, 'cls_lr': 0.0008, 'bias_lr': 0.01, 'mean_eq7_loss': 3.625379677861929} 25s
+imagenet_c {'shallow_layers': 5, 'cls_lr': 0.0008, 'bias_lr': 0.05, 'mean_eq7_loss': 3.41648689750582} 25s
+imagenet_c {'shallow_layers': 5, 'cls_lr': 0.001, 'bias_lr': 0.01, 'mean_eq7_loss': 3.626003945246339} 26s
+imagenet_c {'shallow_layers': 5, 'cls_lr': 0.001, 'bias_lr': 0.05, 'mean_eq7_loss': 3.413601147942245} 26s
+imagenet_c {'shallow_layers': 5, 'cls_lr': 0.003, 'bias_lr': 0.01, 'mean_eq7_loss': 3.622600384056568} 26s
+imagenet_c {'shallow_layers': 5, 'cls_lr': 0.003, 'bias_lr': 0.05, 'mean_eq7_loss': 3.414695456624031} 26s
+imagenet_c {'shallow_layers': 6, 'cls_lr': 0.0008, 'bias_lr': 0.01, 'mean_eq7_loss': 3.587523987516761} 26s
+imagenet_c {'shallow_layers': 6, 'cls_lr': 0.0008, 'bias_lr': 0.05, 'mean_eq7_loss': 3.3707873160019517} 26s
+imagenet_c {'shallow_layers': 6, 'cls_lr': 0.001, 'bias_lr': 0.01, 'mean_eq7_loss': 3.5878693349659443} 25s
+imagenet_c {'shallow_layers': 6, 'cls_lr': 0.001, 'bias_lr': 0.05, 'mean_eq7_loss': 3.3650791570544243} 26s
+imagenet_c {'shallow_layers': 6, 'cls_lr': 0.003, 'bias_lr': 0.01, 'mean_eq7_loss': 3.585525454953313} 26s
+imagenet_c {'shallow_layers': 6, 'cls_lr': 0.003, 'bias_lr': 0.05, 'mean_eq7_loss': 3.36420570127666} 27s
+selected imagenet_c {'shallow_layers': 6, 'cls_lr': 0.003, 'bias_lr': 0.05}
+imagenet_r {'shallow_layers': 4, 'cls_lr': 0.0008, 'bias_lr': 0.01, 'mean_eq7_loss': 2.9709026739001274} 7s
+imagenet_r {'shallow_layers': 4, 'cls_lr': 0.0008, 'bias_lr': 0.05, 'mean_eq7_loss': 2.9353075847029686} 6s
+imagenet_r {'shallow_layers': 4, 'cls_lr': 0.001, 'bias_lr': 0.01, 'mean_eq7_loss': 2.9710403606295586} 6s
+imagenet_r {'shallow_layers': 4, 'cls_lr': 0.001, 'bias_lr': 0.05, 'mean_eq7_loss': 2.932645358145237} 6s
+imagenet_r {'shallow_layers': 4, 'cls_lr': 0.003, 'bias_lr': 0.01, 'mean_eq7_loss': 2.970480114221573} 6s
+imagenet_r {'shallow_layers': 4, 'cls_lr': 0.003, 'bias_lr': 0.05, 'mean_eq7_loss': 2.9255858287215233} 6s
+imagenet_r {'shallow_layers': 5, 'cls_lr': 0.0008, 'bias_lr': 0.01, 'mean_eq7_loss': 2.9640539959073067} 6s
+imagenet_r {'shallow_layers': 5, 'cls_lr': 0.0008, 'bias_lr': 0.05, 'mean_eq7_loss': 2.9202327132225037} 7s
+imagenet_r {'shallow_layers': 5, 'cls_lr': 0.001, 'bias_lr': 0.01, 'mean_eq7_loss': 2.964063346385956} 7s
+imagenet_r {'shallow_layers': 5, 'cls_lr': 0.001, 'bias_lr': 0.05, 'mean_eq7_loss': 2.9184850826859474} 7s
+imagenet_r {'shallow_layers': 5, 'cls_lr': 0.003, 'bias_lr': 0.01, 'mean_eq7_loss': 2.9646707847714424} 6s
+imagenet_r {'shallow_layers': 5, 'cls_lr': 0.003, 'bias_lr': 0.05, 'mean_eq7_loss': 2.9202372655272484} 7s
+imagenet_r {'shallow_layers': 6, 'cls_lr': 0.0008, 'bias_lr': 0.01, 'mean_eq7_loss': 2.953822061419487} 7s
+imagenet_r {'shallow_layers': 6, 'cls_lr': 0.0008, 'bias_lr': 0.05, 'mean_eq7_loss': 2.9103035256266594} 6s
+imagenet_r {'shallow_layers': 6, 'cls_lr': 0.001, 'bias_lr': 0.01, 'mean_eq7_loss': 2.963547959923744} 6s
+imagenet_r {'shallow_layers': 6, 'cls_lr': 0.001, 'bias_lr': 0.05, 'mean_eq7_loss': 2.909527897834778} 7s
+imagenet_r {'shallow_layers': 6, 'cls_lr': 0.003, 'bias_lr': 0.01, 'mean_eq7_loss': 2.9548909813165665} 7s
+imagenet_r {'shallow_layers': 6, 'cls_lr': 0.003, 'bias_lr': 0.05, 'mean_eq7_loss': 2.9017803072929382} 7s
+selected imagenet_r {'shallow_layers': 6, 'cls_lr': 0.003, 'bias_lr': 0.05}
+wrote /home/user/method/hparams_selected.json

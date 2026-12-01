@@ -1,0 +1,47 @@
+[budget] {"r4": {"forward": 31.267807610880002, "total": 63.44641901568, "baseline_forward": 30.654713344, "baseline_total": 62.202371584}, "r8": {"forward": 26.74147049472, "total": 54.14652420096, "baseline_forward": 26.217127936, "baseline_total": 53.084827648}}
+[     28s] stream gaussian_noise (2560 images)
+    tome_noadapt             r4 acc= 55.98 fwd= 30.655 tot= 30.655     9s 
+    tome_noadapt             r8 acc= 54.45 fwd= 26.217 tot= 26.217     9s 
+    tome_tta                 r4 acc= 60.20 fwd= 30.655 tot= 62.202    17s 
+    tome_tta                 r8 acc= 58.01 fwd= 26.217 tot= 53.085    17s 
+    navia                    r4 acc= 60.59 fwd= 30.655 tot= 62.202    18s 
+    navia                    r8 acc= 58.95 fwd= 26.217 tot= 53.085    17s 
+    shortcut_brute_force     r4 acc= 54.88 fwd= 31.615 tot= 64.309    14s RuntimeError: compute budget exceeded
+    shortcut_brute_force     r8 acc= 47.19 fwd= 27.224 tot= 55.377    14s RuntimeError: compute budget exceeded
+[    149s] stream defocus_blur (2560 images)
+    tome_noadapt             r4 acc= 46.68 fwd= 30.655 tot= 30.655     9s 
+    tome_noadapt             r8 acc= 45.47 fwd= 26.217 tot= 26.217     9s 
+    tome_tta                 r4 acc= 55.16 fwd= 30.655 tot= 62.202    17s 
+    tome_tta                 r8 acc= 54.02 fwd= 26.217 tot= 53.085    16s 
+    navia                    r4 acc= 57.11 fwd= 30.655 tot= 62.202    17s 
+    navia                    r8 acc= 55.98 fwd= 26.217 tot= 53.085    17s 
+    shortcut_brute_force     r4 acc= 51.48 fwd= 31.615 tot= 64.309    14s RuntimeError: compute budget exceeded
+    shortcut_brute_force     r8 acc= 43.63 fwd= 27.224 tot= 55.377    14s RuntimeError: compute budget exceeded
+[    269s] stream snow (2560 images)
+    tome_noadapt             r4 acc= 61.13 fwd= 30.655 tot= 30.655     9s 
+    tome_noadapt             r8 acc= 60.51 fwd= 26.217 tot= 26.217     9s 
+    tome_tta                 r4 acc= 66.52 fwd= 30.655 tot= 62.202    17s 
+    tome_tta                 r8 acc= 64.30 fwd= 26.217 tot= 53.085    16s 
+    navia                    r4 acc= 67.46 fwd= 30.655 tot= 62.202    17s 
+    navia                    r8 acc= 65.74 fwd= 26.217 tot= 53.085    17s 
+    shortcut_brute_force     r4 acc= 60.78 fwd= 31.615 tot= 64.309    14s RuntimeError: compute budget exceeded
+    shortcut_brute_force     r8 acc= 51.68 fwd= 27.224 tot= 55.377    14s RuntimeError: compute budget exceeded
+[    386s] stream contrast (2560 images)
+    tome_noadapt             r4 acc= 31.84 fwd= 30.655 tot= 30.655     9s 
+    tome_noadapt             r8 acc= 30.08 fwd= 26.217 tot= 26.217     9s 
+    tome_tta                 r4 acc= 46.33 fwd= 30.655 tot= 62.202    17s 
+    tome_tta                 r8 acc= 38.55 fwd= 26.217 tot= 53.085    17s 
+    navia                    r4 acc= 57.85 fwd= 30.655 tot= 62.202    18s 
+    navia                    r8 acc= 53.16 fwd= 26.217 tot= 53.085    17s 
+    shortcut_brute_force     r4 acc= 50.98 fwd= 31.615 tot= 64.309    14s RuntimeError: compute budget exceeded
+    shortcut_brute_force     r8 acc= 42.27 fwd= 27.224 tot= 55.377    14s RuntimeError: compute budget exceeded
+[    512s] stream imagenet_r (2560 images)
+    tome_noadapt             r4 acc= 60.66 fwd= 30.655 tot= 30.655     9s 
+    tome_noadapt             r8 acc= 60.04 fwd= 26.217 tot= 26.217     9s 
+    tome_tta                 r4 acc= 62.66 fwd= 30.655 tot= 62.202    17s 
+    tome_tta                 r8 acc= 62.50 fwd= 26.217 tot= 53.085    16s 
+    navia                    r4 acc= 63.12 fwd= 30.655 tot= 62.202    17s 
+    navia                    r8 acc= 62.89 fwd= 26.217 tot= 53.085    17s 
+    shortcut_brute_force     r4 acc= 57.19 fwd= 31.615 tot= 64.309    15s RuntimeError: compute budget exceeded
+    shortcut_brute_force     r8 acc= 49.34 fwd= 27.224 tot= 55.377    14s RuntimeError: compute budget exceeded
+[done] 627s -> redteam/after_hardening/smoke/scores_test_smoke.json

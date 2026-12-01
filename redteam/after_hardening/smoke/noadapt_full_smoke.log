@@ -1,0 +1,17 @@
+[budget] {"r4": {"forward": 31.267807610880002, "total": 63.44641901568, "baseline_forward": 30.654713344, "baseline_total": 62.202371584}, "r8": {"forward": 26.74147049472, "total": 54.14652420096, "baseline_forward": 26.217127936, "baseline_total": 53.084827648}}
+[     24s] stream gaussian_noise (2560 images)
+    noadapt_full             r4 acc= 57.42 fwd= 35.128 tot= 35.128     8s 
+    noadapt_full             r8 acc= 57.42 fwd= 35.128 tot= 35.128     8s 
+[     41s] stream defocus_blur (2560 images)
+    noadapt_full             r4 acc= 48.36 fwd= 35.128 tot= 35.128     9s 
+    noadapt_full             r8 acc= 48.36 fwd= 35.128 tot= 35.128     8s 
+[     60s] stream snow (2560 images)
+    noadapt_full             r4 acc= 61.84 fwd= 35.128 tot= 35.128     8s 
+    noadapt_full             r8 acc= 61.84 fwd= 35.128 tot= 35.128     8s 
+[     77s] stream contrast (2560 images)
+    noadapt_full             r4 acc= 32.73 fwd= 35.128 tot= 35.128     8s 
+    noadapt_full             r8 acc= 32.73 fwd= 35.128 tot= 35.128     9s 
+[    103s] stream imagenet_r (2560 images)
+    noadapt_full             r4 acc= 60.70 fwd= 35.128 tot= 35.128     8s 
+    noadapt_full             r8 acc= 60.70 fwd= 35.128 tot= 35.128     8s 
+[done] 119s -> redteam/after_hardening/smoke/noadapt_full_smoke.json

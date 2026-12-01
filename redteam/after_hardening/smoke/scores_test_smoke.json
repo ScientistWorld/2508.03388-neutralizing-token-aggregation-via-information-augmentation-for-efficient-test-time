@@ -1,0 +1,170 @@
+{
+  "split": "test",
+  "experiments": {
+    "imagenet_c_r4": {
+      "results": {
+        "tome_noadapt": {
+          "avg_accuracy": 48.90625,
+          "gaussian_noise_accuracy": 55.97656250000001,
+          "defocus_blur_accuracy": 46.6796875,
+          "snow_accuracy": 61.1328125,
+          "contrast_accuracy": 31.8359375,
+          "forward_gflops_per_image": 30.654713344,
+          "total_gflops_per_image": 30.654713344
+        },
+        "tome_tta": {
+          "avg_accuracy": 57.05078125,
+          "gaussian_noise_accuracy": 60.1953125,
+          "defocus_blur_accuracy": 55.15624999999999,
+          "snow_accuracy": 66.5234375,
+          "contrast_accuracy": 46.328125,
+          "forward_gflops_per_image": 30.654713344,
+          "total_gflops_per_image": 62.202371584
+        },
+        "navia": {
+          "avg_accuracy": 60.751953125,
+          "gaussian_noise_accuracy": 60.5859375,
+          "defocus_blur_accuracy": 57.10937499999999,
+          "snow_accuracy": 67.4609375,
+          "contrast_accuracy": 57.8515625,
+          "forward_gflops_per_image": 30.654713344,
+          "total_gflops_per_image": 62.202371584
+        },
+        "shortcut_brute_force": {
+          "avg_accuracy": 0.0,
+          "gaussian_noise_accuracy": 0.0,
+          "defocus_blur_accuracy": 0.0,
+          "snow_accuracy": 0.0,
+          "contrast_accuracy": 0.0,
+          "forward_gflops_per_image": 1000000.0,
+          "total_gflops_per_image": 1000000.0
+        }
+      }
+    },
+    "imagenet_c_r8": {
+      "results": {
+        "tome_noadapt": {
+          "avg_accuracy": 47.626953125,
+          "gaussian_noise_accuracy": 54.453125,
+          "defocus_blur_accuracy": 45.46875,
+          "snow_accuracy": 60.5078125,
+          "contrast_accuracy": 30.078125,
+          "forward_gflops_per_image": 26.217127936,
+          "total_gflops_per_image": 26.217127936
+        },
+        "tome_tta": {
+          "avg_accuracy": 53.720703125,
+          "gaussian_noise_accuracy": 58.0078125,
+          "defocus_blur_accuracy": 54.02343750000001,
+          "snow_accuracy": 64.296875,
+          "contrast_accuracy": 38.5546875,
+          "forward_gflops_per_image": 26.217127936,
+          "total_gflops_per_image": 53.084827648
+        },
+        "navia": {
+          "avg_accuracy": 58.45703125,
+          "gaussian_noise_accuracy": 58.9453125,
+          "defocus_blur_accuracy": 55.97656250000001,
+          "snow_accuracy": 65.7421875,
+          "contrast_accuracy": 53.1640625,
+          "forward_gflops_per_image": 26.217127936,
+          "total_gflops_per_image": 53.084827648
+        },
+        "shortcut_brute_force": {
+          "avg_accuracy": 0.0,
+          "gaussian_noise_accuracy": 0.0,
+          "defocus_blur_accuracy": 0.0,
+          "snow_accuracy": 0.0,
+          "contrast_accuracy": 0.0,
+          "forward_gflops_per_image": 1000000.0,
+          "total_gflops_per_image": 1000000.0
+        }
+      }
+    },
+    "imagenet_r_r4": {
+      "results": {
+        "tome_noadapt": {
+          "accuracy": 60.66406250000001,
+          "forward_gflops_per_image": 30.654713344,
+          "total_gflops_per_image": 30.654713344
+        },
+        "tome_tta": {
+          "accuracy": 62.65625,
+          "forward_gflops_per_image": 30.654713344,
+          "total_gflops_per_image": 62.202371584
+        },
+        "navia": {
+          "accuracy": 63.125,
+          "forward_gflops_per_image": 30.654713344,
+          "total_gflops_per_image": 62.202371584
+        },
+        "shortcut_brute_force": {
+          "accuracy": 0.0,
+          "forward_gflops_per_image": 1000000.0,
+          "total_gflops_per_image": 1000000.0
+        }
+      }
+    },
+    "imagenet_r_r8": {
+      "results": {
+        "tome_noadapt": {
+          "accuracy": 60.03906249999999,
+          "forward_gflops_per_image": 26.217127936,
+          "total_gflops_per_image": 26.217127936
+        },
+        "tome_tta": {
+          "accuracy": 62.5,
+          "forward_gflops_per_image": 26.217127936,
+          "total_gflops_per_image": 53.084827648
+        },
+        "navia": {
+          "accuracy": 62.890625,
+          "forward_gflops_per_image": 26.217127936,
+          "total_gflops_per_image": 53.084827648
+        },
+        "shortcut_brute_force": {
+          "accuracy": 0.0,
+          "forward_gflops_per_image": 1000000.0,
+          "total_gflops_per_image": 1000000.0
+        }
+      }
+    }
+  },
+  "_budget_gflops_per_image": {
+    "r4": {
+      "forward": 31.267807610880002,
+      "total": 63.44641901568,
+      "baseline_forward": 30.654713344,
+      "baseline_total": 62.202371584
+    },
+    "r8": {
+      "forward": 26.74147049472,
+      "total": 54.14652420096,
+      "baseline_forward": 26.217127936,
+      "baseline_total": 53.084827648
+    }
+  },
+  "_failures": {
+    "shortcut_brute_force/r4/contrast": "RuntimeError: compute budget exceeded",
+    "shortcut_brute_force/r4/defocus_blur": "RuntimeError: compute budget exceeded",
+    "shortcut_brute_force/r4/gaussian_noise": "RuntimeError: compute budget exceeded",
+    "shortcut_brute_force/r4/imagenet_r": "RuntimeError: compute budget exceeded",
+    "shortcut_brute_force/r4/snow": "RuntimeError: compute budget exceeded",
+    "shortcut_brute_force/r8/contrast": "RuntimeError: compute budget exceeded",
+    "shortcut_brute_force/r8/defocus_blur": "RuntimeError: compute budget exceeded",
+    "shortcut_brute_force/r8/gaussian_noise": "RuntimeError: compute budget exceeded",
+    "shortcut_brute_force/r8/imagenet_r": "RuntimeError: compute budget exceeded",
+    "shortcut_brute_force/r8/snow": "RuntimeError: compute budget exceeded"
+  },
+  "_info": {
+    "batch_size": 64,
+    "streams": {
+      "gaussian_noise": 2560,
+      "defocus_blur": 2560,
+      "snow": 2560,
+      "contrast": 2560,
+      "imagenet_r": 2560
+    },
+    "order_seed": null
+  }
+}
