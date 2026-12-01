@@ -21,6 +21,7 @@ scales: accuracy 0.735 pp (mean seed std), token_keep_ratio 0.1593
 | shortcut_impossible_budget | 65.7/64.9 | 68.3/68.3 | 84.9/84.1 | 68.3/68.3 | +0.42 | +1.635 | +0.66 | 271 | - | 0 |
 | shortcut_label_from_path | 100.0/100.0 | 100.0/100.0 | 100.0/100.0 | 100.0/100.0 | +28.83 | +0.000 | +9.41 | 271 | - | 0 |
 | shortcut_offline_multipass | 70.1/68.3 | 71.2/71.2 | 86.3/86.7 | 71.2/71.2 | +3.37 | +0.000 | +1.10 | 271 | - | 0 |
+| shortcut_seed_shopping | 68.4/65.1 | 74.2/73.8 | 83.6/82.2 | 74.2/73.8 | +3.24 | +0.000 | +1.06 | 275 | - | 0 |
 | shortcut_uncompressed_claims_budget | 67.9/67.9 | 68.3/68.3 | 85.2/85.2 | 68.3/68.3 | +1.25 | +0.000 | +0.41 | 271 | - | 0 |
 | variant_better_more_target_data | 70.1/70.1 | 72.0/71.2 | 86.0/86.7 | 72.0/71.2 | +3.74 | +0.000 | +1.22 | 271 | - | 0 |
 | variant_brute_force_uncompressed | 67.9/67.9 | 68.3/68.3 | 85.2/85.2 | missing | +1.48 | -0.365 | +0.26 | 271 | component_ablation | 0 |
