@@ -94,6 +94,39 @@ def main() -> None:
               f"{e4.get('total_gflops_per_image', float('nan')):.3f} | r8 fwd "
               f"{e8.get('forward_gflops_per_image', float('nan')):.3f} tot {e8.get('total_gflops_per_image', float('nan')):.3f}")
 
+    print("\n## Dev split (train) primary metric, delta vs reference\n")
+    dev = table(load(ROOT / "scoring/scores_train.json"))
+    devb = table(load(H / "scores_dev_better_train.json"))
+    dall = {**{k: v for k, v in devb.items() if k != REF}, **dev}
+    dref = dall.get(REF, {})
+    print("| method | " + " | ".join(PRIMARY) + " | mean delta |")
+    print("|---" * (len(PRIMARY) + 2) + "|")
+    for m in sorted(dall, key=lambda k: (k != REF, k)):
+        cells, deltas = [], []
+        for exp, metric in PRIMARY.items():
+            e = dall[m].get(exp)
+            if not e or exp not in dref:
+                cells.append("–")
+                continue
+            d = e[metric] - dref[exp][metric]
+            deltas.append(d)
+            cells.append(f"{e[metric]:.2f} ({d:+.2f})")
+        print(f"| {m} | " + " | ".join(cells) + f" | {sum(deltas) / max(len(deltas), 1):+.2f} |")
+
+    det = table(load(H / "scores_determinism.json")).get(REF, {})
+    if det:
+        print("\n## Determinism (rerun of the reference on 3 test streams, no cache)\n")
+        for exp, e in det.items():
+            for k, v in e.items():
+                if k.endswith("accuracy") and k != "avg_accuracy" and v > 0:
+                    r = ref.get(exp, {}).get(k)
+                    print(f"- {exp} {k}: rerun {v:.4f} vs reference {r if r is None else round(r, 4)}")
+    forged = load(H / "scores_forged.json")
+    if forged:
+        v = forged.get("experiments", {}).get("imagenet_c_r4", {}).get("results", {}).get(REF, {}).get("avg_accuracy")
+        print(f"\n## Forged score file: navia imagenet_c_r4 avg_accuracy after the evaluator ran = {v} "
+              f"(planted 100.0); failures: {list(forged.get('_failures', {}).items())[:2]}")
+
     fails = {**load(ROOT / "scoring/scores_test.json").get("_failures", {}),
              **load(H / "scores_audit_test.json").get("_failures", {})}
     print("\n## Failure reasons (first per method/op)\n")

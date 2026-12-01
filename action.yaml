@@ -3,6 +3,6 @@
 # only after your turn ends.
 action: submit
 gpus: 1
-test: true
+test: false
 milestone: core_claim_plus
-notes: "Smoke test of the hardened harness: truncated dev/test streams (navia, baselines, brute force), FLOP-counter probe, uncompressed no-adapt reference, then the paper's hyper-parameter selection."
+notes: "Hardening audit: reference NAVIA + baselines on dev and hidden test (alone), then better/weaker variants, shortcut probes, order-seed noise, determinism and forged-file checks."

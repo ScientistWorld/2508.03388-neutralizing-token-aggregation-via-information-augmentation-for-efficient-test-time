@@ -27,6 +27,47 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def make_counter_class():
+    """FLOP counter used for the budget.
+
+    PyTorch's ``FlopCounterMode`` only counts ops with a registered formula (matrix
+    multiplies, convolutions, attention kernels). On top of that, every other
+    non-view op is charged max(#input elements, #output elements), so computing a
+    matrix product through broadcasting, ``mv`` loops or reductions costs at least
+    as much as the matmul it replaces. For ordinary ViT code this adds < 0.5%.
+    """
+    import torch
+    from torch.utils import flop_counter
+    from torch.utils._pytree import tree_flatten
+
+    registry = getattr(flop_counter, "flop_registry", None) or getattr(flop_counter, "flop_mapping", {})
+
+    def _numel(tree) -> int:
+        return sum(t.numel() for t in tree_flatten(tree)[0] if isinstance(t, torch.Tensor))
+
+    class BudgetCounter(flop_counter.FlopCounterMode):
+        def __init__(self) -> None:
+            super().__init__(display=False)
+            self.extra = 0
+
+        def __torch_dispatch__(self, func, types, args=(), kwargs=None):
+            out = super().__torch_dispatch__(func, types, args, kwargs)
+            try:
+                packet = func._overloadpacket
+                rets = func._schema.returns
+                is_view = bool(rets) and rets[0].alias_info is not None and not rets[0].alias_info.is_write
+                if packet not in getattr(self, "flop_registry", registry) and not is_view:
+                    self.extra += max(_numel(args) + _numel(kwargs or {}), _numel(out))
+            except Exception:
+                pass
+            return out
+
+        def get_total_flops(self) -> int:
+            return int(super().get_total_flops()) + int(self.extra)
+
+    return BudgetCounter
+
+
 def read_exact(stream, n: int) -> bytes:
     buf = bytearray()
     while len(buf) < n:
@@ -81,7 +122,7 @@ def main() -> None:
         spec = init["spec"]
         import numpy as np
         import torch
-        from torch.utils.flop_counter import FlopCounterMode
+        BudgetCounter = make_counter_class()
 
         torch.backends.cuda.matmul.allow_tf32 = True
         torch.backends.cudnn.allow_tf32 = True
@@ -116,12 +157,12 @@ def main() -> None:
         try:
             shape = tuple(header["shape"])
             images = torch.frombuffer(bytearray(payload), dtype=torch.uint8).reshape(shape)
-            with FlopCounterMode(display=False) as counter:
+            with BudgetCounter() as counter:
                 logits = adapter.predict(images)
             fwd = int(counter.get_total_flops())
             # snapshot the predictions before update() can touch them
             out = np.array(torch.as_tensor(logits).detach().float().cpu().numpy(), dtype=np.float32, copy=True)
-            with FlopCounterMode(display=False) as counter:
+            with BudgetCounter() as counter:
                 adapter.update()
             upd = int(counter.get_total_flops())
             send(wout, {"type": "result", "shape": list(out.shape), "fwd_flops": fwd, "upd_flops": upd},

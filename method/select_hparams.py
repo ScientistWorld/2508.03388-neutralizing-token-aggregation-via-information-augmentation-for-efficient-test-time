@@ -18,8 +18,11 @@ import gzip
 import io
 import itertools
 import json
+import os
 import time
 from pathlib import Path
+
+os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")  # deterministic cuBLAS (before CUDA init)
 
 import numpy as np
 import torch

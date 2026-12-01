@@ -1,0 +1,1 @@
+{"name": "better_lr2x", "entry": "method/navia.py", "factory": "build_adapter", "kwargs": {"variant": "navia", "lr_scale": 2.0}}

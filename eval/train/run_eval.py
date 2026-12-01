@@ -16,7 +16,8 @@ same protocol as the hidden test (different images and corruption types).
   operating point's caps fails the stream.
 * Compute is measured, never reported by the method: the child counts the
   FLOPs of ``predict`` (forward budget) and ``predict`` + ``update`` (total
-  budget). Caps are the FLOPs of this file's own token-merging TTA baseline at
+  budget) with PyTorch's dispatch-level counter, extended so that ops without a
+  FLOP formula are charged by element count. Caps are the FLOPs of this file's own token-merging TTA baseline at
   the operating point, plus 2% slack.
 * Any failed stream fails its experiment entry, which then gets the worst value
   in every metric. Required slots that have no submission get worst values too.
@@ -58,7 +59,7 @@ OPERATING_POINTS = ("r4", "r8")
 CAP_SLACK = 1.02
 # GFLOPs per image of the token-merging baseline (forward / forward+update),
 # recorded for documentation; the caps actually used are re-measured each run.
-EXPECTED_BASELINE_GFLOPS = {"r4": None, "r8": None}
+EXPECTED_BASELINE_GFLOPS = {"r4": (30.65, 62.20), "r8": (26.22, 53.08)}
 BASELINES = {
     "tome_noadapt": {"entry": "eval/train/baselines.py", "factory": "build_adapter", "kwargs": {"mode": "noadapt"}},
     "tome_tta": {"entry": "eval/train/baselines.py", "factory": "build_adapter", "kwargs": {"mode": "tta"}},
