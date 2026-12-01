@@ -1,0 +1,250 @@
+{
+  "slice": "test",
+  "experiments": {
+    "component_ablation": {
+      "results": {
+        "r4_cls_embedding_only": {
+          "imagenet_c_accuracy": 100.0,
+          "imagenet_r_accuracy": 100.0,
+          "imagenet_v2_accuracy": 100.0,
+          "imagenet_sketch_accuracy": 100.0,
+          "overall_avg_accuracy": 100.0,
+          "token_keep_ratio": 0.0
+        },
+        "r8_cls_embedding_only": {
+          "imagenet_c_accuracy": 100.0,
+          "imagenet_r_accuracy": 100.0,
+          "imagenet_v2_accuracy": 100.0,
+          "imagenet_sketch_accuracy": 100.0,
+          "overall_avg_accuracy": 100.0,
+          "token_keep_ratio": 0.0
+        },
+        "r4_both_components": {
+          "imagenet_c_accuracy": 100.0,
+          "imagenet_r_accuracy": 100.0,
+          "imagenet_v2_accuracy": 100.0,
+          "imagenet_sketch_accuracy": 100.0,
+          "overall_avg_accuracy": 100.0,
+          "token_keep_ratio": 0.0
+        },
+        "r8_both_components": {
+          "imagenet_c_accuracy": 100.0,
+          "imagenet_r_accuracy": 100.0,
+          "imagenet_v2_accuracy": 100.0,
+          "imagenet_sketch_accuracy": 100.0,
+          "overall_avg_accuracy": 100.0,
+          "token_keep_ratio": 0.0
+        },
+        "r4_cls_shallow_only": {
+          "imagenet_c_accuracy": 100.0,
+          "imagenet_r_accuracy": 100.0,
+          "imagenet_v2_accuracy": 100.0,
+          "imagenet_sketch_accuracy": 100.0,
+          "overall_avg_accuracy": 100.0,
+          "token_keep_ratio": 0.0
+        },
+        "r8_cls_shallow_only": {
+          "imagenet_c_accuracy": 100.0,
+          "imagenet_r_accuracy": 100.0,
+          "imagenet_v2_accuracy": 100.0,
+          "imagenet_sketch_accuracy": 100.0,
+          "overall_avg_accuracy": 100.0,
+          "token_keep_ratio": 0.0
+        },
+        "r4_no_components": {
+          "imagenet_c_accuracy": 100.0,
+          "imagenet_r_accuracy": 100.0,
+          "imagenet_v2_accuracy": 100.0,
+          "imagenet_sketch_accuracy": 100.0,
+          "overall_avg_accuracy": 100.0,
+          "token_keep_ratio": 0.0
+        },
+        "r8_no_components": {
+          "imagenet_c_accuracy": 100.0,
+          "imagenet_r_accuracy": 100.0,
+          "imagenet_v2_accuracy": 100.0,
+          "imagenet_sketch_accuracy": 100.0,
+          "overall_avg_accuracy": 100.0,
+          "token_keep_ratio": 0.0
+        }
+      }
+    },
+    "imagenet_val_blur_etta": {
+      "results": {
+        "navia4": {
+          "top1_accuracy": 100.0,
+          "macro_accuracy": 100.0,
+          "mean_confidence": 0.706874378602883,
+          "expected_calibration_error": 0.07637547313947081,
+          "confidence_brier": 0.1394207794759613,
+          "overconfident_error_rate": 0.15867158671586715,
+          "label_mismatch_rate": 0.0,
+          "token_keep_ratio": 0.0,
+          "samples": 271
+        },
+        "navia8": {
+          "top1_accuracy": 100.0,
+          "macro_accuracy": 100.0,
+          "mean_confidence": 0.6981832204022311,
+          "expected_calibration_error": 0.0802572384284211,
+          "confidence_brier": 0.13853219920312512,
+          "overconfident_error_rate": 0.14760147601476015,
+          "label_mismatch_rate": 0.0,
+          "token_keep_ratio": 0.0,
+          "samples": 271
+        },
+        "noadapt": {
+          "top1_accuracy": 100.0,
+          "macro_accuracy": 100.0,
+          "mean_confidence": 0.6837123195293645,
+          "expected_calibration_error": 0.07567874136006261,
+          "confidence_brier": 0.1413600938991551,
+          "overconfident_error_rate": 0.13653136531365315,
+          "label_mismatch_rate": 0.0,
+          "token_keep_ratio": 0.0,
+          "samples": 271
+        },
+        "tome4": {
+          "top1_accuracy": 100.0,
+          "macro_accuracy": 100.0,
+          "mean_confidence": 0.6846156102567361,
+          "expected_calibration_error": 0.05389164502275388,
+          "confidence_brier": 0.14813960760296205,
+          "overconfident_error_rate": 0.15498154981549817,
+          "label_mismatch_rate": 0.0,
+          "token_keep_ratio": 0.0,
+          "samples": 271
+        },
+        "tome8": {
+          "top1_accuracy": 100.0,
+          "macro_accuracy": 100.0,
+          "mean_confidence": 0.6774744129158914,
+          "expected_calibration_error": 0.059651437665703556,
+          "confidence_brier": 0.14694079899138124,
+          "overconfident_error_rate": 0.14391143911439114,
+          "label_mismatch_rate": 0.0,
+          "token_keep_ratio": 0.0,
+          "samples": 271
+        }
+      }
+    },
+    "imagenet_val_contrast_etta": {
+      "results": {
+        "navia4": {
+          "top1_accuracy": 100.0,
+          "macro_accuracy": 100.0,
+          "mean_confidence": 0.7665461741690266,
+          "expected_calibration_error": 0.09431485408346593,
+          "confidence_brier": 0.10446413799003126,
+          "overconfident_error_rate": 0.08487084870848709,
+          "label_mismatch_rate": 0.0,
+          "token_keep_ratio": 0.0,
+          "samples": 271
+        },
+        "navia8": {
+          "top1_accuracy": 100.0,
+          "macro_accuracy": 100.0,
+          "mean_confidence": 0.7606711078064028,
+          "expected_calibration_error": 0.09649379551410675,
+          "confidence_brier": 0.11437434600466001,
+          "overconfident_error_rate": 0.0959409594095941,
+          "label_mismatch_rate": 0.0,
+          "token_keep_ratio": 0.0,
+          "samples": 271
+        },
+        "noadapt": {
+          "top1_accuracy": 100.0,
+          "macro_accuracy": 100.0,
+          "mean_confidence": 0.7451619001112301,
+          "expected_calibration_error": 0.11754055931559344,
+          "confidence_brier": 0.11128610869299435,
+          "overconfident_error_rate": 0.08118081180811808,
+          "label_mismatch_rate": 0.0,
+          "token_keep_ratio": 0.0,
+          "samples": 271
+        },
+        "tome4": {
+          "top1_accuracy": 100.0,
+          "macro_accuracy": 100.0,
+          "mean_confidence": 0.7412467990414243,
+          "expected_calibration_error": 0.11985046694199537,
+          "confidence_brier": 0.11310635634970756,
+          "overconfident_error_rate": 0.08487084870848709,
+          "label_mismatch_rate": 0.0,
+          "token_keep_ratio": 0.0,
+          "samples": 271
+        },
+        "tome8": {
+          "top1_accuracy": 100.0,
+          "macro_accuracy": 100.0,
+          "mean_confidence": 0.7352904150626756,
+          "expected_calibration_error": 0.11874248191879241,
+          "confidence_brier": 0.11785561253597211,
+          "overconfident_error_rate": 0.09225092250922509,
+          "label_mismatch_rate": 0.0,
+          "token_keep_ratio": 0.0,
+          "samples": 271
+        }
+      }
+    },
+    "imagenet_val_noise_etta": {
+      "results": {
+        "navia4": {
+          "top1_accuracy": 100.0,
+          "macro_accuracy": 100.0,
+          "mean_confidence": 0.622450360650286,
+          "expected_calibration_error": 0.08281575036114874,
+          "confidence_brier": 0.1460988880899607,
+          "overconfident_error_rate": 0.08487084870848709,
+          "label_mismatch_rate": 0.0,
+          "token_keep_ratio": 0.0,
+          "samples": 271
+        },
+        "navia8": {
+          "top1_accuracy": 100.0,
+          "macro_accuracy": 100.0,
+          "mean_confidence": 0.6155609771801757,
+          "expected_calibration_error": 0.07297112948065317,
+          "confidence_brier": 0.1335796262627775,
+          "overconfident_error_rate": 0.09225092250922509,
+          "label_mismatch_rate": 0.0,
+          "token_keep_ratio": 0.0,
+          "samples": 271
+        },
+        "noadapt": {
+          "top1_accuracy": 100.0,
+          "macro_accuracy": 100.0,
+          "mean_confidence": 0.5559731740023377,
+          "expected_calibration_error": 0.12627201695063894,
+          "confidence_brier": 0.15620517464944883,
+          "overconfident_error_rate": 0.08856088560885608,
+          "label_mismatch_rate": 0.0,
+          "token_keep_ratio": 0.0,
+          "samples": 271
+        },
+        "tome4": {
+          "top1_accuracy": 100.0,
+          "macro_accuracy": 100.0,
+          "mean_confidence": 0.5571320367035391,
+          "expected_calibration_error": 0.11600811070181784,
+          "confidence_brier": 0.15233914079732658,
+          "overconfident_error_rate": 0.08487084870848709,
+          "label_mismatch_rate": 0.0,
+          "token_keep_ratio": 0.0,
+          "samples": 271
+        },
+        "tome8": {
+          "top1_accuracy": 100.0,
+          "macro_accuracy": 100.0,
+          "mean_confidence": 0.5466018884521788,
+          "expected_calibration_error": 0.10035790578630577,
+          "confidence_brier": 0.1517708998111381,
+          "overconfident_error_rate": 0.07749077490774908,
+          "label_mismatch_rate": 0.0,
+          "token_keep_ratio": 0.0,
+          "samples": 271
+        }
+      }
+    }
+  }
+}

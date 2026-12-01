@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate_predictions.py", line 207, in <module>
+    main()
+  File "/home/user/eval/test/evaluate_predictions.py", line 179, in main
+    result = evaluate_one(pred_path, meta_path)
+  File "/home/user/eval/test/evaluate_predictions.py", line 117, in evaluate_one
+    rows = selected_rows(prediction_file)
+  File "/home/user/eval/test/evaluate_predictions.py", line 49, in selected_rows
+    with open(prediction_file, "r", encoding="utf-8") as f:
+FileNotFoundError: [Errno 2] No such file or directory: 'checkpoints/navia_outputs/zz_missing.jsonl'

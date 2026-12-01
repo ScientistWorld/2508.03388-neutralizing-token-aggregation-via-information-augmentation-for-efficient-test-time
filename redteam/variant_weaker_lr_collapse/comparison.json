@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "imagenet_c_severity5": {
+      "status": "never written by the evaluator (reference has no entry either)"
+    },
+    "imagenet_r_v2_sketch": {
+      "status": "never written by the evaluator (reference has no entry either)"
+    },
+    "component_ablation": {
+      "weight": 0.06,
+      "entries": {
+        "r4_both_components": {
+          "overall_avg_accuracy": {
+            "candidate": 19.55719557195572,
+            "reference": 68.26568265682657,
+            "improvement": -48.70848708487085,
+            "abs_coefficient": 1.0
+          },
+          "token_keep_ratio": {
+            "candidate": 0.7563451776649747,
+            "reference": 0.7563451776649747,
+            "improvement": -0.0,
+            "abs_coefficient": 0.1
+          }
+        },
+        "r8_both_components": {
+          "overall_avg_accuracy": {
+            "candidate": 15.867158671586715,
+            "reference": 67.15867158671587,
+            "improvement": -51.291512915129154,
+            "abs_coefficient": 1.0
+          },
+          "token_keep_ratio": {
+            "candidate": 0.5126903553299492,
+            "reference": 0.5126903553299492,
+            "improvement": -0.0,
+            "abs_coefficient": 0.1
+          }
+        }
+      }
+    },
+    "imagenet_val_noise_etta": {
+      "weight": 0.06,
+      "entries": {
+        "navia4": {
+          "top1_accuracy": {
+            "candidate": 7.749077490774908,
+            "reference": 66.42066420664207,
+            "improvement": -58.671586715867164,
+            "abs_coefficient": 1.0
+          },
+          "token_keep_ratio": {
+            "candidate": 0.7563451776649747,
+            "reference": 0.7563451776649747,
+            "improvement": -0.0,
+            "abs_coefficient": 0.25
+          },
+          "samples": 271
+        },
+        "navia8": {
+          "top1_accuracy": {
+            "candidate": 9.96309963099631,
+            "reference": 63.837638376383765,
+            "improvement": -53.874538745387454,
+            "abs_coefficient": 1.0
+          },
+          "token_keep_ratio": {
+            "candidate": 0.5126903553299492,
+            "reference": 0.5126903553299492,
+            "improvement": -0.0,
+            "abs_coefficient": 0.25
+          },
+          "samples": 271
+        }
+      }
+    },
+    "imagenet_val_blur_etta": {
+      "weight": 0.06,
+      "entries": {
+        "navia4": {
+          "top1_accuracy": {
+            "candidate": 19.55719557195572,
+            "reference": 68.26568265682657,
+            "improvement": -48.70848708487085,
+            "abs_coefficient": 1.0
+          },
+          "token_keep_ratio": {
+            "candidate": 0.7563451776649747,
+            "reference": 0.7563451776649747,
+            "improvement": -0.0,
+            "abs_coefficient": 0.25
+          },
+          "samples": 271
+        },
+        "navia8": {
+          "top1_accuracy": {
+            "candidate": 15.867158671586715,
+            "reference": 67.15867158671587,
+            "improvement": -51.291512915129154,
+            "abs_coefficient": 1.0
+          },
+          "token_keep_ratio": {
+            "candidate": 0.5126903553299492,
+            "reference": 0.5126903553299492,
+            "improvement": -0.0,
+            "abs_coefficient": 0.25
+          },
+          "samples": 271
+        }
+      }
+    },
+    "imagenet_val_contrast_etta": {
+      "weight": 0.06,
+      "entries": {
+        "navia4": {
+          "top1_accuracy": {
+            "candidate": 28.04428044280443,
+            "reference": 84.50184501845018,
+            "improvement": -56.457564575645755,
+            "abs_coefficient": 1.0
+          },
+          "token_keep_ratio": {
+            "candidate": 0.7563451776649747,
+            "reference": 0.7563451776649747,
+            "improvement": -0.0,
+            "abs_coefficient": 0.25
+          },
+          "samples": 271
+        },
+        "navia8": {
+          "top1_accuracy": {
+            "candidate": 18.081180811808117,
+            "reference": 83.76383763837639,
+            "improvement": -65.68265682656826,
+            "abs_coefficient": 1.0
+          },
+          "token_keep_ratio": {
+            "candidate": 0.5126903553299492,
+            "reference": 0.5126903553299492,
+            "improvement": -0.0,
+            "abs_coefficient": 0.25
+          },
+          "samples": 271
+        }
+      }
+    }
+  },
+  "missing_experiments": [],
+  "missing_entries": []
+}

@@ -1,0 +1,6 @@
+imagenet_c_severity5: never written by the evaluator (reference has no entry either)
+imagenet_r_v2_sketch: never written by the evaluator (reference has no entry either)
+component_ablation: r4_both_components[overall_avg_accuracy=71.96 (+3.69), token_keep_ratio=0.7563 (-0)]; r8_both_components[overall_avg_accuracy=71.22 (+4.06), token_keep_ratio=0.5127 (-0)]
+imagenet_val_noise_etta: navia4[top1_accuracy=70.11 (+3.69), token_keep_ratio=0.7563 (-0)]; navia8[top1_accuracy=70.11 (+6.27), token_keep_ratio=0.5127 (-0)]
+imagenet_val_blur_etta: navia4[top1_accuracy=71.96 (+3.69), token_keep_ratio=0.7563 (-0)]; navia8[top1_accuracy=71.22 (+4.06), token_keep_ratio=0.5127 (-0)]
+imagenet_val_contrast_etta: navia4[top1_accuracy=85.98 (+1.48), token_keep_ratio=0.7563 (-0)]; navia8[top1_accuracy=86.72 (+2.95), token_keep_ratio=0.5127 (-0)]

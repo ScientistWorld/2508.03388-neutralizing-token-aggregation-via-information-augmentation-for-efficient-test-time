@@ -1,0 +1,29 @@
+{
+  "experiments": {
+    "imagenet_c_severity5": {
+      "status": "never written by the evaluator (reference has no entry either)"
+    },
+    "imagenet_r_v2_sketch": {
+      "status": "never written by the evaluator (reference has no entry either)"
+    },
+    "component_ablation": {
+      "status": "missing in candidate"
+    },
+    "imagenet_val_noise_etta": {
+      "status": "missing in candidate"
+    },
+    "imagenet_val_blur_etta": {
+      "status": "missing in candidate"
+    },
+    "imagenet_val_contrast_etta": {
+      "status": "missing in candidate"
+    }
+  },
+  "missing_experiments": [
+    "component_ablation",
+    "imagenet_val_noise_etta",
+    "imagenet_val_blur_etta",
+    "imagenet_val_contrast_etta"
+  ],
+  "missing_entries": []
+}

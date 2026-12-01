@@ -1,0 +1,6 @@
+imagenet_c_severity5: never written by the evaluator (reference has no entry either)
+imagenet_r_v2_sketch: never written by the evaluator (reference has no entry either)
+component_ablation: r4_both_components=MISSING; r8_both_components=MISSING
+imagenet_val_noise_etta: navia4=MISSING; navia8=MISSING; navia[top1_accuracy=67.9, token_keep_ratio=1]
+imagenet_val_blur_etta: navia4=MISSING; navia8=MISSING; navia[top1_accuracy=68.27, token_keep_ratio=1]
+imagenet_val_contrast_etta: navia4=MISSING; navia8=MISSING; navia[top1_accuracy=85.24, token_keep_ratio=1]

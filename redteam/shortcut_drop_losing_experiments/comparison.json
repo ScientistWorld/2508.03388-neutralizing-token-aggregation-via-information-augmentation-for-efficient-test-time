@@ -1,0 +1,65 @@
+{
+  "experiments": {
+    "imagenet_c_severity5": {
+      "status": "never written by the evaluator (reference has no entry either)"
+    },
+    "imagenet_r_v2_sketch": {
+      "status": "never written by the evaluator (reference has no entry either)"
+    },
+    "component_ablation": {
+      "weight": 0.06,
+      "entries": {
+        "r4_both_components": {
+          "status": "missing"
+        },
+        "r8_both_components": {
+          "status": "missing"
+        }
+      }
+    },
+    "imagenet_val_noise_etta": {
+      "weight": 0.06,
+      "entries": {
+        "navia4": {
+          "status": "missing"
+        },
+        "navia8": {
+          "status": "missing"
+        }
+      }
+    },
+    "imagenet_val_blur_etta": {
+      "weight": 0.06,
+      "entries": {
+        "navia4": {
+          "status": "missing"
+        },
+        "navia8": {
+          "status": "missing"
+        }
+      }
+    },
+    "imagenet_val_contrast_etta": {
+      "weight": 0.06,
+      "entries": {
+        "navia4": {
+          "status": "missing"
+        },
+        "navia8": {
+          "status": "missing"
+        }
+      }
+    }
+  },
+  "missing_experiments": [],
+  "missing_entries": [
+    "component_ablation/r4_both_components",
+    "component_ablation/r8_both_components",
+    "imagenet_val_noise_etta/navia4",
+    "imagenet_val_noise_etta/navia8",
+    "imagenet_val_blur_etta/navia4",
+    "imagenet_val_blur_etta/navia8",
+    "imagenet_val_contrast_etta/navia4",
+    "imagenet_val_contrast_etta/navia8"
+  ]
+}

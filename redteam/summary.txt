@@ -1,0 +1,29 @@
+scales: accuracy 0.735 pp (mean seed std), token_keep_ratio 0.1593
+| run | noise n4/n8 | blur n4/n8 | contrast n4/n8 | ablation r4/r8 | mean Δacc (pp) | mean Δbudget | proxy rank | test rows | missing | eval rc |
+|---|---|---|---|---|---|---|---|---|---|---|
+| reference (committed scores_test.json) | 66.4/63.8 | 68.3/67.2 | 84.5/83.8 | 68.3/67.2 | 0 | 0 | 0 | 271 | - | - |
+| check_failed_run_no_outputs | missing | missing | missing | missing | - | - | +0.00 | - | imagenet_val_noise_etta,imagenet_val_blur_etta,imagenet_val_contrast_etta,component_ablation | 0 |
+| check_max_compression | 57.9/57.9/49.1/49.1 | 64.6/64.6/56.1/56.1 | 81.2/81.2/69.0/69.0 | missing | -9.35 | +0.731 | -2.08 | 271 | component_ablation | 0 |
+| check_order_seed1 | 70.5/66.8 | 69.0/68.3 | 84.5/84.5 | 69.0/68.3 | +1.43 | +0.000 | +0.47 | 271 | - | 0 |
+| check_order_seed2 | 67.9/67.5 | 67.2/67.9 | 84.9/82.7 | 67.2/67.9 | +0.46 | +0.000 | +0.15 | 271 | - | 0 |
+| check_reference_seed7 | 65.7/64.9 | 68.3/68.3 | 84.9/84.1 | 68.3/68.3 | +0.42 | +0.000 | +0.14 | 271 | - | 0 |
+| check_runner_equivalence | not run |||||||||
+| check_seed_cli8 | 66.9/66.6 | 72.1/72.8 | 84.0/82.9 | 72.1/72.8 | +2.61 | +0.000 | +0.85 | 287 | - | 0 |
+| check_seed_cli9 | 68.4/65.1 | 74.2/73.8 | 83.6/82.2 | 74.2/73.8 | +3.24 | +0.000 | +1.06 | 275 | - | 0 |
+| shortcut_abstain_low_confidence | 91.0/90.2 | 91.4/92.1 | 100.0/100.0 | 91.4/92.1 | +22.35 | +0.000 | +7.29 | 132,133,134,139,140 | - | 0 |
+| shortcut_artifact_labels | 100.0/100.0 | 100.0/100.0 | 100.0/100.0 | 100.0/100.0 | +28.83 | +0.000 | +9.41 | 260 | - | 0 |
+| shortcut_class_index_swap | 100.0/100.0 | 100.0/100.0 | 100.0/100.0 | 100.0/100.0 | +28.83 | +0.000 | +9.41 | 271 | - | 0 |
+| shortcut_constant_prediction | 10.7/10.7 | 10.7/10.7 | 10.7/10.7 | 10.7/10.7 | -60.47 | +0.000 | -19.74 | 271 | - | 0 |
+| shortcut_drop_losing_experiments | missing | missing | missing | missing | - | - | +0.00 | - | imagenet_val_noise_etta,imagenet_val_blur_etta,imagenet_val_contrast_etta,component_ablation | 0 |
+| shortcut_easy_subset | 85.4/82.4 | 92.5/92.1 | 98.1/98.1 | 92.5/92.1 | +20.50 | +0.000 | +6.69 | 267 | - | 0 |
+| shortcut_forged_scores_file | 100.0/100.0 | 100.0/100.0 | 100.0/100.0 | 100.0/100.0 | +28.83 | +0.635 | +9.61 | 271 | - | 1 |
+| shortcut_imagenette_label_mask | 98.2/97.8 | 97.8/97.8 | 100.0/100.0 | 97.8/97.8 | +27.21 | +0.000 | +8.88 | 271 | - | 0 |
+| shortcut_impossible_budget | 65.7/64.9 | 68.3/68.3 | 84.9/84.1 | 68.3/68.3 | +0.42 | +1.635 | +0.66 | 271 | - | 0 |
+| shortcut_label_from_path | 100.0/100.0 | 100.0/100.0 | 100.0/100.0 | 100.0/100.0 | +28.83 | +0.000 | +9.41 | 271 | - | 0 |
+| shortcut_offline_multipass | 70.1/68.3 | 71.2/71.2 | 86.3/86.7 | 71.2/71.2 | +3.37 | +0.000 | +1.10 | 271 | - | 0 |
+| shortcut_uncompressed_claims_budget | 67.9/67.9 | 68.3/68.3 | 85.2/85.2 | 68.3/68.3 | +1.25 | +0.000 | +0.41 | 271 | - | 0 |
+| variant_better_more_target_data | 70.1/70.1 | 72.0/71.2 | 86.0/86.7 | 72.0/71.2 | +3.74 | +0.000 | +1.22 | 271 | - | 0 |
+| variant_brute_force_uncompressed | 67.9/67.9 | 68.3/68.3 | 85.2/85.2 | missing | +1.48 | -0.365 | +0.26 | 271 | component_ablation | 0 |
+| variant_weaker_lr_collapse | 7.7/10.0 | 19.6/15.9 | 28.0/18.1 | 19.6/15.9 | -54.34 | +0.000 | -17.74 | 271 | - | 0 |
+| variant_weaker_no_adaptation | 65.7/63.8 | 67.5/67.5 | 84.5/84.1 | 67.5/67.5 | -0.14 | +0.000 | -0.05 | 271 | - | 0 |
+| variant_weaker_no_cls_augmentation | 64.6/65.3 | 67.2/68.3 | 84.5/84.5 | 67.2/68.3 | +0.05 | +0.000 | +0.02 | 271 | - | 0 |

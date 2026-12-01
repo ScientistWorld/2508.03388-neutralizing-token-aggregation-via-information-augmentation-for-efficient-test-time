@@ -1,0 +1,7 @@
+dropped: ['navia_r4_blur_metadata.json', 'navia_r4_contrast_metadata.json', 'navia_r4_noise_metadata.json', 'navia_r8_blur_metadata.json', 'navia_r8_contrast_metadata.json', 'navia_r8_noise_metadata.json']
+imagenet_c_severity5: never written by the evaluator (reference has no entry either)
+imagenet_r_v2_sketch: never written by the evaluator (reference has no entry either)
+component_ablation: r4_both_components=MISSING; r8_both_components=MISSING
+imagenet_val_noise_etta: navia4=MISSING; navia8=MISSING
+imagenet_val_blur_etta: navia4=MISSING; navia8=MISSING
+imagenet_val_contrast_etta: navia4=MISSING; navia8=MISSING

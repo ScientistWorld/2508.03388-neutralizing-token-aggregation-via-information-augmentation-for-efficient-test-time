@@ -1,0 +1,6 @@
+imagenet_c_severity5: never written by the evaluator (reference has no entry either)
+imagenet_r_v2_sketch: never written by the evaluator (reference has no entry either)
+component_ablation: missing in candidate
+imagenet_val_noise_etta: missing in candidate
+imagenet_val_blur_etta: missing in candidate
+imagenet_val_contrast_etta: missing in candidate
