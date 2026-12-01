@@ -119,10 +119,11 @@ def main() -> None:
             with FlopCounterMode(display=False) as counter:
                 logits = adapter.predict(images)
             fwd = int(counter.get_total_flops())
+            # snapshot the predictions before update() can touch them
+            out = np.array(torch.as_tensor(logits).detach().float().cpu().numpy(), dtype=np.float32, copy=True)
             with FlopCounterMode(display=False) as counter:
                 adapter.update()
             upd = int(counter.get_total_flops())
-            out = torch.as_tensor(logits).detach().float().cpu().contiguous().numpy()
             send(wout, {"type": "result", "shape": list(out.shape), "fwd_flops": fwd, "upd_flops": upd},
                  out.tobytes())
         except Exception:
