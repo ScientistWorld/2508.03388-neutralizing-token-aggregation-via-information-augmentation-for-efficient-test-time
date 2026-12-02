@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Hardening audit: reference NAVIA + baselines on dev and hidden test (alone), then better/weaker variants, shortcut probes, order-seed noise, determinism and forged-file checks."
+notes: "Resume hardening audit after worker loss (cached runs are reused): finish reference test, then variants, shortcut probes, order-seed noise, determinism, forged-file checks."
