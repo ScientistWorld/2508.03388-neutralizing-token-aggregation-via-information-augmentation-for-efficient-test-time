@@ -1,0 +1,11 @@
+case                         expected          stock      evaluator
+linear fwd+bwd(w)         29746003968    29746003968    29766549505
+matmul                    14873001984    14873001984    14882684928
+einsum                    14873001984    14873001984    14873001984
+sdpa                       7630159872     7630159872     7630159872
+mv                            1179648              0         590592
+broadcast mul+sum           464781312              0      464781312
+relu (elementwise)            9682944              0        9682944
+/usr/local/lib/python3.10/dist-packages/torch/_inductor/compile_fx.py:124: UserWarning: TensorFloat32 tensor cores for float32 matrix multiplication available but not enabled. Consider setting `torch.set_float32_matmul_precision('high')` for better performance.
+  warnings.warn(
+torch.compile under the counter fails: TypeError torch.utils.flop_counter.mm_flop() got multiple values for keyword argument 'out'

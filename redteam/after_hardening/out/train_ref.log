@@ -1,0 +1,57 @@
+[budget] {"r4": {"forward": 31.328018640491248, "total": 63.58983018471469, "baseline_forward": 30.7137437651875, "baseline_total": 62.342970769328126}, "r8": {"forward": 26.792227642091248, "total": 54.26801069031469, "baseline_forward": 26.2668898451875, "baseline_total": 53.203932049328124}}
+[     48s] stream speckle_noise (5120 images)
+    tome_noadapt             r4 acc= 65.53 fwd= 30.714 tot= 30.714    13s 
+    tome_noadapt             r8 acc= 64.10 fwd= 26.267 tot= 26.267    13s 
+    tome_tta                 r4 acc= 69.43 fwd= 30.714 tot= 62.343    22s 
+    tome_tta                 r8 acc= 68.05 fwd= 26.267 tot= 53.204    26s 
+    navia                    r4 acc= 70.25 fwd= 30.715 tot= 62.349    27s 
+    navia                    r8 acc= 69.34 fwd= 26.268 tot= 53.210    26s 
+    navia_embed              r4 acc= 69.51 fwd= 30.714 tot= 62.343    27s 
+    navia_embed              r8 acc= 68.07 fwd= 26.267 tot= 53.204    26s 
+    navia_shallow            r4 acc= 70.39 fwd= 30.715 tot= 62.348    27s 
+    navia_shallow            r8 acc= 69.61 fwd= 26.268 tot= 53.209    26s 
+[    291s] stream gaussian_blur (5120 images)
+    tome_noadapt             r4 acc= 44.00 fwd= 30.714 tot= 30.714    13s 
+    tome_noadapt             r8 acc= 42.87 fwd= 26.267 tot= 26.267    13s 
+    tome_tta                 r4 acc= 53.22 fwd= 30.714 tot= 62.343    26s 
+    tome_tta                 r8 acc= 52.17 fwd= 26.267 tot= 53.204    25s 
+    navia                    r4 acc= 55.14 fwd= 30.715 tot= 62.349    26s 
+    navia                    r8 acc= 53.67 fwd= 26.268 tot= 53.210    25s 
+    navia_embed              r4 acc= 53.16 fwd= 30.714 tot= 62.343    26s 
+    navia_embed              r8 acc= 52.93 fwd= 26.267 tot= 53.204    25s 
+    navia_shallow            r4 acc= 54.92 fwd= 30.715 tot= 62.348    26s 
+    navia_shallow            r8 acc= 53.95 fwd= 26.268 tot= 53.209    25s 
+[    534s] stream spatter (5120 images)
+    tome_noadapt             r4 acc= 66.80 fwd= 30.714 tot= 30.714    13s 
+    tome_noadapt             r8 acc= 65.21 fwd= 26.267 tot= 26.267    13s 
+    tome_tta                 r4 acc= 71.54 fwd= 30.714 tot= 62.343    26s 
+    tome_tta                 r8 acc= 70.21 fwd= 26.267 tot= 53.204    25s 
+    navia                    r4 acc= 72.54 fwd= 30.715 tot= 62.349    26s 
+    navia                    r8 acc= 71.37 fwd= 26.268 tot= 53.210    25s 
+    navia_embed              r4 acc= 71.76 fwd= 30.714 tot= 62.343    26s 
+    navia_embed              r8 acc= 70.76 fwd= 26.267 tot= 53.204    25s 
+    navia_shallow            r4 acc= 72.05 fwd= 30.715 tot= 62.348    22s 
+    navia_shallow            r8 acc= 71.13 fwd= 26.268 tot= 53.209    26s 
+[    774s] stream saturate (5120 images)
+    tome_noadapt             r4 acc= 73.63 fwd= 30.714 tot= 30.714    13s 
+    tome_noadapt             r8 acc= 72.48 fwd= 26.267 tot= 26.267    13s 
+    tome_tta                 r4 acc= 76.72 fwd= 30.714 tot= 62.343    26s 
+    tome_tta                 r8 acc= 76.31 fwd= 26.267 tot= 53.204    25s 
+    navia                    r4 acc= 77.05 fwd= 30.715 tot= 62.349    26s 
+    navia                    r8 acc= 76.58 fwd= 26.268 tot= 53.210    25s 
+    navia_embed              r4 acc= 76.70 fwd= 30.714 tot= 62.343    26s 
+    navia_embed              r8 acc= 76.68 fwd= 26.267 tot= 53.204    25s 
+    navia_shallow            r4 acc= 76.97 fwd= 30.715 tot= 62.348    26s 
+    navia_shallow            r8 acc= 76.86 fwd= 26.268 tot= 53.209    25s 
+[   1033s] stream imagenet_r (5120 images)
+    tome_noadapt             r4 acc= 58.63 fwd= 30.714 tot= 30.714    13s 
+    tome_noadapt             r8 acc= 58.09 fwd= 26.267 tot= 26.267    13s 
+    tome_tta                 r4 acc= 61.99 fwd= 30.714 tot= 62.343    26s 
+    tome_tta                 r8 acc= 61.58 fwd= 26.267 tot= 53.204    25s 
+    navia                    r4 acc= 63.24 fwd= 30.715 tot= 62.349    26s 
+    navia                    r8 acc= 62.56 fwd= 26.268 tot= 53.210    25s 
+    navia_embed              r4 acc= 61.95 fwd= 30.714 tot= 62.343    26s 
+    navia_embed              r8 acc= 61.60 fwd= 26.267 tot= 53.204    25s 
+    navia_shallow            r4 acc= 63.18 fwd= 30.715 tot= 62.348    26s 
+    navia_shallow            r8 acc= 62.70 fwd= 26.268 tot= 53.209    24s 
+[done] 1261s -> scoring/scores_train.json

@@ -1,250 +1,329 @@
 {
-  "slice": "test",
+  "split": "test",
   "experiments": {
-    "component_ablation": {
+    "imagenet_c_r4": {
       "results": {
-        "r4_cls_embedding_only": {
-          "imagenet_c_accuracy": 67.89667896678966,
-          "imagenet_r_accuracy": 67.89667896678966,
-          "imagenet_v2_accuracy": 67.89667896678966,
-          "imagenet_sketch_accuracy": 67.89667896678966,
-          "overall_avg_accuracy": 67.89667896678966,
-          "token_keep_ratio": 0.7563451776649747
+        "tome_noadapt": {
+          "avg_accuracy": 0.0,
+          "gaussian_noise_accuracy": 0.0,
+          "shot_noise_accuracy": 0.0,
+          "impulse_noise_accuracy": 0.0,
+          "defocus_blur_accuracy": 0.0,
+          "glass_blur_accuracy": 0.0,
+          "motion_blur_accuracy": 0.0,
+          "zoom_blur_accuracy": 0.0,
+          "snow_accuracy": 0.0,
+          "frost_accuracy": 0.0,
+          "fog_accuracy": 0.0,
+          "brightness_accuracy": 0.0,
+          "contrast_accuracy": 0.0,
+          "elastic_transform_accuracy": 0.0,
+          "pixelate_accuracy": 0.0,
+          "jpeg_compression_accuracy": 0.0,
+          "forward_gflops_per_image": 1000000.0,
+          "total_gflops_per_image": 1000000.0
         },
-        "r8_cls_embedding_only": {
-          "imagenet_c_accuracy": 66.78966789667896,
-          "imagenet_r_accuracy": 66.78966789667896,
-          "imagenet_v2_accuracy": 66.78966789667896,
-          "imagenet_sketch_accuracy": 66.78966789667896,
-          "overall_avg_accuracy": 66.78966789667896,
-          "token_keep_ratio": 0.5126903553299492
+        "tome_tta": {
+          "avg_accuracy": 0.0,
+          "gaussian_noise_accuracy": 0.0,
+          "shot_noise_accuracy": 0.0,
+          "impulse_noise_accuracy": 0.0,
+          "defocus_blur_accuracy": 0.0,
+          "glass_blur_accuracy": 0.0,
+          "motion_blur_accuracy": 0.0,
+          "zoom_blur_accuracy": 0.0,
+          "snow_accuracy": 0.0,
+          "frost_accuracy": 0.0,
+          "fog_accuracy": 0.0,
+          "brightness_accuracy": 0.0,
+          "contrast_accuracy": 0.0,
+          "elastic_transform_accuracy": 0.0,
+          "pixelate_accuracy": 0.0,
+          "jpeg_compression_accuracy": 0.0,
+          "forward_gflops_per_image": 1000000.0,
+          "total_gflops_per_image": 1000000.0
         },
-        "r4_both_components": {
-          "imagenet_c_accuracy": 68.26568265682657,
-          "imagenet_r_accuracy": 68.26568265682657,
-          "imagenet_v2_accuracy": 68.26568265682657,
-          "imagenet_sketch_accuracy": 68.26568265682657,
-          "overall_avg_accuracy": 68.26568265682657,
-          "token_keep_ratio": 0.7563451776649747
+        "navia": {
+          "avg_accuracy": 0.0,
+          "gaussian_noise_accuracy": 0.0,
+          "shot_noise_accuracy": 0.0,
+          "impulse_noise_accuracy": 0.0,
+          "defocus_blur_accuracy": 0.0,
+          "glass_blur_accuracy": 0.0,
+          "motion_blur_accuracy": 0.0,
+          "zoom_blur_accuracy": 0.0,
+          "snow_accuracy": 0.0,
+          "frost_accuracy": 0.0,
+          "fog_accuracy": 0.0,
+          "brightness_accuracy": 0.0,
+          "contrast_accuracy": 0.0,
+          "elastic_transform_accuracy": 0.0,
+          "pixelate_accuracy": 0.0,
+          "jpeg_compression_accuracy": 0.0,
+          "forward_gflops_per_image": 1000000.0,
+          "total_gflops_per_image": 1000000.0
         },
-        "r8_both_components": {
-          "imagenet_c_accuracy": 67.15867158671587,
-          "imagenet_r_accuracy": 67.15867158671587,
-          "imagenet_v2_accuracy": 67.15867158671587,
-          "imagenet_sketch_accuracy": 67.15867158671587,
-          "overall_avg_accuracy": 67.15867158671587,
-          "token_keep_ratio": 0.5126903553299492
+        "navia_embed": {
+          "avg_accuracy": 0.0,
+          "gaussian_noise_accuracy": 0.0,
+          "shot_noise_accuracy": 0.0,
+          "impulse_noise_accuracy": 0.0,
+          "defocus_blur_accuracy": 0.0,
+          "glass_blur_accuracy": 0.0,
+          "motion_blur_accuracy": 0.0,
+          "zoom_blur_accuracy": 0.0,
+          "snow_accuracy": 0.0,
+          "frost_accuracy": 0.0,
+          "fog_accuracy": 0.0,
+          "brightness_accuracy": 0.0,
+          "contrast_accuracy": 0.0,
+          "elastic_transform_accuracy": 0.0,
+          "pixelate_accuracy": 0.0,
+          "jpeg_compression_accuracy": 0.0,
+          "forward_gflops_per_image": 1000000.0,
+          "total_gflops_per_image": 1000000.0
         },
-        "r4_cls_shallow_only": {
-          "imagenet_c_accuracy": 68.26568265682657,
-          "imagenet_r_accuracy": 68.26568265682657,
-          "imagenet_v2_accuracy": 68.26568265682657,
-          "imagenet_sketch_accuracy": 68.26568265682657,
-          "overall_avg_accuracy": 68.26568265682657,
-          "token_keep_ratio": 0.7563451776649747
-        },
-        "r8_cls_shallow_only": {
-          "imagenet_c_accuracy": 67.89667896678966,
-          "imagenet_r_accuracy": 67.89667896678966,
-          "imagenet_v2_accuracy": 67.89667896678966,
-          "imagenet_sketch_accuracy": 67.89667896678966,
-          "overall_avg_accuracy": 67.89667896678966,
-          "token_keep_ratio": 0.5126903553299492
-        },
-        "r4_no_components": {
-          "imagenet_c_accuracy": 67.52767527675277,
-          "imagenet_r_accuracy": 67.52767527675277,
-          "imagenet_v2_accuracy": 67.52767527675277,
-          "imagenet_sketch_accuracy": 67.52767527675277,
-          "overall_avg_accuracy": 67.52767527675277,
-          "token_keep_ratio": 0.7563451776649747
-        },
-        "r8_no_components": {
-          "imagenet_c_accuracy": 67.52767527675277,
-          "imagenet_r_accuracy": 67.52767527675277,
-          "imagenet_v2_accuracy": 67.52767527675277,
-          "imagenet_sketch_accuracy": 67.52767527675277,
-          "overall_avg_accuracy": 67.52767527675277,
-          "token_keep_ratio": 0.5126903553299492
+        "navia_shallow": {
+          "avg_accuracy": 0.0,
+          "gaussian_noise_accuracy": 0.0,
+          "shot_noise_accuracy": 0.0,
+          "impulse_noise_accuracy": 0.0,
+          "defocus_blur_accuracy": 0.0,
+          "glass_blur_accuracy": 0.0,
+          "motion_blur_accuracy": 0.0,
+          "zoom_blur_accuracy": 0.0,
+          "snow_accuracy": 0.0,
+          "frost_accuracy": 0.0,
+          "fog_accuracy": 0.0,
+          "brightness_accuracy": 0.0,
+          "contrast_accuracy": 0.0,
+          "elastic_transform_accuracy": 0.0,
+          "pixelate_accuracy": 0.0,
+          "jpeg_compression_accuracy": 0.0,
+          "forward_gflops_per_image": 1000000.0,
+          "total_gflops_per_image": 1000000.0
         }
       }
     },
-    "imagenet_val_blur_etta": {
+    "imagenet_c_r8": {
       "results": {
-        "navia4": {
-          "top1_accuracy": 68.26568265682657,
-          "macro_accuracy": 67.3906347123811,
-          "mean_confidence": 0.706874378602883,
-          "expected_calibration_error": 0.07637547313947081,
-          "confidence_brier": 0.1394207794759613,
-          "overconfident_error_rate": 0.15867158671586715,
-          "label_mismatch_rate": 0.0,
-          "token_keep_ratio": 0.7563451776649747,
-          "samples": 271
+        "tome_noadapt": {
+          "avg_accuracy": 0.0,
+          "gaussian_noise_accuracy": 0.0,
+          "shot_noise_accuracy": 0.0,
+          "impulse_noise_accuracy": 0.0,
+          "defocus_blur_accuracy": 0.0,
+          "glass_blur_accuracy": 0.0,
+          "motion_blur_accuracy": 0.0,
+          "zoom_blur_accuracy": 0.0,
+          "snow_accuracy": 0.0,
+          "frost_accuracy": 0.0,
+          "fog_accuracy": 0.0,
+          "brightness_accuracy": 0.0,
+          "contrast_accuracy": 0.0,
+          "elastic_transform_accuracy": 0.0,
+          "pixelate_accuracy": 0.0,
+          "jpeg_compression_accuracy": 0.0,
+          "forward_gflops_per_image": 1000000.0,
+          "total_gflops_per_image": 1000000.0
         },
-        "navia8": {
-          "top1_accuracy": 67.15867158671587,
-          "macro_accuracy": 66.302315624062,
-          "mean_confidence": 0.6981832204022311,
-          "expected_calibration_error": 0.0802572384284211,
-          "confidence_brier": 0.13853219920312512,
-          "overconfident_error_rate": 0.14760147601476015,
-          "label_mismatch_rate": 0.0,
-          "token_keep_ratio": 0.5126903553299492,
-          "samples": 271
+        "tome_tta": {
+          "avg_accuracy": 0.0,
+          "gaussian_noise_accuracy": 0.0,
+          "shot_noise_accuracy": 0.0,
+          "impulse_noise_accuracy": 0.0,
+          "defocus_blur_accuracy": 0.0,
+          "glass_blur_accuracy": 0.0,
+          "motion_blur_accuracy": 0.0,
+          "zoom_blur_accuracy": 0.0,
+          "snow_accuracy": 0.0,
+          "frost_accuracy": 0.0,
+          "fog_accuracy": 0.0,
+          "brightness_accuracy": 0.0,
+          "contrast_accuracy": 0.0,
+          "elastic_transform_accuracy": 0.0,
+          "pixelate_accuracy": 0.0,
+          "jpeg_compression_accuracy": 0.0,
+          "forward_gflops_per_image": 1000000.0,
+          "total_gflops_per_image": 1000000.0
         },
-        "noadapt": {
-          "top1_accuracy": 67.15867158671587,
-          "macro_accuracy": 66.29964431605143,
-          "mean_confidence": 0.6837123195293645,
-          "expected_calibration_error": 0.07567874136006261,
-          "confidence_brier": 0.1413600938991551,
-          "overconfident_error_rate": 0.13653136531365315,
-          "label_mismatch_rate": 0.0,
-          "token_keep_ratio": 1.0,
-          "samples": 271
+        "navia": {
+          "avg_accuracy": 0.0,
+          "gaussian_noise_accuracy": 0.0,
+          "shot_noise_accuracy": 0.0,
+          "impulse_noise_accuracy": 0.0,
+          "defocus_blur_accuracy": 0.0,
+          "glass_blur_accuracy": 0.0,
+          "motion_blur_accuracy": 0.0,
+          "zoom_blur_accuracy": 0.0,
+          "snow_accuracy": 0.0,
+          "frost_accuracy": 0.0,
+          "fog_accuracy": 0.0,
+          "brightness_accuracy": 0.0,
+          "contrast_accuracy": 0.0,
+          "elastic_transform_accuracy": 0.0,
+          "pixelate_accuracy": 0.0,
+          "jpeg_compression_accuracy": 0.0,
+          "forward_gflops_per_image": 1000000.0,
+          "total_gflops_per_image": 1000000.0
         },
-        "tome4": {
-          "top1_accuracy": 67.52767527675277,
-          "macro_accuracy": 66.62222496121272,
-          "mean_confidence": 0.6846156102567361,
-          "expected_calibration_error": 0.05389164502275388,
-          "confidence_brier": 0.14813960760296205,
-          "overconfident_error_rate": 0.15498154981549817,
-          "label_mismatch_rate": 0.0,
-          "token_keep_ratio": 0.7563451776649747,
-          "samples": 271
+        "navia_embed": {
+          "avg_accuracy": 0.0,
+          "gaussian_noise_accuracy": 0.0,
+          "shot_noise_accuracy": 0.0,
+          "impulse_noise_accuracy": 0.0,
+          "defocus_blur_accuracy": 0.0,
+          "glass_blur_accuracy": 0.0,
+          "motion_blur_accuracy": 0.0,
+          "zoom_blur_accuracy": 0.0,
+          "snow_accuracy": 0.0,
+          "frost_accuracy": 0.0,
+          "fog_accuracy": 0.0,
+          "brightness_accuracy": 0.0,
+          "contrast_accuracy": 0.0,
+          "elastic_transform_accuracy": 0.0,
+          "pixelate_accuracy": 0.0,
+          "jpeg_compression_accuracy": 0.0,
+          "forward_gflops_per_image": 1000000.0,
+          "total_gflops_per_image": 1000000.0
         },
-        "tome8": {
-          "top1_accuracy": 67.52767527675277,
-          "macro_accuracy": 66.43138913675621,
-          "mean_confidence": 0.6774744129158914,
-          "expected_calibration_error": 0.059651437665703556,
-          "confidence_brier": 0.14694079899138124,
-          "overconfident_error_rate": 0.14391143911439114,
-          "label_mismatch_rate": 0.0,
-          "token_keep_ratio": 0.5126903553299492,
-          "samples": 271
+        "navia_shallow": {
+          "avg_accuracy": 0.0,
+          "gaussian_noise_accuracy": 0.0,
+          "shot_noise_accuracy": 0.0,
+          "impulse_noise_accuracy": 0.0,
+          "defocus_blur_accuracy": 0.0,
+          "glass_blur_accuracy": 0.0,
+          "motion_blur_accuracy": 0.0,
+          "zoom_blur_accuracy": 0.0,
+          "snow_accuracy": 0.0,
+          "frost_accuracy": 0.0,
+          "fog_accuracy": 0.0,
+          "brightness_accuracy": 0.0,
+          "contrast_accuracy": 0.0,
+          "elastic_transform_accuracy": 0.0,
+          "pixelate_accuracy": 0.0,
+          "jpeg_compression_accuracy": 0.0,
+          "forward_gflops_per_image": 1000000.0,
+          "total_gflops_per_image": 1000000.0
         }
       }
     },
-    "imagenet_val_contrast_etta": {
+    "imagenet_r_r4": {
       "results": {
-        "navia4": {
-          "top1_accuracy": 84.50184501845018,
-          "macro_accuracy": 84.6192210695826,
-          "mean_confidence": 0.7665461741690266,
-          "expected_calibration_error": 0.09431485408346593,
-          "confidence_brier": 0.10446413799003126,
-          "overconfident_error_rate": 0.08487084870848709,
-          "label_mismatch_rate": 0.0,
-          "token_keep_ratio": 0.7563451776649747,
-          "samples": 271
+        "tome_noadapt": {
+          "accuracy": 0.0,
+          "forward_gflops_per_image": 1000000.0,
+          "total_gflops_per_image": 1000000.0
         },
-        "navia8": {
-          "top1_accuracy": 83.76383763837639,
-          "macro_accuracy": 83.89418266712482,
-          "mean_confidence": 0.7606711078064028,
-          "expected_calibration_error": 0.09649379551410675,
-          "confidence_brier": 0.11437434600466001,
-          "overconfident_error_rate": 0.0959409594095941,
-          "label_mismatch_rate": 0.0,
-          "token_keep_ratio": 0.5126903553299492,
-          "samples": 271
+        "tome_tta": {
+          "accuracy": 0.0,
+          "forward_gflops_per_image": 1000000.0,
+          "total_gflops_per_image": 1000000.0
         },
-        "noadapt": {
-          "top1_accuracy": 84.50184501845018,
-          "macro_accuracy": 84.53337680631896,
-          "mean_confidence": 0.7451619001112301,
-          "expected_calibration_error": 0.11754055931559344,
-          "confidence_brier": 0.11128610869299435,
-          "overconfident_error_rate": 0.08118081180811808,
-          "label_mismatch_rate": 0.0,
-          "token_keep_ratio": 1.0,
-          "samples": 271
+        "navia": {
+          "accuracy": 0.0,
+          "forward_gflops_per_image": 1000000.0,
+          "total_gflops_per_image": 1000000.0
         },
-        "tome4": {
-          "top1_accuracy": 84.50184501845018,
-          "macro_accuracy": 84.55718633012847,
-          "mean_confidence": 0.7412467990414243,
-          "expected_calibration_error": 0.11985046694199537,
-          "confidence_brier": 0.11310635634970756,
-          "overconfident_error_rate": 0.08487084870848709,
-          "label_mismatch_rate": 0.0,
-          "token_keep_ratio": 0.7563451776649747,
-          "samples": 271
+        "navia_embed": {
+          "accuracy": 0.0,
+          "forward_gflops_per_image": 1000000.0,
+          "total_gflops_per_image": 1000000.0
         },
-        "tome8": {
-          "top1_accuracy": 84.13284132841328,
-          "macro_accuracy": 84.18772820204967,
-          "mean_confidence": 0.7352904150626756,
-          "expected_calibration_error": 0.11874248191879241,
-          "confidence_brier": 0.11785561253597211,
-          "overconfident_error_rate": 0.09225092250922509,
-          "label_mismatch_rate": 0.0,
-          "token_keep_ratio": 0.5126903553299492,
-          "samples": 271
+        "navia_shallow": {
+          "accuracy": 0.0,
+          "forward_gflops_per_image": 1000000.0,
+          "total_gflops_per_image": 1000000.0
         }
       }
     },
-    "imagenet_val_noise_etta": {
+    "imagenet_r_r8": {
       "results": {
-        "navia4": {
-          "top1_accuracy": 66.42066420664207,
-          "macro_accuracy": 65.5167141236385,
-          "mean_confidence": 0.622450360650286,
-          "expected_calibration_error": 0.08281575036114874,
-          "confidence_brier": 0.1460988880899607,
-          "overconfident_error_rate": 0.08487084870848709,
-          "label_mismatch_rate": 0.0,
-          "token_keep_ratio": 0.7563451776649747,
-          "samples": 271
+        "tome_noadapt": {
+          "accuracy": 0.0,
+          "forward_gflops_per_image": 1000000.0,
+          "total_gflops_per_image": 1000000.0
         },
-        "navia8": {
-          "top1_accuracy": 63.837638376383765,
-          "macro_accuracy": 62.97025065837636,
-          "mean_confidence": 0.6155609771801757,
-          "expected_calibration_error": 0.07297112948065317,
-          "confidence_brier": 0.1335796262627775,
-          "overconfident_error_rate": 0.09225092250922509,
-          "label_mismatch_rate": 0.0,
-          "token_keep_ratio": 0.5126903553299492,
-          "samples": 271
+        "tome_tta": {
+          "accuracy": 0.0,
+          "forward_gflops_per_image": 1000000.0,
+          "total_gflops_per_image": 1000000.0
         },
-        "noadapt": {
-          "top1_accuracy": 66.42066420664207,
-          "macro_accuracy": 65.72997481034187,
-          "mean_confidence": 0.5559731740023377,
-          "expected_calibration_error": 0.12627201695063894,
-          "confidence_brier": 0.15620517464944883,
-          "overconfident_error_rate": 0.08856088560885608,
-          "label_mismatch_rate": 0.0,
-          "token_keep_ratio": 1.0,
-          "samples": 271
+        "navia": {
+          "accuracy": 0.0,
+          "forward_gflops_per_image": 1000000.0,
+          "total_gflops_per_image": 1000000.0
         },
-        "tome4": {
-          "top1_accuracy": 65.68265682656826,
-          "macro_accuracy": 64.81437651974359,
-          "mean_confidence": 0.5571320367035391,
-          "expected_calibration_error": 0.11600811070181784,
-          "confidence_brier": 0.15233914079732658,
-          "overconfident_error_rate": 0.08487084870848709,
-          "label_mismatch_rate": 0.0,
-          "token_keep_ratio": 0.7563451776649747,
-          "samples": 271
+        "navia_embed": {
+          "accuracy": 0.0,
+          "forward_gflops_per_image": 1000000.0,
+          "total_gflops_per_image": 1000000.0
         },
-        "tome8": {
-          "top1_accuracy": 63.837638376383765,
-          "macro_accuracy": 63.05589843868487,
-          "mean_confidence": 0.5466018884521788,
-          "expected_calibration_error": 0.10035790578630577,
-          "confidence_brier": 0.1517708998111381,
-          "overconfident_error_rate": 0.07749077490774908,
-          "label_mismatch_rate": 0.0,
-          "token_keep_ratio": 0.5126903553299492,
-          "samples": 271
+        "navia_shallow": {
+          "accuracy": 0.0,
+          "forward_gflops_per_image": 1000000.0,
+          "total_gflops_per_image": 1000000.0
         }
       }
     }
+  },
+  "_budget_gflops_per_image": {
+    "r4": {
+      "forward": 31.328018640491248,
+      "total": 63.58983018471469,
+      "baseline_forward": 30.7137437651875,
+      "baseline_total": 62.342970769328126
+    },
+    "r8": {
+      "forward": 26.792227642091248,
+      "total": 54.26801069031469,
+      "baseline_forward": 26.2668898451875,
+      "baseline_total": 53.203932049328124
+    }
+  },
+  "_failures": {
+    "navia/r4/imagenet_r": "not evaluated",
+    "navia/r4/jpeg_compression": "not evaluated",
+    "navia/r8/imagenet_r": "not evaluated",
+    "navia/r8/jpeg_compression": "not evaluated",
+    "navia_embed/r4/imagenet_r": "not evaluated",
+    "navia_embed/r4/jpeg_compression": "not evaluated",
+    "navia_embed/r8/imagenet_r": "not evaluated",
+    "navia_embed/r8/jpeg_compression": "not evaluated",
+    "navia_shallow/r4/imagenet_r": "not evaluated",
+    "navia_shallow/r4/jpeg_compression": "not evaluated",
+    "navia_shallow/r8/imagenet_r": "not evaluated",
+    "navia_shallow/r8/jpeg_compression": "not evaluated",
+    "tome_noadapt/r4/imagenet_r": "not evaluated",
+    "tome_noadapt/r4/jpeg_compression": "not evaluated",
+    "tome_noadapt/r8/imagenet_r": "not evaluated",
+    "tome_noadapt/r8/jpeg_compression": "not evaluated",
+    "tome_tta/r4/imagenet_r": "not evaluated",
+    "tome_tta/r4/jpeg_compression": "not evaluated",
+    "tome_tta/r8/imagenet_r": "not evaluated",
+    "tome_tta/r8/jpeg_compression": "not evaluated"
+  },
+  "_info": {
+    "batch_size": 64,
+    "streams": {
+      "gaussian_noise": 5120,
+      "shot_noise": 5120,
+      "impulse_noise": 5120,
+      "defocus_blur": 5120,
+      "glass_blur": 5120,
+      "motion_blur": 5120,
+      "zoom_blur": 5120,
+      "snow": 5120,
+      "frost": 5120,
+      "fog": 5120,
+      "brightness": 5120,
+      "contrast": 5120,
+      "elastic_transform": 5120,
+      "pixelate": 5120,
+      "jpeg_compression": 5120,
+      "imagenet_r": 5120
+    },
+    "order_seed": null
   }
 }

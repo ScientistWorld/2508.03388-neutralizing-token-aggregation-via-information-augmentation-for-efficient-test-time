@@ -1,174 +1,187 @@
 {
+  "split": "train",
   "experiments": {
-    "component_ablation": {
+    "imagenet_c_r4": {
       "results": {
-        "r4_cls_embedding_only": {
-          "imagenet_c_accuracy": 68.1640625,
-          "imagenet_r_accuracy": 68.1640625,
-          "imagenet_v2_accuracy": 68.1640625,
-          "imagenet_sketch_accuracy": 68.1640625,
-          "overall_avg_accuracy": 68.1640625,
-          "token_keep_ratio": 0.7563451776649747
+        "tome_noadapt": {
+          "avg_accuracy": 62.490234375,
+          "speckle_noise_accuracy": 65.52734375,
+          "gaussian_blur_accuracy": 44.00390625,
+          "spatter_accuracy": 66.796875,
+          "saturate_accuracy": 73.6328125,
+          "forward_gflops_per_image": 30.7137258371875,
+          "total_gflops_per_image": 30.7137258371875
         },
-        "r8_cls_embedding_only": {
-          "imagenet_c_accuracy": 67.578125,
-          "imagenet_r_accuracy": 67.578125,
-          "imagenet_v2_accuracy": 67.578125,
-          "imagenet_sketch_accuracy": 67.578125,
-          "overall_avg_accuracy": 67.578125,
-          "token_keep_ratio": 0.5126903553299492
+        "tome_tta": {
+          "avg_accuracy": 67.7294921875,
+          "speckle_noise_accuracy": 69.43359375,
+          "gaussian_blur_accuracy": 53.22265625,
+          "spatter_accuracy": 71.54296875,
+          "saturate_accuracy": 76.71875,
+          "forward_gflops_per_image": 30.7137437651875,
+          "total_gflops_per_image": 62.34297195432813
         },
-        "r4_both_components": {
-          "imagenet_c_accuracy": 67.96875,
-          "imagenet_r_accuracy": 67.96875,
-          "imagenet_v2_accuracy": 67.96875,
-          "imagenet_sketch_accuracy": 67.96875,
-          "overall_avg_accuracy": 67.96875,
-          "token_keep_ratio": 0.7563451776649747
+        "navia": {
+          "avg_accuracy": 68.7451171875,
+          "speckle_noise_accuracy": 70.25390625,
+          "gaussian_blur_accuracy": 55.13671875,
+          "spatter_accuracy": 72.5390625,
+          "saturate_accuracy": 77.05078125,
+          "forward_gflops_per_image": 30.7146109211875,
+          "total_gflops_per_image": 62.34931882424375
         },
-        "r8_both_components": {
-          "imagenet_c_accuracy": 67.96875,
-          "imagenet_r_accuracy": 67.96875,
-          "imagenet_v2_accuracy": 67.96875,
-          "imagenet_sketch_accuracy": 67.96875,
-          "overall_avg_accuracy": 67.96875,
-          "token_keep_ratio": 0.5126903553299492
+        "navia_embed": {
+          "avg_accuracy": 67.783203125,
+          "speckle_noise_accuracy": 69.51171875,
+          "gaussian_blur_accuracy": 53.1640625,
+          "spatter_accuracy": 71.7578125,
+          "saturate_accuracy": 76.69921875,
+          "forward_gflops_per_image": 30.7137445451875,
+          "total_gflops_per_image": 62.34327615404375
         },
-        "r4_cls_shallow_only": {
-          "imagenet_c_accuracy": 67.96875,
-          "imagenet_r_accuracy": 67.96875,
-          "imagenet_v2_accuracy": 67.96875,
-          "imagenet_sketch_accuracy": 67.96875,
-          "overall_avg_accuracy": 67.96875,
-          "token_keep_ratio": 0.7563451776649747
-        },
-        "r8_cls_shallow_only": {
-          "imagenet_c_accuracy": 67.96875,
-          "imagenet_r_accuracy": 67.96875,
-          "imagenet_v2_accuracy": 67.96875,
-          "imagenet_sketch_accuracy": 67.96875,
-          "overall_avg_accuracy": 67.96875,
-          "token_keep_ratio": 0.5126903553299492
-        },
-        "r4_no_components": {
-          "imagenet_c_accuracy": 67.7734375,
-          "imagenet_r_accuracy": 67.7734375,
-          "imagenet_v2_accuracy": 67.7734375,
-          "imagenet_sketch_accuracy": 67.7734375,
-          "overall_avg_accuracy": 67.7734375,
-          "token_keep_ratio": 0.7563451776649747
-        },
-        "r8_no_components": {
-          "imagenet_c_accuracy": 67.1875,
-          "imagenet_r_accuracy": 67.1875,
-          "imagenet_v2_accuracy": 67.1875,
-          "imagenet_sketch_accuracy": 67.1875,
-          "overall_avg_accuracy": 67.1875,
-          "token_keep_ratio": 0.5126903553299492
+        "navia_shallow": {
+          "avg_accuracy": 68.583984375,
+          "speckle_noise_accuracy": 70.390625,
+          "gaussian_blur_accuracy": 54.921875,
+          "spatter_accuracy": 72.05078125,
+          "saturate_accuracy": 76.97265625,
+          "forward_gflops_per_image": 30.7146101411875,
+          "total_gflops_per_image": 62.34840944054375
         }
       }
     },
-    "imagenet_val_blur_etta": {
+    "imagenet_c_r8": {
       "results": {
-        "navia4": {
-          "top1_accuracy": 67.96875,
-          "mean_confidence": 0.6946442582266172,
-          "token_keep_ratio": 0.7563451776649747,
-          "samples": 512
+        "tome_noadapt": {
+          "avg_accuracy": 61.1669921875,
+          "speckle_noise_accuracy": 64.1015625,
+          "gaussian_blur_accuracy": 42.87109375,
+          "spatter_accuracy": 65.21484375,
+          "saturate_accuracy": 72.48046875,
+          "forward_gflops_per_image": 26.2668719171875,
+          "total_gflops_per_image": 26.2668719171875
         },
-        "navia8": {
-          "top1_accuracy": 67.96875,
-          "mean_confidence": 0.6886794955426012,
-          "token_keep_ratio": 0.5126903553299492,
-          "samples": 512
+        "tome_tta": {
+          "avg_accuracy": 66.6845703125,
+          "speckle_noise_accuracy": 68.046875,
+          "gaussian_blur_accuracy": 52.16796875000001,
+          "spatter_accuracy": 70.21484375,
+          "saturate_accuracy": 76.30859375,
+          "forward_gflops_per_image": 26.2668898451875,
+          "total_gflops_per_image": 53.203933234328126
         },
-        "noadapt": {
-          "top1_accuracy": 67.96875,
-          "mean_confidence": 0.6727187604628853,
-          "token_keep_ratio": 1.0,
-          "samples": 512
+        "navia": {
+          "avg_accuracy": 67.7392578125,
+          "speckle_noise_accuracy": 69.3359375,
+          "gaussian_blur_accuracy": 53.671875,
+          "spatter_accuracy": 71.3671875,
+          "saturate_accuracy": 76.58203125,
+          "forward_gflops_per_image": 26.2677109211875,
+          "total_gflops_per_image": 53.20995754424375
         },
-        "tome4": {
-          "top1_accuracy": 67.7734375,
-          "mean_confidence": 0.6704268695684732,
-          "token_keep_ratio": 0.7563451776649747,
-          "samples": 512
+        "navia_embed": {
+          "avg_accuracy": 67.109375,
+          "speckle_noise_accuracy": 68.06640625,
+          "gaussian_blur_accuracy": 52.9296875,
+          "spatter_accuracy": 70.76171875,
+          "saturate_accuracy": 76.6796875,
+          "forward_gflops_per_image": 26.2668906251875,
+          "total_gflops_per_image": 53.20423743404375
         },
-        "tome8": {
-          "top1_accuracy": 67.1875,
-          "mean_confidence": 0.6656127400055993,
-          "token_keep_ratio": 0.5126903553299492,
-          "samples": 512
+        "navia_shallow": {
+          "avg_accuracy": 67.8857421875,
+          "speckle_noise_accuracy": 69.609375,
+          "gaussian_blur_accuracy": 53.9453125,
+          "spatter_accuracy": 71.1328125,
+          "saturate_accuracy": 76.85546875,
+          "forward_gflops_per_image": 26.2677101411875,
+          "total_gflops_per_image": 53.209048160543745
         }
       }
     },
-    "imagenet_val_contrast_etta": {
+    "imagenet_r_r4": {
       "results": {
-        "navia4": {
-          "top1_accuracy": 83.984375,
-          "mean_confidence": 0.7572811836143956,
-          "token_keep_ratio": 0.7563451776649747,
-          "samples": 512
+        "tome_noadapt": {
+          "accuracy": 58.6328125,
+          "forward_gflops_per_image": 30.7137258371875,
+          "total_gflops_per_image": 30.7137258371875
         },
-        "navia8": {
-          "top1_accuracy": 83.3984375,
-          "mean_confidence": 0.7518077471177094,
-          "token_keep_ratio": 0.5126903553299492,
-          "samples": 512
+        "tome_tta": {
+          "accuracy": 61.99218749999999,
+          "forward_gflops_per_image": 30.7137437651875,
+          "total_gflops_per_image": 62.34296416057813
         },
-        "noadapt": {
-          "top1_accuracy": 83.203125,
-          "mean_confidence": 0.7349076357349986,
-          "token_keep_ratio": 1.0,
-          "samples": 512
+        "navia": {
+          "accuracy": 63.2421875,
+          "forward_gflops_per_image": 30.7146109211875,
+          "total_gflops_per_image": 62.34931103049375
         },
-        "tome4": {
-          "top1_accuracy": 83.3984375,
-          "mean_confidence": 0.73189722445386,
-          "token_keep_ratio": 0.7563451776649747,
-          "samples": 512
+        "navia_embed": {
+          "accuracy": 61.953125,
+          "forward_gflops_per_image": 30.7137445451875,
+          "total_gflops_per_image": 62.34326836029375
         },
-        "tome8": {
-          "top1_accuracy": 82.6171875,
-          "mean_confidence": 0.7247685286711203,
-          "token_keep_ratio": 0.5126903553299492,
-          "samples": 512
+        "navia_shallow": {
+          "accuracy": 63.18359375,
+          "forward_gflops_per_image": 30.7146101411875,
+          "total_gflops_per_image": 62.34840164679375
         }
       }
     },
-    "imagenet_val_noise_etta": {
+    "imagenet_r_r8": {
       "results": {
-        "navia4": {
-          "top1_accuracy": 68.1640625,
-          "mean_confidence": 0.625479840033222,
-          "token_keep_ratio": 0.7563451776649747,
-          "samples": 512
+        "tome_noadapt": {
+          "accuracy": 58.08593749999999,
+          "forward_gflops_per_image": 26.2668719171875,
+          "total_gflops_per_image": 26.2668719171875
         },
-        "navia8": {
-          "top1_accuracy": 65.625,
-          "mean_confidence": 0.6159255708553246,
-          "token_keep_ratio": 0.5126903553299492,
-          "samples": 512
+        "tome_tta": {
+          "accuracy": 61.58203125,
+          "forward_gflops_per_image": 26.2668898451875,
+          "total_gflops_per_image": 53.203925440578125
         },
-        "noadapt": {
-          "top1_accuracy": 68.359375,
-          "mean_confidence": 0.5647824751031294,
-          "token_keep_ratio": 1.0,
-          "samples": 512
+        "navia": {
+          "accuracy": 62.55859375,
+          "forward_gflops_per_image": 26.2677109211875,
+          "total_gflops_per_image": 53.20994975049375
         },
-        "tome4": {
-          "top1_accuracy": 67.1875,
-          "mean_confidence": 0.559446009050589,
-          "token_keep_ratio": 0.7563451776649747,
-          "samples": 512
+        "navia_embed": {
+          "accuracy": 61.60156249999999,
+          "forward_gflops_per_image": 26.2668906251875,
+          "total_gflops_per_image": 53.20422964029375
         },
-        "tome8": {
-          "top1_accuracy": 66.015625,
-          "mean_confidence": 0.5504379020385386,
-          "token_keep_ratio": 0.5126903553299492,
-          "samples": 512
+        "navia_shallow": {
+          "accuracy": 62.6953125,
+          "forward_gflops_per_image": 26.2677101411875,
+          "total_gflops_per_image": 53.209040366793744
         }
       }
     }
+  },
+  "_budget_gflops_per_image": {
+    "r4": {
+      "forward": 31.328018640491248,
+      "total": 63.58983018471469,
+      "baseline_forward": 30.7137437651875,
+      "baseline_total": 62.342970769328126
+    },
+    "r8": {
+      "forward": 26.792227642091248,
+      "total": 54.26801069031469,
+      "baseline_forward": 26.2668898451875,
+      "baseline_total": 53.203932049328124
+    }
+  },
+  "_failures": {},
+  "_info": {
+    "batch_size": 64,
+    "streams": {
+      "speckle_noise": 5120,
+      "gaussian_blur": 5120,
+      "spatter": 5120,
+      "saturate": 5120,
+      "imagenet_r": 5120
+    },
+    "order_seed": null
   }
 }
