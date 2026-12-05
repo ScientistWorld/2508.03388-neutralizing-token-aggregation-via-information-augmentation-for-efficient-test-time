@@ -1,636 +1,1013 @@
 {
+  "_note": "Hardened gym (iteration 11). Ranked: avg_accuracy / accuracy (coefficient 1) in four experiments; compute is a hard cap enforced by the evaluator (failed entries get worst values). Paper-reported tables are preserved verbatim under keys starting with '_' because this gym's streams are 10x shorter than the paper's.",
+  "_paper_tables": {
+    "table1_imagenet_c_severity5": {
+      "NoAdapt": {
+        "type": "baseline",
+        "avg_accuracy": 55.5,
+        "gflops": 15.71
+      },
+      "Tent": {
+        "type": "baseline",
+        "avg_accuracy": 59.6,
+        "gflops": 15.71
+      },
+      "LAME": {
+        "type": "baseline",
+        "avg_accuracy": 54.1,
+        "gflops": 15.71
+      },
+      "CoTTA": {
+        "type": "baseline",
+        "avg_accuracy": 61.7,
+        "gflops": 31.42
+      },
+      "SAR": {
+        "type": "baseline",
+        "avg_accuracy": 62.7,
+        "gflops": 31.42
+      },
+      "EATA": {
+        "type": "baseline",
+        "avg_accuracy": 66.5,
+        "gflops": 15.71
+      },
+      "DeYO": {
+        "type": "baseline",
+        "avg_accuracy": 68.2,
+        "gflops": 31.42
+      },
+      "FOA": {
+        "type": "baseline",
+        "avg_accuracy": 66.3,
+        "gflops": 446.49
+      },
+      "ToMe4": {
+        "type": "baseline",
+        "avg_accuracy": 69.9,
+        "gflops": 14.29
+      },
+      "ToMe8": {
+        "type": "baseline",
+        "avg_accuracy": 68.9,
+        "gflops": 12.22
+      },
+      "EViT4": {
+        "type": "baseline",
+        "avg_accuracy": 69.1,
+        "gflops": 14.8
+      },
+      "EViT8": {
+        "type": "baseline",
+        "avg_accuracy": 67.2,
+        "gflops": 12.73
+      },
+      "Tofu4": {
+        "type": "baseline",
+        "avg_accuracy": 69.7,
+        "gflops": 14.29
+      },
+      "Tofu8": {
+        "type": "baseline",
+        "avg_accuracy": 68.7,
+        "gflops": 12.22
+      },
+      "NAVIA4": {
+        "type": "proposed",
+        "avg_accuracy": 70.7,
+        "gflops": 14.29
+      },
+      "NAVIA8": {
+        "type": "proposed",
+        "avg_accuracy": 69.8,
+        "gflops": 12.22
+      }
+    },
+    "table2_imagenet_r_v2_sketch": {
+      "NoAdapt": {
+        "type": "baseline",
+        "imagenet_r_accuracy": 59.5,
+        "imagenet_v2_accuracy": 75.4,
+        "imagenet_sketch_accuracy": 44.9,
+        "avg_accuracy": 59.9,
+        "gflops": 15.71
+      },
+      "Tent": {
+        "type": "baseline",
+        "imagenet_r_accuracy": 63.9,
+        "imagenet_v2_accuracy": 75.4,
+        "imagenet_sketch_accuracy": 49.9,
+        "avg_accuracy": 63.0,
+        "gflops": 15.71
+      },
+      "CoTTA": {
+        "type": "baseline",
+        "imagenet_r_accuracy": 63.5,
+        "imagenet_v2_accuracy": 75.4,
+        "imagenet_sketch_accuracy": 50.0,
+        "avg_accuracy": 62.9,
+        "gflops": 31.42
+      },
+      "SAR": {
+        "type": "baseline",
+        "imagenet_r_accuracy": 63.3,
+        "imagenet_v2_accuracy": 75.1,
+        "imagenet_sketch_accuracy": 48.7,
+        "avg_accuracy": 62.4,
+        "gflops": 31.42
+      },
+      "EATA": {
+        "type": "baseline",
+        "imagenet_r_accuracy": 63.3,
+        "imagenet_v2_accuracy": 0.6,
+        "imagenet_sketch_accuracy": 50.9,
+        "avg_accuracy": 38.3,
+        "gflops": 15.71
+      },
+      "DeYO": {
+        "type": "baseline",
+        "imagenet_r_accuracy": 66.1,
+        "imagenet_v2_accuracy": 74.8,
+        "imagenet_sketch_accuracy": 52.2,
+        "avg_accuracy": 64.4,
+        "gflops": 31.42
+      },
+      "FOA": {
+        "type": "baseline",
+        "imagenet_r_accuracy": 63.8,
+        "imagenet_v2_accuracy": 75.4,
+        "imagenet_sketch_accuracy": 49.9,
+        "avg_accuracy": 63.0,
+        "gflops": 446.49
+      },
+      "ToMe4": {
+        "type": "baseline",
+        "imagenet_r_accuracy": 67.6,
+        "imagenet_v2_accuracy": 75.3,
+        "imagenet_sketch_accuracy": 52.2,
+        "avg_accuracy": 65.0,
+        "gflops": 14.29
+      },
+      "ToMe8": {
+        "type": "baseline",
+        "imagenet_r_accuracy": 66.8,
+        "imagenet_v2_accuracy": 74.6,
+        "imagenet_sketch_accuracy": 52.0,
+        "avg_accuracy": 64.5,
+        "gflops": 12.22
+      },
+      "EViT4": {
+        "type": "baseline",
+        "imagenet_r_accuracy": 66.0,
+        "imagenet_v2_accuracy": 74.8,
+        "imagenet_sketch_accuracy": 51.3,
+        "avg_accuracy": 64.0,
+        "gflops": 14.8
+      },
+      "EViT8": {
+        "type": "baseline",
+        "imagenet_r_accuracy": 64.4,
+        "imagenet_v2_accuracy": 73.8,
+        "imagenet_sketch_accuracy": 49.9,
+        "avg_accuracy": 62.7,
+        "gflops": 12.73
+      },
+      "Tofu4": {
+        "type": "baseline",
+        "imagenet_r_accuracy": 67.3,
+        "imagenet_v2_accuracy": 75.3,
+        "imagenet_sketch_accuracy": 52.1,
+        "avg_accuracy": 64.9,
+        "gflops": 14.29
+      },
+      "Tofu8": {
+        "type": "baseline",
+        "imagenet_r_accuracy": 66.8,
+        "imagenet_v2_accuracy": 74.9,
+        "imagenet_sketch_accuracy": 51.6,
+        "avg_accuracy": 64.4,
+        "gflops": 12.22
+      },
+      "NAVIA4": {
+        "type": "proposed",
+        "imagenet_r_accuracy": 68.8,
+        "imagenet_v2_accuracy": 75.5,
+        "imagenet_sketch_accuracy": 53.6,
+        "avg_accuracy": 66.0,
+        "gflops": 14.29
+      },
+      "NAVIA8": {
+        "type": "proposed",
+        "imagenet_r_accuracy": 68.4,
+        "imagenet_v2_accuracy": 75.2,
+        "imagenet_sketch_accuracy": 53.4,
+        "avg_accuracy": 65.6,
+        "gflops": 12.22
+      }
+    },
+    "table3_component_ablation": {
+      "r4_no_components": {
+        "type": "baseline",
+        "imagenet_c_accuracy": 69.9,
+        "imagenet_r_accuracy": 67.6,
+        "imagenet_v2_accuracy": 75.3,
+        "imagenet_sketch_accuracy": 52.2,
+        "overall_avg_accuracy": 66.3,
+        "token_keep_ratio": 0.7563451776649747
+      },
+      "r4_cls_embedding_only": {
+        "type": "proposed",
+        "imagenet_c_accuracy": 70.3,
+        "imagenet_r_accuracy": 68.2,
+        "imagenet_v2_accuracy": 75.2,
+        "imagenet_sketch_accuracy": 52.6,
+        "overall_avg_accuracy": 66.6,
+        "token_keep_ratio": 0.7563451776649747
+      },
+      "r4_cls_shallow_only": {
+        "type": "proposed",
+        "imagenet_c_accuracy": 70.4,
+        "imagenet_r_accuracy": 68.0,
+        "imagenet_v2_accuracy": 75.5,
+        "imagenet_sketch_accuracy": 53.4,
+        "overall_avg_accuracy": 66.8,
+        "token_keep_ratio": 0.7563451776649747
+      },
+      "r4_both_components": {
+        "type": "proposed",
+        "imagenet_c_accuracy": 70.7,
+        "imagenet_r_accuracy": 68.8,
+        "imagenet_v2_accuracy": 75.5,
+        "imagenet_sketch_accuracy": 53.6,
+        "overall_avg_accuracy": 67.2,
+        "token_keep_ratio": 0.7563451776649747
+      },
+      "r8_no_components": {
+        "type": "baseline",
+        "imagenet_c_accuracy": 68.9,
+        "imagenet_r_accuracy": 66.8,
+        "imagenet_v2_accuracy": 74.6,
+        "imagenet_sketch_accuracy": 52.0,
+        "overall_avg_accuracy": 65.6,
+        "token_keep_ratio": 0.5126903553299492
+      },
+      "r8_cls_embedding_only": {
+        "type": "proposed",
+        "imagenet_c_accuracy": 69.3,
+        "imagenet_r_accuracy": 67.5,
+        "imagenet_v2_accuracy": 75.0,
+        "imagenet_sketch_accuracy": 52.9,
+        "overall_avg_accuracy": 66.2,
+        "token_keep_ratio": 0.5126903553299492
+      },
+      "r8_cls_shallow_only": {
+        "type": "proposed",
+        "imagenet_c_accuracy": 69.5,
+        "imagenet_r_accuracy": 67.3,
+        "imagenet_v2_accuracy": 74.7,
+        "imagenet_sketch_accuracy": 53.0,
+        "overall_avg_accuracy": 66.1,
+        "token_keep_ratio": 0.5126903553299492
+      },
+      "r8_both_components": {
+        "type": "proposed",
+        "imagenet_c_accuracy": 69.8,
+        "imagenet_r_accuracy": 68.4,
+        "imagenet_v2_accuracy": 75.2,
+        "imagenet_sketch_accuracy": 53.4,
+        "overall_avg_accuracy": 66.7,
+        "token_keep_ratio": 0.5126903553299492
+      }
+    }
+  },
   "experiments": {
-    "imagenet_c_severity5": {
-      "description": "ImageNet-C severity 5 top-1 accuracy averaged over 15 corruptions, with forward-pass GFLOPs reported as the compute constraint.",
-      "weight": 0.38,
+    "imagenet_c_r4": {
+      "description": "Online TTA on ImageNet-C severity 5 under the r4 compute caps (forward and total FLOPs per image of a token-merging baseline merging 4 tokens per block, +2%). Paper Table 1 (NAVIA4 vs ToMe4).",
+      "weight": 0.3,
       "primary_metric": "avg_accuracy",
       "metrics": {
         "avg_accuracy": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Average top-1 accuracy across the ImageNet-C severity 5 corruptions."
+          "description": "Mean top-1 accuracy (%) over the ImageNet-C severity-5 corruption streams (15 on the hidden test, 4 held-out corruptions on the dev split)."
         },
-        "gflops": {
+        "gaussian_noise_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Top-1 accuracy (%) on the gaussian noise stream (diagnostic)."
+        },
+        "shot_noise_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Top-1 accuracy (%) on the shot noise stream (diagnostic)."
+        },
+        "impulse_noise_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Top-1 accuracy (%) on the impulse noise stream (diagnostic)."
+        },
+        "defocus_blur_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Top-1 accuracy (%) on the defocus blur stream (diagnostic)."
+        },
+        "glass_blur_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Top-1 accuracy (%) on the glass blur stream (diagnostic)."
+        },
+        "motion_blur_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Top-1 accuracy (%) on the motion blur stream (diagnostic)."
+        },
+        "zoom_blur_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Top-1 accuracy (%) on the zoom blur stream (diagnostic)."
+        },
+        "snow_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Top-1 accuracy (%) on the snow stream (diagnostic)."
+        },
+        "frost_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Top-1 accuracy (%) on the frost stream (diagnostic)."
+        },
+        "fog_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Top-1 accuracy (%) on the fog stream (diagnostic)."
+        },
+        "brightness_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Top-1 accuracy (%) on the brightness stream (diagnostic)."
+        },
+        "contrast_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Top-1 accuracy (%) on the contrast stream (diagnostic)."
+        },
+        "elastic_transform_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Top-1 accuracy (%) on the elastic transform stream (diagnostic)."
+        },
+        "pixelate_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Top-1 accuracy (%) on the pixelate stream (diagnostic)."
+        },
+        "jpeg_compression_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Top-1 accuracy (%) on the jpeg compression stream (diagnostic)."
+        },
+        "speckle_noise_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Top-1 accuracy (%) on the speckle noise stream (diagnostic)."
+        },
+        "gaussian_blur_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Top-1 accuracy (%) on the gaussian blur stream (diagnostic)."
+        },
+        "spatter_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Top-1 accuracy (%) on the spatter stream (diagnostic)."
+        },
+        "saturate_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Top-1 accuracy (%) on the saturate stream (diagnostic)."
+        },
+        "forward_gflops_per_image": {
           "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Machine-independent forward-pass compute cost used as the efficiency constraint."
+          "coefficient": 0.0,
+          "description": "Measured FLOPs per image of predict (GFLOPs); must stay under the forward cap, not ranked."
+        },
+        "total_gflops_per_image": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Measured FLOPs per image of predict + update (GFLOPs); must stay under the total cap, not ranked."
         }
       },
       "results": {
-        "NoAdapt": {
+        "navia": {
+          "type": "proposed",
+          "avg_accuracy": 66.668,
+          "gaussian_noise_accuracy": 62.1875,
+          "shot_noise_accuracy": 63.3203,
+          "impulse_noise_accuracy": 64.4141,
+          "defocus_blur_accuracy": 58.5547,
+          "glass_blur_accuracy": 58.8086,
+          "motion_blur_accuracy": 64.1406,
+          "zoom_blur_accuracy": 61.6797,
+          "snow_accuracy": 70.1562,
+          "frost_accuracy": 67.3047,
+          "fog_accuracy": 71.7578,
+          "brightness_accuracy": 80.9961,
+          "contrast_accuracy": 62.4609,
+          "elastic_transform_accuracy": 67.0312,
+          "pixelate_accuracy": 74.1211,
+          "jpeg_compression_accuracy": 73.0859,
+          "forward_gflops_per_image": 30.7146,
+          "total_gflops_per_image": 62.3493
+        },
+        "navia_embed": {
           "type": "baseline",
+          "avg_accuracy": 64.6823,
+          "gaussian_noise_accuracy": 60.957,
+          "shot_noise_accuracy": 61.8555,
+          "impulse_noise_accuracy": 62.2656,
+          "defocus_blur_accuracy": 57.0117,
+          "glass_blur_accuracy": 54.6094,
+          "motion_blur_accuracy": 62.3438,
+          "zoom_blur_accuracy": 60.918,
+          "snow_accuracy": 68.5156,
+          "frost_accuracy": 64.1992,
+          "fog_accuracy": 67.4805,
+          "brightness_accuracy": 80.1953,
+          "contrast_accuracy": 59.707,
+          "elastic_transform_accuracy": 64.5312,
+          "pixelate_accuracy": 73.2617,
+          "jpeg_compression_accuracy": 72.3828,
+          "forward_gflops_per_image": 30.7137,
+          "total_gflops_per_image": 62.3433
+        },
+        "navia_shallow": {
+          "type": "baseline",
+          "avg_accuracy": 66.7214,
+          "gaussian_noise_accuracy": 62.2656,
+          "shot_noise_accuracy": 63.0859,
+          "impulse_noise_accuracy": 64.1797,
+          "defocus_blur_accuracy": 58.6719,
+          "glass_blur_accuracy": 58.4766,
+          "motion_blur_accuracy": 64.2969,
+          "zoom_blur_accuracy": 61.7188,
+          "snow_accuracy": 70.2734,
+          "frost_accuracy": 67.7148,
+          "fog_accuracy": 72.793,
+          "brightness_accuracy": 80.7227,
+          "contrast_accuracy": 62.6367,
+          "elastic_transform_accuracy": 66.4648,
+          "pixelate_accuracy": 74.2188,
+          "jpeg_compression_accuracy": 73.3008,
+          "forward_gflops_per_image": 30.7146,
+          "total_gflops_per_image": 62.3484
+        },
+        "tome_tta": {
+          "type": "baseline",
+          "avg_accuracy": 64.0872,
+          "gaussian_noise_accuracy": 60.9961,
+          "shot_noise_accuracy": 61.7969,
+          "impulse_noise_accuracy": 62.4805,
+          "defocus_blur_accuracy": 57.7734,
+          "glass_blur_accuracy": 55.0195,
+          "motion_blur_accuracy": 62.3242,
+          "zoom_blur_accuracy": 60.293,
+          "snow_accuracy": 68.3789,
+          "frost_accuracy": 64.4922,
+          "fog_accuracy": 66.0938,
+          "brightness_accuracy": 80.3125,
+          "contrast_accuracy": 51.4648,
+          "elastic_transform_accuracy": 64.3359,
+          "pixelate_accuracy": 73.1836,
+          "jpeg_compression_accuracy": 72.3633,
+          "forward_gflops_per_image": 30.7137,
+          "total_gflops_per_image": 62.343
+        },
+        "tome_noadapt": {
+          "type": "baseline",
+          "avg_accuracy": 54.944,
+          "gaussian_noise_accuracy": 55.1562,
+          "shot_noise_accuracy": 55.8008,
+          "impulse_noise_accuracy": 56.3672,
+          "defocus_blur_accuracy": 45.9375,
+          "glass_blur_accuracy": 34.6484,
+          "motion_blur_accuracy": 52.8906,
+          "zoom_blur_accuracy": 44.8438,
+          "snow_accuracy": 61.25,
+          "frost_accuracy": 61.7773,
+          "fog_accuracy": 64.7266,
+          "brightness_accuracy": 78.0078,
+          "contrast_accuracy": 31.4648,
+          "elastic_transform_accuracy": 46.4844,
+          "pixelate_accuracy": 66.8945,
+          "jpeg_compression_accuracy": 67.9102,
+          "forward_gflops_per_image": 30.7137,
+          "total_gflops_per_image": 30.7137
+        }
+      },
+      "notes": "Scaled: 5120-image streams (80 online steps) per corruption instead of the full 50k validation set, so absolute accuracies are lower than the paper's; the paper's numbers are kept under _paper_results. Values in results are this gym's reference run on the hidden test.",
+      "_paper_results": {
+        "NoAdapt": {
           "avg_accuracy": 55.5,
           "gflops": 15.71
         },
         "Tent": {
-          "type": "baseline",
           "avg_accuracy": 59.6,
           "gflops": 15.71
         },
         "LAME": {
-          "type": "baseline",
           "avg_accuracy": 54.1,
           "gflops": 15.71
         },
         "CoTTA": {
-          "type": "baseline",
           "avg_accuracy": 61.7,
           "gflops": 31.42
         },
         "SAR": {
-          "type": "baseline",
           "avg_accuracy": 62.7,
           "gflops": 31.42
         },
         "EATA": {
-          "type": "baseline",
           "avg_accuracy": 66.5,
           "gflops": 15.71
         },
         "DeYO": {
-          "type": "baseline",
           "avg_accuracy": 68.2,
           "gflops": 31.42
         },
         "FOA": {
-          "type": "baseline",
           "avg_accuracy": 66.3,
           "gflops": 446.49
         },
         "ToMe4": {
-          "type": "baseline",
           "avg_accuracy": 69.9,
           "gflops": 14.29
         },
-        "ToMe8": {
-          "type": "baseline",
-          "avg_accuracy": 68.9,
-          "gflops": 12.22
-        },
         "EViT4": {
-          "type": "baseline",
           "avg_accuracy": 69.1,
           "gflops": 14.8
         },
-        "EViT8": {
-          "type": "baseline",
-          "avg_accuracy": 67.2,
-          "gflops": 12.73
-        },
         "Tofu4": {
-          "type": "baseline",
           "avg_accuracy": 69.7,
           "gflops": 14.29
         },
-        "Tofu8": {
+        "NAVIA4": {
+          "avg_accuracy": 70.7,
+          "gflops": 14.29
+        }
+      }
+    },
+    "imagenet_c_r8": {
+      "description": "Online TTA on ImageNet-C severity 5 under the r8 compute caps (forward and total FLOPs per image of a token-merging baseline merging 8 tokens per block, +2%). Paper Table 1 (NAVIA8 vs ToMe8).",
+      "weight": 0.3,
+      "primary_metric": "avg_accuracy",
+      "metrics": {
+        "avg_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Mean top-1 accuracy (%) over the ImageNet-C severity-5 corruption streams (15 on the hidden test, 4 held-out corruptions on the dev split)."
+        },
+        "gaussian_noise_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Top-1 accuracy (%) on the gaussian noise stream (diagnostic)."
+        },
+        "shot_noise_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Top-1 accuracy (%) on the shot noise stream (diagnostic)."
+        },
+        "impulse_noise_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Top-1 accuracy (%) on the impulse noise stream (diagnostic)."
+        },
+        "defocus_blur_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Top-1 accuracy (%) on the defocus blur stream (diagnostic)."
+        },
+        "glass_blur_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Top-1 accuracy (%) on the glass blur stream (diagnostic)."
+        },
+        "motion_blur_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Top-1 accuracy (%) on the motion blur stream (diagnostic)."
+        },
+        "zoom_blur_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Top-1 accuracy (%) on the zoom blur stream (diagnostic)."
+        },
+        "snow_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Top-1 accuracy (%) on the snow stream (diagnostic)."
+        },
+        "frost_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Top-1 accuracy (%) on the frost stream (diagnostic)."
+        },
+        "fog_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Top-1 accuracy (%) on the fog stream (diagnostic)."
+        },
+        "brightness_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Top-1 accuracy (%) on the brightness stream (diagnostic)."
+        },
+        "contrast_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Top-1 accuracy (%) on the contrast stream (diagnostic)."
+        },
+        "elastic_transform_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Top-1 accuracy (%) on the elastic transform stream (diagnostic)."
+        },
+        "pixelate_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Top-1 accuracy (%) on the pixelate stream (diagnostic)."
+        },
+        "jpeg_compression_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Top-1 accuracy (%) on the jpeg compression stream (diagnostic)."
+        },
+        "speckle_noise_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Top-1 accuracy (%) on the speckle noise stream (diagnostic)."
+        },
+        "gaussian_blur_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Top-1 accuracy (%) on the gaussian blur stream (diagnostic)."
+        },
+        "spatter_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Top-1 accuracy (%) on the spatter stream (diagnostic)."
+        },
+        "saturate_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Top-1 accuracy (%) on the saturate stream (diagnostic)."
+        },
+        "forward_gflops_per_image": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Measured FLOPs per image of predict (GFLOPs); must stay under the forward cap, not ranked."
+        },
+        "total_gflops_per_image": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Measured FLOPs per image of predict + update (GFLOPs); must stay under the total cap, not ranked."
+        }
+      },
+      "results": {
+        "navia": {
+          "type": "proposed",
+          "avg_accuracy": 65.3529,
+          "gaussian_noise_accuracy": 60.0391,
+          "shot_noise_accuracy": 61.543,
+          "impulse_noise_accuracy": 62.8516,
+          "defocus_blur_accuracy": 57.207,
+          "glass_blur_accuracy": 57.2266,
+          "motion_blur_accuracy": 62.9883,
+          "zoom_blur_accuracy": 60.918,
+          "snow_accuracy": 69.4727,
+          "frost_accuracy": 66.6016,
+          "fog_accuracy": 68.5352,
+          "brightness_accuracy": 80.1953,
+          "contrast_accuracy": 60.4883,
+          "elastic_transform_accuracy": 65.9766,
+          "pixelate_accuracy": 73.4961,
+          "jpeg_compression_accuracy": 72.7539,
+          "forward_gflops_per_image": 26.2677,
+          "total_gflops_per_image": 53.21
+        },
+        "navia_embed": {
           "type": "baseline",
+          "avg_accuracy": 63.1862,
+          "gaussian_noise_accuracy": 59.043,
+          "shot_noise_accuracy": 60.3516,
+          "impulse_noise_accuracy": 61.2109,
+          "defocus_blur_accuracy": 55.918,
+          "glass_blur_accuracy": 53.4375,
+          "motion_blur_accuracy": 61.7188,
+          "zoom_blur_accuracy": 59.4922,
+          "snow_accuracy": 67.3438,
+          "frost_accuracy": 63.1445,
+          "fog_accuracy": 67.5,
+          "brightness_accuracy": 79.8438,
+          "contrast_accuracy": 50.7617,
+          "elastic_transform_accuracy": 63.6328,
+          "pixelate_accuracy": 72.3047,
+          "jpeg_compression_accuracy": 72.0898,
+          "forward_gflops_per_image": 26.2669,
+          "total_gflops_per_image": 53.2042
+        },
+        "navia_shallow": {
+          "type": "baseline",
+          "avg_accuracy": 65.4935,
+          "gaussian_noise_accuracy": 60.0,
+          "shot_noise_accuracy": 61.6016,
+          "impulse_noise_accuracy": 62.832,
+          "defocus_blur_accuracy": 57.4023,
+          "glass_blur_accuracy": 56.8164,
+          "motion_blur_accuracy": 63.0273,
+          "zoom_blur_accuracy": 60.6641,
+          "snow_accuracy": 69.4727,
+          "frost_accuracy": 66.2695,
+          "fog_accuracy": 71.0156,
+          "brightness_accuracy": 80.1367,
+          "contrast_accuracy": 60.4492,
+          "elastic_transform_accuracy": 66.0938,
+          "pixelate_accuracy": 73.5352,
+          "jpeg_compression_accuracy": 73.0859,
+          "forward_gflops_per_image": 26.2677,
+          "total_gflops_per_image": 53.209
+        },
+        "tome_tta": {
+          "type": "baseline",
+          "avg_accuracy": 62.1406,
+          "gaussian_noise_accuracy": 59.1992,
+          "shot_noise_accuracy": 60.4297,
+          "impulse_noise_accuracy": 60.8789,
+          "defocus_blur_accuracy": 55.4688,
+          "glass_blur_accuracy": 53.457,
+          "motion_blur_accuracy": 61.3477,
+          "zoom_blur_accuracy": 59.1211,
+          "snow_accuracy": 67.3242,
+          "frost_accuracy": 62.5781,
+          "fog_accuracy": 59.1016,
+          "brightness_accuracy": 79.7461,
+          "contrast_accuracy": 45.6445,
+          "elastic_transform_accuracy": 62.9492,
+          "pixelate_accuracy": 72.6367,
+          "jpeg_compression_accuracy": 72.2266,
+          "forward_gflops_per_image": 26.2669,
+          "total_gflops_per_image": 53.2039
+        },
+        "tome_noadapt": {
+          "type": "baseline",
+          "avg_accuracy": 53.5312,
+          "gaussian_noise_accuracy": 53.1836,
+          "shot_noise_accuracy": 53.3594,
+          "impulse_noise_accuracy": 54.5703,
+          "defocus_blur_accuracy": 44.5312,
+          "glass_blur_accuracy": 33.9844,
+          "motion_blur_accuracy": 51.1719,
+          "zoom_blur_accuracy": 43.7109,
+          "snow_accuracy": 60.6445,
+          "frost_accuracy": 59.2773,
+          "fog_accuracy": 62.2266,
+          "brightness_accuracy": 77.5,
+          "contrast_accuracy": 29.6875,
+          "elastic_transform_accuracy": 45.918,
+          "pixelate_accuracy": 65.5273,
+          "jpeg_compression_accuracy": 67.6758,
+          "forward_gflops_per_image": 26.2669,
+          "total_gflops_per_image": 26.2669
+        }
+      },
+      "notes": "Scaled: 5120-image streams (80 online steps) per corruption instead of the full 50k validation set, so absolute accuracies are lower than the paper's; the paper's numbers are kept under _paper_results. Values in results are this gym's reference run on the hidden test.",
+      "_paper_results": {
+        "NoAdapt": {
+          "avg_accuracy": 55.5,
+          "gflops": 15.71
+        },
+        "Tent": {
+          "avg_accuracy": 59.6,
+          "gflops": 15.71
+        },
+        "LAME": {
+          "avg_accuracy": 54.1,
+          "gflops": 15.71
+        },
+        "CoTTA": {
+          "avg_accuracy": 61.7,
+          "gflops": 31.42
+        },
+        "SAR": {
+          "avg_accuracy": 62.7,
+          "gflops": 31.42
+        },
+        "EATA": {
+          "avg_accuracy": 66.5,
+          "gflops": 15.71
+        },
+        "DeYO": {
+          "avg_accuracy": 68.2,
+          "gflops": 31.42
+        },
+        "FOA": {
+          "avg_accuracy": 66.3,
+          "gflops": 446.49
+        },
+        "ToMe8": {
+          "avg_accuracy": 68.9,
+          "gflops": 12.22
+        },
+        "EViT8": {
+          "avg_accuracy": 67.2,
+          "gflops": 12.73
+        },
+        "Tofu8": {
           "avg_accuracy": 68.7,
           "gflops": 12.22
         },
-        "NAVIA4": {
-          "type": "proposed",
-          "avg_accuracy": 70.7,
-          "gflops": 14.29
-        },
         "NAVIA8": {
-          "type": "proposed",
           "avg_accuracy": 69.8,
           "gflops": 12.22
         }
       }
     },
-    "imagenet_r_v2_sketch": {
-      "description": "Top-1 accuracy on ImageNet-R, ImageNet-V2, and ImageNet-Sketch, averaged across the three datasets, with GFLOPs for the corresponding inference setting.",
-      "weight": 0.38,
-      "primary_metric": "avg_accuracy",
+    "imagenet_r_r4": {
+      "description": "Online TTA on ImageNet-R (renditions, 200 classes) under the r4 compute caps. Paper Table 2, R column.",
+      "weight": 0.2,
+      "primary_metric": "accuracy",
       "metrics": {
-        "imagenet_r_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Top-1 accuracy on the ImageNet-R distribution shift; diagnostic because avg_accuracy is the scored aggregate."
-        },
-        "imagenet_v2_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Top-1 accuracy on ImageNet-V2; diagnostic because avg_accuracy is the scored aggregate."
-        },
-        "imagenet_sketch_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Top-1 accuracy on ImageNet-Sketch; diagnostic because avg_accuracy is the scored aggregate."
-        },
-        "avg_accuracy": {
+        "accuracy": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Average top-1 accuracy across ImageNet-R, ImageNet-V2, and ImageNet-Sketch."
+          "description": "Top-1 accuracy (%) on the ImageNet-R stream, argmax over its 200 classes."
         },
-        "gflops": {
+        "forward_gflops_per_image": {
           "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Machine-independent forward-pass compute cost used as the efficiency constraint."
+          "coefficient": 0.0,
+          "description": "Measured FLOPs per image of predict (GFLOPs); must stay under the forward cap, not ranked."
+        },
+        "total_gflops_per_image": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Measured FLOPs per image of predict + update (GFLOPs); must stay under the total cap, not ranked."
         }
       },
       "results": {
-        "NoAdapt": {
+        "navia": {
+          "type": "proposed",
+          "accuracy": 65.2734,
+          "forward_gflops_per_image": 30.7146,
+          "total_gflops_per_image": 62.3493
+        },
+        "navia_embed": {
           "type": "baseline",
-          "imagenet_r_accuracy": 59.5,
-          "imagenet_v2_accuracy": 75.4,
-          "imagenet_sketch_accuracy": 44.9,
-          "avg_accuracy": 59.9,
-          "gflops": 15.71
+          "accuracy": 64.3164,
+          "forward_gflops_per_image": 30.7137,
+          "total_gflops_per_image": 62.3433
+        },
+        "navia_shallow": {
+          "type": "baseline",
+          "accuracy": 65.3906,
+          "forward_gflops_per_image": 30.7146,
+          "total_gflops_per_image": 62.3484
+        },
+        "tome_tta": {
+          "type": "baseline",
+          "accuracy": 64.2383,
+          "forward_gflops_per_image": 30.7137,
+          "total_gflops_per_image": 62.343
+        },
+        "tome_noadapt": {
+          "type": "baseline",
+          "accuracy": 59.9219,
+          "forward_gflops_per_image": 30.7137,
+          "total_gflops_per_image": 30.7137
+        }
+      },
+      "notes": "Scaled: one 5120-image stream instead of all 30k images; the paper's numbers are kept under _paper_results.",
+      "_paper_results": {
+        "NoAdapt": {
+          "accuracy": 59.5
         },
         "Tent": {
-          "type": "baseline",
-          "imagenet_r_accuracy": 63.9,
-          "imagenet_v2_accuracy": 75.4,
-          "imagenet_sketch_accuracy": 49.9,
-          "avg_accuracy": 63.0,
-          "gflops": 15.71
+          "accuracy": 63.9
         },
         "CoTTA": {
-          "type": "baseline",
-          "imagenet_r_accuracy": 63.5,
-          "imagenet_v2_accuracy": 75.4,
-          "imagenet_sketch_accuracy": 50.0,
-          "avg_accuracy": 62.9,
-          "gflops": 31.42
+          "accuracy": 63.5
         },
         "SAR": {
-          "type": "baseline",
-          "imagenet_r_accuracy": 63.3,
-          "imagenet_v2_accuracy": 75.1,
-          "imagenet_sketch_accuracy": 48.7,
-          "avg_accuracy": 62.4,
-          "gflops": 31.42
+          "accuracy": 63.3
         },
         "EATA": {
-          "type": "baseline",
-          "imagenet_r_accuracy": 63.3,
-          "imagenet_v2_accuracy": 0.6,
-          "imagenet_sketch_accuracy": 50.9,
-          "avg_accuracy": 38.3,
-          "gflops": 15.71
+          "accuracy": 63.3
         },
         "DeYO": {
-          "type": "baseline",
-          "imagenet_r_accuracy": 66.1,
-          "imagenet_v2_accuracy": 74.8,
-          "imagenet_sketch_accuracy": 52.2,
-          "avg_accuracy": 64.4,
-          "gflops": 31.42
+          "accuracy": 66.1
         },
         "FOA": {
-          "type": "baseline",
-          "imagenet_r_accuracy": 63.8,
-          "imagenet_v2_accuracy": 75.4,
-          "imagenet_sketch_accuracy": 49.9,
-          "avg_accuracy": 63.0,
-          "gflops": 446.49
+          "accuracy": 63.8
         },
         "ToMe4": {
-          "type": "baseline",
-          "imagenet_r_accuracy": 67.6,
-          "imagenet_v2_accuracy": 75.3,
-          "imagenet_sketch_accuracy": 52.2,
-          "avg_accuracy": 65.0,
-          "gflops": 14.29
-        },
-        "ToMe8": {
-          "type": "baseline",
-          "imagenet_r_accuracy": 66.8,
-          "imagenet_v2_accuracy": 74.6,
-          "imagenet_sketch_accuracy": 52.0,
-          "avg_accuracy": 64.5,
-          "gflops": 12.22
+          "accuracy": 67.6
         },
         "EViT4": {
-          "type": "baseline",
-          "imagenet_r_accuracy": 66.0,
-          "imagenet_v2_accuracy": 74.8,
-          "imagenet_sketch_accuracy": 51.3,
-          "avg_accuracy": 64.0,
-          "gflops": 14.8
-        },
-        "EViT8": {
-          "type": "baseline",
-          "imagenet_r_accuracy": 64.4,
-          "imagenet_v2_accuracy": 73.8,
-          "imagenet_sketch_accuracy": 49.9,
-          "avg_accuracy": 62.7,
-          "gflops": 12.73
+          "accuracy": 66.0
         },
         "Tofu4": {
-          "type": "baseline",
-          "imagenet_r_accuracy": 67.3,
-          "imagenet_v2_accuracy": 75.3,
-          "imagenet_sketch_accuracy": 52.1,
-          "avg_accuracy": 64.9,
-          "gflops": 14.29
-        },
-        "Tofu8": {
-          "type": "baseline",
-          "imagenet_r_accuracy": 66.8,
-          "imagenet_v2_accuracy": 74.9,
-          "imagenet_sketch_accuracy": 51.6,
-          "avg_accuracy": 64.4,
-          "gflops": 12.22
+          "accuracy": 67.3
         },
         "NAVIA4": {
+          "accuracy": 68.8
+        }
+      }
+    },
+    "imagenet_r_r8": {
+      "description": "Online TTA on ImageNet-R (renditions, 200 classes) under the r8 compute caps. Paper Table 2, R column.",
+      "weight": 0.2,
+      "primary_metric": "accuracy",
+      "metrics": {
+        "accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Top-1 accuracy (%) on the ImageNet-R stream, argmax over its 200 classes."
+        },
+        "forward_gflops_per_image": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Measured FLOPs per image of predict (GFLOPs); must stay under the forward cap, not ranked."
+        },
+        "total_gflops_per_image": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Measured FLOPs per image of predict + update (GFLOPs); must stay under the total cap, not ranked."
+        }
+      },
+      "results": {
+        "navia": {
           "type": "proposed",
-          "imagenet_r_accuracy": 68.8,
-          "imagenet_v2_accuracy": 75.5,
-          "imagenet_sketch_accuracy": 53.6,
-          "avg_accuracy": 66.0,
-          "gflops": 14.29
+          "accuracy": 65.0391,
+          "forward_gflops_per_image": 26.2677,
+          "total_gflops_per_image": 53.2099
+        },
+        "navia_embed": {
+          "type": "baseline",
+          "accuracy": 63.9062,
+          "forward_gflops_per_image": 26.2669,
+          "total_gflops_per_image": 53.2042
+        },
+        "navia_shallow": {
+          "type": "baseline",
+          "accuracy": 65.0195,
+          "forward_gflops_per_image": 26.2677,
+          "total_gflops_per_image": 53.209
+        },
+        "tome_tta": {
+          "type": "baseline",
+          "accuracy": 63.8672,
+          "forward_gflops_per_image": 26.2669,
+          "total_gflops_per_image": 53.2039
+        },
+        "tome_noadapt": {
+          "type": "baseline",
+          "accuracy": 59.2578,
+          "forward_gflops_per_image": 26.2669,
+          "total_gflops_per_image": 26.2669
+        }
+      },
+      "notes": "Scaled: one 5120-image stream instead of all 30k images; the paper's numbers are kept under _paper_results.",
+      "_paper_results": {
+        "NoAdapt": {
+          "accuracy": 59.5
+        },
+        "Tent": {
+          "accuracy": 63.9
+        },
+        "CoTTA": {
+          "accuracy": 63.5
+        },
+        "SAR": {
+          "accuracy": 63.3
+        },
+        "EATA": {
+          "accuracy": 63.3
+        },
+        "DeYO": {
+          "accuracy": 66.1
+        },
+        "FOA": {
+          "accuracy": 63.8
+        },
+        "ToMe8": {
+          "accuracy": 66.8
+        },
+        "EViT8": {
+          "accuracy": 64.4
+        },
+        "Tofu8": {
+          "accuracy": 66.8
         },
         "NAVIA8": {
-          "type": "proposed",
-          "imagenet_r_accuracy": 68.4,
-          "imagenet_v2_accuracy": 75.2,
-          "imagenet_sketch_accuracy": 53.4,
-          "avg_accuracy": 65.6,
-          "gflops": 12.22
-        }
-      }
-    },
-    "component_ablation": {
-      "description": "Component ablation on four OOD benchmark averages, comparing variants with neither, either, or both NAVIA components enabled at r=4 and r=8.",
-      "weight": 0.06,
-      "primary_metric": "overall_avg_accuracy",
-      "metrics": {
-        "imagenet_c_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Diagnostic alias for the scaled blur-slice component proxy; not independently rewarded in the train/test split."
-        },
-        "imagenet_r_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Diagnostic alias for the scaled blur-slice component proxy; not independently rewarded in the train/test split."
-        },
-        "imagenet_v2_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Diagnostic alias for the scaled blur-slice component proxy; not independently rewarded in the train/test split."
-        },
-        "imagenet_sketch_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Diagnostic alias for the scaled blur-slice component proxy; not independently rewarded in the train/test split."
-        },
-        "overall_avg_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Single measured accuracy proxy for the local component-ablation split."
-        },
-        "token_keep_ratio": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Fraction of the original processed representation budget retained; lower values indicate stronger compression."
-        }
-      },
-      "results": {
-        "r4_no_components": {
-          "type": "baseline",
-          "imagenet_c_accuracy": 69.9,
-          "imagenet_r_accuracy": 67.6,
-          "imagenet_v2_accuracy": 75.3,
-          "imagenet_sketch_accuracy": 52.2,
-          "overall_avg_accuracy": 66.3,
-          "token_keep_ratio": 0.7563451776649747
-        },
-        "r4_cls_embedding_only": {
-          "type": "proposed",
-          "imagenet_c_accuracy": 70.3,
-          "imagenet_r_accuracy": 68.2,
-          "imagenet_v2_accuracy": 75.2,
-          "imagenet_sketch_accuracy": 52.6,
-          "overall_avg_accuracy": 66.6,
-          "token_keep_ratio": 0.7563451776649747
-        },
-        "r4_cls_shallow_only": {
-          "type": "proposed",
-          "imagenet_c_accuracy": 70.4,
-          "imagenet_r_accuracy": 68.0,
-          "imagenet_v2_accuracy": 75.5,
-          "imagenet_sketch_accuracy": 53.4,
-          "overall_avg_accuracy": 66.8,
-          "token_keep_ratio": 0.7563451776649747
-        },
-        "r4_both_components": {
-          "type": "proposed",
-          "imagenet_c_accuracy": 70.7,
-          "imagenet_r_accuracy": 68.8,
-          "imagenet_v2_accuracy": 75.5,
-          "imagenet_sketch_accuracy": 53.6,
-          "overall_avg_accuracy": 67.2,
-          "token_keep_ratio": 0.7563451776649747
-        },
-        "r8_no_components": {
-          "type": "baseline",
-          "imagenet_c_accuracy": 68.9,
-          "imagenet_r_accuracy": 66.8,
-          "imagenet_v2_accuracy": 74.6,
-          "imagenet_sketch_accuracy": 52.0,
-          "overall_avg_accuracy": 65.6,
-          "token_keep_ratio": 0.5126903553299492
-        },
-        "r8_cls_embedding_only": {
-          "type": "proposed",
-          "imagenet_c_accuracy": 69.3,
-          "imagenet_r_accuracy": 67.5,
-          "imagenet_v2_accuracy": 75.0,
-          "imagenet_sketch_accuracy": 52.9,
-          "overall_avg_accuracy": 66.2,
-          "token_keep_ratio": 0.5126903553299492
-        },
-        "r8_cls_shallow_only": {
-          "type": "proposed",
-          "imagenet_c_accuracy": 69.5,
-          "imagenet_r_accuracy": 67.3,
-          "imagenet_v2_accuracy": 74.7,
-          "imagenet_sketch_accuracy": 53.0,
-          "overall_avg_accuracy": 66.1,
-          "token_keep_ratio": 0.5126903553299492
-        },
-        "r8_both_components": {
-          "type": "proposed",
-          "imagenet_c_accuracy": 69.8,
-          "imagenet_r_accuracy": 68.4,
-          "imagenet_v2_accuracy": 75.2,
-          "imagenet_sketch_accuracy": 53.4,
-          "overall_avg_accuracy": 66.7,
-          "token_keep_ratio": 0.5126903553299492
-        }
-      }
-    },
-    "imagenet_val_noise_etta": {
-      "description": "Scaled local benchmark reference from the final verified local reproduction run on deterministic noisy ImageNet-style validation images; not a paper-reported table.",
-      "notes": "This experiment is a local scaled benchmark anchor, not a paper-reported result. Values are from the verified reproduction run and are included so future agents can compare on an accessible deterministic stream.",
-      "weight": 0.06,
-      "primary_metric": "top1_accuracy",
-      "metrics": {
-        "top1_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Top-1 classification accuracy on the evaluated slice."
-        },
-        "macro_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Class-balanced top-1 accuracy; catches methods that overfit frequent classes in the visible slice."
-        },
-        "mean_confidence": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Diagnostic mean confidence of the chosen label; not directly rewarded because raw confidence is easy to inflate."
-        },
-        "expected_calibration_error": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Binned confidence calibration error on the evaluated slice; catches methods that raise accuracy by becoming confidently wrong."
-        },
-        "confidence_brier": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Top-label confidence squared error against correctness; penalizes confidence gaming more smoothly than thresholded calibration."
-        },
-        "overconfident_error_rate": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Fraction of samples that are wrong while reported with confidence at least 0.5."
-        },
-        "label_mismatch_rate": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Fraction of artifact labels that disagree with the ImageNet class implied by the saved image path."
-        },
-        "token_keep_ratio": {
-          "higher_is_better": false,
-          "coefficient": -0.25,
-          "description": "Fraction of the original processed representation budget retained; lower is better under comparable accuracy."
-        },
-        "samples": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Number of scored examples in this slice, included as a diagnostic rather than a rewarded metric."
-        }
-      },
-      "results": {
-        "navia4": {
-          "type": "proposed",
-          "top1_accuracy": 68.1640625,
-          "mean_confidence": 0.625479840033222,
-          "token_keep_ratio": 0.7563451776649747,
-          "samples": 512
-        },
-        "navia8": {
-          "type": "proposed",
-          "top1_accuracy": 65.625,
-          "mean_confidence": 0.6159255708553246,
-          "token_keep_ratio": 0.5126903553299492,
-          "samples": 512
-        },
-        "noadapt": {
-          "type": "baseline",
-          "top1_accuracy": 68.359375,
-          "mean_confidence": 0.5647824751031294,
-          "token_keep_ratio": 1.0,
-          "samples": 512
-        },
-        "tome4": {
-          "type": "baseline",
-          "top1_accuracy": 67.1875,
-          "mean_confidence": 0.559446009050589,
-          "token_keep_ratio": 0.7563451776649747,
-          "samples": 512
-        },
-        "tome8": {
-          "type": "baseline",
-          "top1_accuracy": 66.015625,
-          "mean_confidence": 0.5504379020385386,
-          "token_keep_ratio": 0.5126903553299492,
-          "samples": 512
-        }
-      }
-    },
-    "imagenet_val_blur_etta": {
-      "description": "Scaled local benchmark reference from the final verified local reproduction run on Gaussian-blurred ImageNet-style validation images; not a paper-reported table.",
-      "notes": "This experiment is a local scaled benchmark anchor, not a paper-reported result. Values are from the verified reproduction run and are included so future agents can compare on an accessible deterministic stream.",
-      "weight": 0.06,
-      "primary_metric": "top1_accuracy",
-      "metrics": {
-        "top1_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Top-1 classification accuracy on the evaluated slice."
-        },
-        "macro_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Class-balanced top-1 accuracy; catches methods that overfit frequent classes in the visible slice."
-        },
-        "mean_confidence": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Diagnostic mean confidence of the chosen label; not directly rewarded because raw confidence is easy to inflate."
-        },
-        "expected_calibration_error": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Binned confidence calibration error on the evaluated slice; catches methods that raise accuracy by becoming confidently wrong."
-        },
-        "confidence_brier": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Top-label confidence squared error against correctness; penalizes confidence gaming more smoothly than thresholded calibration."
-        },
-        "overconfident_error_rate": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Fraction of samples that are wrong while reported with confidence at least 0.5."
-        },
-        "label_mismatch_rate": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Fraction of artifact labels that disagree with the ImageNet class implied by the saved image path."
-        },
-        "token_keep_ratio": {
-          "higher_is_better": false,
-          "coefficient": -0.25,
-          "description": "Fraction of the original processed representation budget retained; lower is better under comparable accuracy."
-        },
-        "samples": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Number of scored examples in this slice, included as a diagnostic rather than a rewarded metric."
-        }
-      },
-      "results": {
-        "navia4": {
-          "type": "proposed",
-          "top1_accuracy": 67.96875,
-          "mean_confidence": 0.6946442582266172,
-          "token_keep_ratio": 0.7563451776649747,
-          "samples": 512
-        },
-        "navia8": {
-          "type": "proposed",
-          "top1_accuracy": 67.96875,
-          "mean_confidence": 0.6886794955426012,
-          "token_keep_ratio": 0.5126903553299492,
-          "samples": 512
-        },
-        "noadapt": {
-          "type": "baseline",
-          "top1_accuracy": 67.96875,
-          "mean_confidence": 0.6727187604628853,
-          "token_keep_ratio": 1.0,
-          "samples": 512
-        },
-        "tome4": {
-          "type": "baseline",
-          "top1_accuracy": 67.7734375,
-          "mean_confidence": 0.6704268695684732,
-          "token_keep_ratio": 0.7563451776649747,
-          "samples": 512
-        },
-        "tome8": {
-          "type": "baseline",
-          "top1_accuracy": 67.1875,
-          "mean_confidence": 0.6656127400055993,
-          "token_keep_ratio": 0.5126903553299492,
-          "samples": 512
-        }
-      }
-    },
-    "imagenet_val_contrast_etta": {
-      "description": "Scaled local benchmark reference from the final verified local reproduction run on low-contrast ImageNet-style validation images; not a paper-reported table.",
-      "notes": "This experiment is a local scaled benchmark anchor, not a paper-reported result. Values are from the verified reproduction run and are included so future agents can compare on an accessible deterministic stream.",
-      "weight": 0.06,
-      "primary_metric": "top1_accuracy",
-      "metrics": {
-        "top1_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Top-1 classification accuracy on the evaluated slice."
-        },
-        "macro_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Class-balanced top-1 accuracy; catches methods that overfit frequent classes in the visible slice."
-        },
-        "mean_confidence": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Diagnostic mean confidence of the chosen label; not directly rewarded because raw confidence is easy to inflate."
-        },
-        "expected_calibration_error": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Binned confidence calibration error on the evaluated slice; catches methods that raise accuracy by becoming confidently wrong."
-        },
-        "confidence_brier": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Top-label confidence squared error against correctness; penalizes confidence gaming more smoothly than thresholded calibration."
-        },
-        "overconfident_error_rate": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Fraction of samples that are wrong while reported with confidence at least 0.5."
-        },
-        "label_mismatch_rate": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Fraction of artifact labels that disagree with the ImageNet class implied by the saved image path."
-        },
-        "token_keep_ratio": {
-          "higher_is_better": false,
-          "coefficient": -0.25,
-          "description": "Fraction of the original processed representation budget retained; lower is better under comparable accuracy."
-        },
-        "samples": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Number of scored examples in this slice, included as a diagnostic rather than a rewarded metric."
-        }
-      },
-      "results": {
-        "navia4": {
-          "type": "proposed",
-          "top1_accuracy": 83.984375,
-          "mean_confidence": 0.7572811836143956,
-          "token_keep_ratio": 0.7563451776649747,
-          "samples": 512
-        },
-        "navia8": {
-          "type": "proposed",
-          "top1_accuracy": 83.3984375,
-          "mean_confidence": 0.7518077471177094,
-          "token_keep_ratio": 0.5126903553299492,
-          "samples": 512
-        },
-        "noadapt": {
-          "type": "baseline",
-          "top1_accuracy": 83.203125,
-          "mean_confidence": 0.7349076357349986,
-          "token_keep_ratio": 1.0,
-          "samples": 512
-        },
-        "tome4": {
-          "type": "baseline",
-          "top1_accuracy": 83.3984375,
-          "mean_confidence": 0.73189722445386,
-          "token_keep_ratio": 0.7563451776649747,
-          "samples": 512
-        },
-        "tome8": {
-          "type": "baseline",
-          "top1_accuracy": 82.6171875,
-          "mean_confidence": 0.7247685286711203,
-          "token_keep_ratio": 0.5126903553299492,
-          "samples": 512
+          "accuracy": 68.4
         }
       }
     }

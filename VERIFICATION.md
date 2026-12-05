@@ -1,3 +1,5 @@
+> **Superseded (iteration 11 hardening).** This note describes the earlier artifact-rescoring gym (Imagenette streams, `checkpoints/navia_outputs`). The current evaluator runs submissions online on hidden ImageNet-C/R streams under measured compute caps; see `HARDENING.md` and `briefing/evaluation.md`.
+
 # Verification Report
 
 ## Initial Assessment

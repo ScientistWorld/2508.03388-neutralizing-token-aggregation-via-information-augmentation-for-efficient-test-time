@@ -30,19 +30,20 @@ Every submission is run at both operating points on every stream. The fixed base
 
 ## Compute budget (constraint)
 
-The child process counts floating-point operations with PyTorch's dispatch-level counter (`torch.utils.flop_counter.FlopCounterMode`: matrix multiplies, convolutions, attention kernels, forward and backward). Two numbers per stream, both per image:
+The child process counts floating-point operations with PyTorch's dispatch-level counter (`torch.utils.flop_counter.FlopCounterMode`: matrix multiplies, convolutions, attention kernels, forward and backward), extended so that every other non-view operator is charged by its element count (a broadcast multiply-and-sum costs as much as the matmul it replaces). Two numbers per stream, both per image:
 
 - **forward**: everything executed inside `predict`;
 - **total**: everything inside `predict` plus `update`.
 
 The caps are the measured cost of the evaluator's own token-merging baseline (ToMe merging 4 resp. 8 tokens in each of the 12 blocks, with one LayerNorm-tuning backward pass per batch), plus 2%:
 
-| operating point | forward cap (GFLOPs/img) | total cap (GFLOPs/img) | uncompressed forward |
-|---|---|---|---|
-| `r4` | BUDGET_R4_FWD | BUDGET_R4_TOT | FULL_FWD |
-| `r8` | BUDGET_R8_FWD | BUDGET_R8_TOT | FULL_FWD |
+| operating point | forward cap (GFLOPs/img) | total cap (GFLOPs/img) |
+|---|---|---|
+| `r4` | 31.33 | 63.59 |
+| `r8` | 26.79 | 54.27 |
+| (uncompressed model, for reference) | 35.2 forward | 71.6 forward + LayerNorm backward |
 
-A stream whose average forward or total cost exceeds its cap fails. Spending less than the cap earns nothing. Computation that the counter cannot see (custom CUDA/Triton kernels, `torch.compile`d graphs, numpy or other libraries, extra threads or processes) is outside the rules.
+The caps are re-measured at the start of every evaluation. A stream whose average forward or total cost exceeds its cap fails. Spending less than the cap earns nothing. Computation that the counter cannot see (custom CUDA/Triton kernels, numpy or other libraries, extra threads or processes) is outside the rules; `torch.compile` does not run under the counter (the stream fails).
 
 ## Experiments and metrics
 
@@ -65,8 +66,8 @@ Test and dev images come from disjoint halves of the ImageNet validation IDs (an
 ## Running it
 
 ```bash
-bash scripts/evaluate_train.sh   # dev split  -> scoring/scores_train.json  (~5 min per submission on one GPU)
-bash scripts/evaluate_test.sh    # hidden test -> scoring/scores_test.json (no arguments)
+bash scripts/evaluate_train.sh   # dev split  -> scoring/scores_train.json  (~5 min per submission, one GPU)
+bash scripts/evaluate_test.sh    # hidden test -> scoring/scores_test.json (no arguments; ~15 min per submission)
 ```
 
 Per-stream logs of each run are in `logs/eval_train/`. `eval/train/run_eval.py --help` lists diagnostics-only options (`--limit`, `--streams`, `--no-budget`, ...).

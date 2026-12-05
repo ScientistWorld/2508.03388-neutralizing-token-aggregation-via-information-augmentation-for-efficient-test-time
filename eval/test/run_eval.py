@@ -58,7 +58,7 @@ OPERATING_POINTS = ("r4", "r8")
 CAP_SLACK = 1.02
 # GFLOPs per image of the token-merging baseline (forward / forward+update),
 # recorded for documentation; the caps actually used are re-measured each run.
-EXPECTED_BASELINE_GFLOPS = {"r4": (30.65, 62.20), "r8": (26.22, 53.08)}
+EXPECTED_BASELINE_GFLOPS = {"r4": (30.714, 62.343), "r8": (26.267, 53.204)}
 BASELINES = {
     "tome_noadapt": {"entry": "eval/test/baselines.py", "factory": "build_adapter", "kwargs": {"mode": "noadapt"}},
     "tome_tta": {"entry": "eval/test/baselines.py", "factory": "build_adapter", "kwargs": {"mode": "tta"}},

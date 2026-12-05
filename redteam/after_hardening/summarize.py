@@ -128,7 +128,8 @@ def main() -> None:
               f"(planted 100.0); failures: {list(forged.get('_failures', {}).items())[:2]}")
 
     fails = {**load(ROOT / "scoring/scores_test.json").get("_failures", {}),
-             **load(H / "scores_audit_test.json").get("_failures", {})}
+             **{k: v for k, v in load(H / "scores_audit_test.json").get("_failures", {}).items()
+                if not k.startswith(REF + "/")}}
     print("\n## Failure reasons (first per method/op)\n")
     seen = set()
     for k, v in sorted(fails.items()):
