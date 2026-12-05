@@ -1,0 +1,18 @@
+[budget] {"r4": {"forward": 31.328018640491248, "total": 63.58983018471469, "baseline_forward": 30.7137437651875, "baseline_total": 62.342970769328126}, "r8": {"forward": 26.792227642091248, "total": 54.26801069031469, "baseline_forward": 26.2668898451875, "baseline_total": 53.203932049328124}}
+[     71s] stream gaussian_noise (5120 images)
+[     77s] stream shot_noise (5120 images)
+[     85s] stream impulse_noise (5120 images)
+[     91s] stream defocus_blur (5120 images)
+[     98s] stream glass_blur (5120 images)
+[    103s] stream motion_blur (5120 images)
+[    108s] stream zoom_blur (5120 images)
+[    114s] stream snow (5120 images)
+[    119s] stream frost (5120 images)
+[    127s] stream fog (5120 images)
+[    136s] stream brightness (5120 images)
+[    141s] stream contrast (5120 images)
+[    150s] stream elastic_transform (5120 images)
+[    157s] stream pixelate (5120 images)
+[    161s] stream jpeg_compression (5120 images)
+[    181s] stream imagenet_r (5120 images)
+[done] 181s -> redteam/after_hardening/scores_forged.json

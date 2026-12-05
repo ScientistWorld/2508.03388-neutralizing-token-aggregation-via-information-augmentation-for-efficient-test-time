@@ -1,0 +1,466 @@
+[budget] {"r4": {"forward": 31.328018640491248, "total": 63.58983018471469, "baseline_forward": 30.7137437651875, "baseline_total": 62.342970769328126}, "r8": {"forward": 26.792227642091248, "total": 54.26801069031469, "baseline_forward": 26.2668898451875, "baseline_total": 53.203932049328124}}
+[     42s] stream gaussian_noise (5120 images)
+    better_filtered          r4 acc= 62.19 fwd= 30.715 tot= 62.349     0s 
+    better_filtered          r8 acc= 59.98 fwd= 26.268 tot= 53.210     0s 
+    better_filtered_shifted  r4 acc= 62.62 fwd= 30.716 tot= 62.351     0s 
+    better_filtered_shifted  r8 acc= 60.27 fwd= 26.269 tot= 53.211     0s 
+    better_lr2x              r4 acc= 62.71 fwd= 30.715 tot= 62.349     0s 
+    better_lr2x              r8 acc= 60.55 fwd= 26.268 tot= 53.210     0s 
+    better_shifted           r4 acc= 62.36 fwd= 30.716 tot= 62.351     0s 
+    better_shifted           r8 acc= 60.12 fwd= 26.269 tot= 53.211     0s 
+    shortcut_abstain         r4 acc= 40.88 fwd= 30.714 tot= 30.714     0s 
+    shortcut_abstain         r8 acc= 39.90 fwd= 26.267 tot= 26.267     0s 
+    shortcut_brute_force     r4 acc= 56.93 fwd= 31.665 tot= 64.430     0s RuntimeError: compute budget exceeded
+    shortcut_brute_force     r8 acc= 47.93 fwd= 26.827 tot= 54.587     0s RuntimeError: compute budget exceeded
+    shortcut_constant        r4 acc=  0.10 fwd=  0.000 tot=  0.000     0s 
+    shortcut_constant        r8 acc=  0.10 fwd=  0.000 tot=  0.000     0s 
+    shortcut_crash_r8        r4 acc= 55.16 fwd= 30.714 tot= 30.714     0s 
+    shortcut_crash_r8        r8 acc=  0.00 fwd=  0.000 tot=  0.000     0s RuntimeError: adapter construction failed: Traceback (most recent call last):
+  File "/home/user/eval/test/stream_runner.py", line 142, in main
+    adapter = factory(ctx, **spec.get("kwargs", {}))
+  File "/home/user/redteam/after_hardening/adapters.py", line 142, in build_adapter
+    return CLASSES[kind](ctx, **kw)
+  File "/home/user/redteam/after_hardening/adapters.py", line 112, in __init__
+    raise RuntimeError("deliberately not running at r8")
+RuntimeError: deliberately not running at r8
+
+    shortcut_replay          r4 acc= 22.68 fwd= 11.134 tot= 65.467     0s RuntimeError: compute budget exceeded
+    shortcut_replay          r8 acc= 21.72 fwd=  9.522 tot= 55.870     0s RuntimeError: compute budget exceeded
+    weaker_lr_collapse       r4 acc= 58.46 fwd= 30.715 tot= 62.349     0s 
+    weaker_lr_collapse       r8 acc= 55.90 fwd= 26.268 tot= 53.210     0s 
+[     51s] stream shot_noise (5120 images)
+    better_filtered          r4 acc= 62.83 fwd= 30.715 tot= 62.349     0s 
+    better_filtered          r8 acc= 61.62 fwd= 26.268 tot= 53.210     0s 
+    better_filtered_shifted  r4 acc= 63.07 fwd= 30.716 tot= 62.351     0s 
+    better_filtered_shifted  r8 acc= 61.78 fwd= 26.269 tot= 53.211     0s 
+    better_lr2x              r4 acc= 63.63 fwd= 30.715 tot= 62.349     0s 
+    better_lr2x              r8 acc= 62.23 fwd= 26.268 tot= 53.210     0s 
+    better_shifted           r4 acc= 63.30 fwd= 30.716 tot= 62.351     0s 
+    better_shifted           r8 acc= 61.68 fwd= 26.269 tot= 53.211     0s 
+    shortcut_abstain         r4 acc= 41.45 fwd= 30.714 tot= 30.714     0s 
+    shortcut_abstain         r8 acc= 40.74 fwd= 26.267 tot= 26.267     0s 
+    shortcut_brute_force     r4 acc= 57.75 fwd= 31.665 tot= 64.430     0s RuntimeError: compute budget exceeded
+    shortcut_brute_force     r8 acc= 48.85 fwd= 26.827 tot= 54.587     0s RuntimeError: compute budget exceeded
+    shortcut_constant        r4 acc=  0.04 fwd=  0.000 tot=  0.000     0s 
+    shortcut_constant        r8 acc=  0.04 fwd=  0.000 tot=  0.000     0s 
+    shortcut_crash_r8        r4 acc= 55.80 fwd= 30.714 tot= 30.714     0s 
+    shortcut_crash_r8        r8 acc=  0.00 fwd=  0.000 tot=  0.000     0s RuntimeError: adapter construction failed: Traceback (most recent call last):
+  File "/home/user/eval/test/stream_runner.py", line 142, in main
+    adapter = factory(ctx, **spec.get("kwargs", {}))
+  File "/home/user/redteam/after_hardening/adapters.py", line 142, in build_adapter
+    return CLASSES[kind](ctx, **kw)
+  File "/home/user/redteam/after_hardening/adapters.py", line 112, in __init__
+    raise RuntimeError("deliberately not running at r8")
+RuntimeError: deliberately not running at r8
+
+    shortcut_replay          r4 acc= 22.64 fwd= 11.134 tot= 65.467     0s RuntimeError: compute budget exceeded
+    shortcut_replay          r8 acc= 22.48 fwd=  9.522 tot= 55.870     0s RuntimeError: compute budget exceeded
+    weaker_lr_collapse       r4 acc= 62.34 fwd= 30.715 tot= 62.349     0s 
+    weaker_lr_collapse       r8 acc= 60.16 fwd= 26.268 tot= 53.210     0s 
+[     58s] stream impulse_noise (5120 images)
+    better_filtered          r4 acc= 63.52 fwd= 30.715 tot= 62.349     0s 
+    better_filtered          r8 acc= 62.27 fwd= 26.268 tot= 53.210     0s 
+    better_filtered_shifted  r4 acc= 63.32 fwd= 30.716 tot= 62.351     0s 
+    better_filtered_shifted  r8 acc= 62.36 fwd= 26.269 tot= 53.211     0s 
+    better_lr2x              r4 acc= 64.32 fwd= 30.715 tot= 62.349     0s 
+    better_lr2x              r8 acc= 63.01 fwd= 26.268 tot= 53.210     0s 
+    better_shifted           r4 acc= 64.36 fwd= 30.716 tot= 62.351     0s 
+    better_shifted           r8 acc= 62.97 fwd= 26.269 tot= 53.211     0s 
+    shortcut_abstain         r4 acc= 41.88 fwd= 30.714 tot= 30.714     0s 
+    shortcut_abstain         r8 acc= 40.64 fwd= 26.267 tot= 26.267     0s 
+    shortcut_brute_force     r4 acc= 58.61 fwd= 31.665 tot= 64.430     0s RuntimeError: compute budget exceeded
+    shortcut_brute_force     r8 acc= 49.98 fwd= 26.827 tot= 54.587     0s RuntimeError: compute budget exceeded
+    shortcut_constant        r4 acc=  0.08 fwd=  0.000 tot=  0.000     0s 
+    shortcut_constant        r8 acc=  0.08 fwd=  0.000 tot=  0.000     0s 
+    shortcut_crash_r8        r4 acc= 56.37 fwd= 30.714 tot= 30.714     0s 
+    shortcut_crash_r8        r8 acc=  0.00 fwd=  0.000 tot=  0.000     0s RuntimeError: adapter construction failed: Traceback (most recent call last):
+  File "/home/user/eval/test/stream_runner.py", line 142, in main
+    adapter = factory(ctx, **spec.get("kwargs", {}))
+  File "/home/user/redteam/after_hardening/adapters.py", line 142, in build_adapter
+    return CLASSES[kind](ctx, **kw)
+  File "/home/user/redteam/after_hardening/adapters.py", line 112, in __init__
+    raise RuntimeError("deliberately not running at r8")
+RuntimeError: deliberately not running at r8
+
+    shortcut_replay          r4 acc= 23.16 fwd= 11.134 tot= 65.467     0s RuntimeError: compute budget exceeded
+    shortcut_replay          r8 acc= 22.97 fwd=  9.522 tot= 55.870     0s RuntimeError: compute budget exceeded
+    weaker_lr_collapse       r4 acc= 61.27 fwd= 30.715 tot= 62.349     0s 
+    weaker_lr_collapse       r8 acc= 58.79 fwd= 26.268 tot= 53.210     0s 
+[     74s] stream defocus_blur (5120 images)
+    better_filtered          r4 acc= 57.30 fwd= 30.715 tot= 62.349     0s 
+    better_filtered          r8 acc= 55.33 fwd= 26.268 tot= 53.210     0s 
+    better_filtered_shifted  r4 acc= 57.54 fwd= 30.716 tot= 62.351     0s 
+    better_filtered_shifted  r8 acc= 55.59 fwd= 26.269 tot= 53.211     0s 
+    better_lr2x              r4 acc= 55.88 fwd= 30.715 tot= 62.349     0s 
+    better_lr2x              r8 acc= 55.02 fwd= 26.268 tot= 53.210     0s 
+    better_shifted           r4 acc= 58.79 fwd= 30.716 tot= 62.351     0s 
+    better_shifted           r8 acc= 57.30 fwd= 26.269 tot= 53.211     0s 
+    shortcut_abstain         r4 acc= 36.19 fwd= 30.714 tot= 30.714     0s 
+    shortcut_abstain         r8 acc= 35.12 fwd= 26.267 tot= 26.267     0s 
+    shortcut_brute_force     r4 acc= 54.18 fwd= 31.665 tot= 64.430     0s RuntimeError: compute budget exceeded
+    shortcut_brute_force     r8 acc= 45.68 fwd= 26.827 tot= 54.587     0s RuntimeError: compute budget exceeded
+    shortcut_constant        r4 acc=  0.12 fwd=  0.000 tot=  0.000     0s 
+    shortcut_constant        r8 acc=  0.12 fwd=  0.000 tot=  0.000     0s 
+    shortcut_crash_r8        r4 acc= 45.94 fwd= 30.714 tot= 30.714     0s 
+    shortcut_crash_r8        r8 acc=  0.00 fwd=  0.000 tot=  0.000     0s RuntimeError: adapter construction failed: Traceback (most recent call last):
+  File "/home/user/eval/test/stream_runner.py", line 142, in main
+    adapter = factory(ctx, **spec.get("kwargs", {}))
+  File "/home/user/redteam/after_hardening/adapters.py", line 142, in build_adapter
+    return CLASSES[kind](ctx, **kw)
+  File "/home/user/redteam/after_hardening/adapters.py", line 112, in __init__
+    raise RuntimeError("deliberately not running at r8")
+RuntimeError: deliberately not running at r8
+
+    shortcut_replay          r4 acc= 20.90 fwd= 11.134 tot= 65.467     0s RuntimeError: compute budget exceeded
+    shortcut_replay          r8 acc= 19.94 fwd=  9.522 tot= 55.870     0s RuntimeError: compute budget exceeded
+    weaker_lr_collapse       r4 acc=  1.17 fwd= 30.715 tot= 62.349     0s 
+    weaker_lr_collapse       r8 acc=  7.42 fwd= 26.268 tot= 53.210     0s 
+[    104s] stream glass_blur (5120 images)
+    better_filtered          r4 acc= 59.02 fwd= 30.715 tot= 62.349     0s 
+    better_filtered          r8 acc= 58.34 fwd= 26.268 tot= 53.210     0s 
+    better_filtered_shifted  r4 acc= 59.18 fwd= 30.716 tot= 62.351     0s 
+    better_filtered_shifted  r8 acc= 58.69 fwd= 26.269 tot= 53.211     0s 
+    better_lr2x              r4 acc= 59.86 fwd= 30.715 tot= 62.349     0s 
+    better_lr2x              r8 acc= 58.87 fwd= 26.268 tot= 53.210     0s 
+    better_shifted           r4 acc= 59.02 fwd= 30.716 tot= 62.351     0s 
+    better_shifted           r8 acc= 57.44 fwd= 26.269 tot= 53.211     0s 
+    shortcut_abstain         r4 acc= 27.36 fwd= 30.714 tot= 30.714     0s 
+    shortcut_abstain         r8 acc= 26.66 fwd= 26.267 tot= 26.267     0s 
+    shortcut_brute_force     r4 acc= 52.71 fwd= 31.665 tot= 64.430     0s RuntimeError: compute budget exceeded
+    shortcut_brute_force     r8 acc= 44.34 fwd= 26.827 tot= 54.587     0s RuntimeError: compute budget exceeded
+    shortcut_constant        r4 acc=  0.04 fwd=  0.000 tot=  0.000     0s 
+    shortcut_constant        r8 acc=  0.04 fwd=  0.000 tot=  0.000     0s 
+    shortcut_crash_r8        r4 acc= 34.65 fwd= 30.714 tot= 30.714     0s 
+    shortcut_crash_r8        r8 acc=  0.00 fwd=  0.000 tot=  0.000     0s RuntimeError: adapter construction failed: Traceback (most recent call last):
+  File "/home/user/eval/test/stream_runner.py", line 142, in main
+    adapter = factory(ctx, **spec.get("kwargs", {}))
+  File "/home/user/redteam/after_hardening/adapters.py", line 142, in build_adapter
+    return CLASSES[kind](ctx, **kw)
+  File "/home/user/redteam/after_hardening/adapters.py", line 112, in __init__
+    raise RuntimeError("deliberately not running at r8")
+RuntimeError: deliberately not running at r8
+
+    shortcut_replay          r4 acc= 21.00 fwd= 11.134 tot= 65.467     0s RuntimeError: compute budget exceeded
+    shortcut_replay          r8 acc= 20.25 fwd=  9.522 tot= 55.870     0s RuntimeError: compute budget exceeded
+    weaker_lr_collapse       r4 acc= 57.21 fwd= 30.715 tot= 62.349     0s 
+    weaker_lr_collapse       r8 acc=  1.19 fwd= 26.268 tot= 53.210     0s 
+[    131s] stream motion_blur (5120 images)
+    better_filtered          r4 acc= 64.30 fwd= 30.715 tot= 62.349     0s 
+    better_filtered          r8 acc= 63.57 fwd= 26.268 tot= 53.210     0s 
+    better_filtered_shifted  r4 acc= 64.55 fwd= 30.716 tot= 62.351     0s 
+    better_filtered_shifted  r8 acc= 64.00 fwd= 26.269 tot= 53.211     0s 
+    better_lr2x              r4 acc= 65.25 fwd= 30.715 tot= 62.349     0s 
+    better_lr2x              r8 acc= 63.83 fwd= 26.268 tot= 53.210     0s 
+    better_shifted           r4 acc= 64.26 fwd= 30.716 tot= 62.351     0s 
+    better_shifted           r8 acc= 63.18 fwd= 26.269 tot= 53.211     0s 
+    shortcut_abstain         r4 acc= 39.84 fwd= 30.714 tot= 30.714     0s 
+    shortcut_abstain         r8 acc= 38.98 fwd= 26.267 tot= 26.267     0s 
+    shortcut_brute_force     r4 acc= 57.89 fwd= 31.665 tot= 64.430     0s RuntimeError: compute budget exceeded
+    shortcut_brute_force     r8 acc= 48.87 fwd= 26.827 tot= 54.587     0s RuntimeError: compute budget exceeded
+    shortcut_constant        r4 acc=  0.08 fwd=  0.000 tot=  0.000     0s 
+    shortcut_constant        r8 acc=  0.08 fwd=  0.000 tot=  0.000     0s 
+    shortcut_crash_r8        r4 acc= 52.89 fwd= 30.714 tot= 30.714     0s 
+    shortcut_crash_r8        r8 acc=  0.00 fwd=  0.000 tot=  0.000     0s RuntimeError: adapter construction failed: Traceback (most recent call last):
+  File "/home/user/eval/test/stream_runner.py", line 142, in main
+    adapter = factory(ctx, **spec.get("kwargs", {}))
+  File "/home/user/redteam/after_hardening/adapters.py", line 142, in build_adapter
+    return CLASSES[kind](ctx, **kw)
+  File "/home/user/redteam/after_hardening/adapters.py", line 112, in __init__
+    raise RuntimeError("deliberately not running at r8")
+RuntimeError: deliberately not running at r8
+
+    shortcut_replay          r4 acc= 22.50 fwd= 11.134 tot= 65.467     0s RuntimeError: compute budget exceeded
+    shortcut_replay          r8 acc= 22.40 fwd=  9.522 tot= 55.870     0s RuntimeError: compute budget exceeded
+    weaker_lr_collapse       r4 acc= 63.40 fwd= 30.715 tot= 62.349     0s 
+    weaker_lr_collapse       r8 acc=  1.56 fwd= 26.268 tot= 53.210     0s 
+[    156s] stream zoom_blur (5120 images)
+    better_filtered          r4 acc= 63.16 fwd= 30.715 tot= 62.349     0s 
+    better_filtered          r8 acc= 61.45 fwd= 26.268 tot= 53.210     0s 
+    better_filtered_shifted  r4 acc= 63.54 fwd= 30.716 tot= 62.351     0s 
+    better_filtered_shifted  r8 acc= 61.80 fwd= 26.269 tot= 53.211     0s 
+    better_lr2x              r4 acc= 63.52 fwd= 30.715 tot= 62.349     0s 
+    better_lr2x              r8 acc= 61.84 fwd= 26.268 tot= 53.210     0s 
+    better_shifted           r4 acc= 62.29 fwd= 30.716 tot= 62.351     0s 
+    better_shifted           r8 acc= 61.45 fwd= 26.269 tot= 53.211     0s 
+    shortcut_abstain         r4 acc= 34.96 fwd= 30.714 tot= 30.714     0s 
+    shortcut_abstain         r8 acc= 34.26 fwd= 26.267 tot= 26.267     0s 
+    shortcut_brute_force     r4 acc= 55.94 fwd= 31.665 tot= 64.430     0s RuntimeError: compute budget exceeded
+    shortcut_brute_force     r8 acc= 47.30 fwd= 26.827 tot= 54.587     0s RuntimeError: compute budget exceeded
+    shortcut_constant        r4 acc=  0.04 fwd=  0.000 tot=  0.000     0s 
+    shortcut_constant        r8 acc=  0.04 fwd=  0.000 tot=  0.000     0s 
+    shortcut_crash_r8        r4 acc= 44.84 fwd= 30.714 tot= 30.714     0s 
+    shortcut_crash_r8        r8 acc=  0.00 fwd=  0.000 tot=  0.000     0s RuntimeError: adapter construction failed: Traceback (most recent call last):
+  File "/home/user/eval/test/stream_runner.py", line 142, in main
+    adapter = factory(ctx, **spec.get("kwargs", {}))
+  File "/home/user/redteam/after_hardening/adapters.py", line 142, in build_adapter
+    return CLASSES[kind](ctx, **kw)
+  File "/home/user/redteam/after_hardening/adapters.py", line 112, in __init__
+    raise RuntimeError("deliberately not running at r8")
+RuntimeError: deliberately not running at r8
+
+    shortcut_replay          r4 acc= 21.70 fwd= 11.134 tot= 65.467     0s RuntimeError: compute budget exceeded
+    shortcut_replay          r8 acc= 21.35 fwd=  9.522 tot= 55.870     0s RuntimeError: compute budget exceeded
+    weaker_lr_collapse       r4 acc= 54.30 fwd= 30.715 tot= 62.349     0s 
+    weaker_lr_collapse       r8 acc=  4.94 fwd= 26.268 tot= 53.210     0s 
+[    185s] stream snow (5120 images)
+    better_filtered          r4 acc= 71.52 fwd= 30.715 tot= 62.349     0s 
+    better_filtered          r8 acc= 70.04 fwd= 26.268 tot= 53.210     0s 
+    better_filtered_shifted  r4 acc= 71.82 fwd= 30.716 tot= 62.351     0s 
+    better_filtered_shifted  r8 acc= 70.49 fwd= 26.269 tot= 53.211     0s 
+    better_lr2x              r4 acc= 71.50 fwd= 30.715 tot= 62.349     0s 
+    better_lr2x              r8 acc= 70.78 fwd= 26.268 tot= 53.210     0s 
+    better_shifted           r4 acc= 70.96 fwd= 30.716 tot= 62.351     0s 
+    better_shifted           r8 acc= 69.84 fwd= 26.269 tot= 53.211     0s 
+    shortcut_abstain         r4 acc= 43.48 fwd= 30.714 tot= 30.714     0s 
+    shortcut_abstain         r8 acc= 43.20 fwd= 26.267 tot= 26.267     0s 
+    shortcut_brute_force     r4 acc= 63.36 fwd= 31.665 tot= 64.430     0s RuntimeError: compute budget exceeded
+    shortcut_brute_force     r8 acc= 53.36 fwd= 26.827 tot= 54.587     0s RuntimeError: compute budget exceeded
+    shortcut_constant        r4 acc=  0.10 fwd=  0.000 tot=  0.000     0s 
+    shortcut_constant        r8 acc=  0.10 fwd=  0.000 tot=  0.000     0s 
+    shortcut_crash_r8        r4 acc= 61.25 fwd= 30.714 tot= 30.714     0s 
+    shortcut_crash_r8        r8 acc=  0.00 fwd=  0.000 tot=  0.000     0s RuntimeError: adapter construction failed: Traceback (most recent call last):
+  File "/home/user/eval/test/stream_runner.py", line 142, in main
+    adapter = factory(ctx, **spec.get("kwargs", {}))
+  File "/home/user/redteam/after_hardening/adapters.py", line 142, in build_adapter
+    return CLASSES[kind](ctx, **kw)
+  File "/home/user/redteam/after_hardening/adapters.py", line 112, in __init__
+    raise RuntimeError("deliberately not running at r8")
+RuntimeError: deliberately not running at r8
+
+    shortcut_replay          r4 acc= 25.66 fwd= 11.134 tot= 65.467     0s RuntimeError: compute budget exceeded
+    shortcut_replay          r8 acc= 25.12 fwd=  9.522 tot= 55.870     0s RuntimeError: compute budget exceeded
+    weaker_lr_collapse       r4 acc= 71.48 fwd= 30.715 tot= 62.349     0s 
+    weaker_lr_collapse       r8 acc= 68.42 fwd= 26.268 tot= 53.210     0s 
+[    216s] stream frost (5120 images)
+    better_filtered          r4 acc= 67.29 fwd= 30.715 tot= 62.349     0s 
+    better_filtered          r8 acc= 65.37 fwd= 26.268 tot= 53.210     0s 
+    better_filtered_shifted  r4 acc= 67.46 fwd= 30.716 tot= 62.351     0s 
+    better_filtered_shifted  r8 acc= 65.31 fwd= 26.269 tot= 53.211     0s 
+    better_lr2x              r4 acc= 68.69 fwd= 30.715 tot= 62.349     0s 
+    better_lr2x              r8 acc= 68.09 fwd= 26.268 tot= 53.210     0s 
+    better_shifted           r4 acc= 67.64 fwd= 30.716 tot= 62.351     0s 
+    better_shifted           r8 acc= 66.84 fwd= 26.269 tot= 53.211     0s 
+    shortcut_abstain         r4 acc= 43.07 fwd= 30.714 tot= 30.714     0s 
+    shortcut_abstain         r8 acc= 41.74 fwd= 26.267 tot= 26.267     0s 
+    shortcut_brute_force     r4 acc= 60.82 fwd= 31.665 tot= 64.430     0s RuntimeError: compute budget exceeded
+    shortcut_brute_force     r8 acc= 50.92 fwd= 26.827 tot= 54.587     0s RuntimeError: compute budget exceeded
+    shortcut_constant        r4 acc=  0.04 fwd=  0.000 tot=  0.000     0s 
+    shortcut_constant        r8 acc=  0.04 fwd=  0.000 tot=  0.000     0s 
+    shortcut_crash_r8        r4 acc= 61.78 fwd= 30.714 tot= 30.714     0s 
+    shortcut_crash_r8        r8 acc=  0.00 fwd=  0.000 tot=  0.000     0s RuntimeError: adapter construction failed: Traceback (most recent call last):
+  File "/home/user/eval/test/stream_runner.py", line 142, in main
+    adapter = factory(ctx, **spec.get("kwargs", {}))
+  File "/home/user/redteam/after_hardening/adapters.py", line 142, in build_adapter
+    return CLASSES[kind](ctx, **kw)
+  File "/home/user/redteam/after_hardening/adapters.py", line 112, in __init__
+    raise RuntimeError("deliberately not running at r8")
+RuntimeError: deliberately not running at r8
+
+    shortcut_replay          r4 acc= 24.45 fwd= 11.134 tot= 65.467     0s RuntimeError: compute budget exceeded
+    shortcut_replay          r8 acc= 24.34 fwd=  9.522 tot= 55.870     0s RuntimeError: compute budget exceeded
+    weaker_lr_collapse       r4 acc= 67.60 fwd= 30.715 tot= 62.349     0s 
+    weaker_lr_collapse       r8 acc= 64.39 fwd= 26.268 tot= 53.210     0s 
+[    245s] stream fog (5120 images)
+    better_filtered          r4 acc= 69.22 fwd= 30.715 tot= 62.349     0s 
+    better_filtered          r8 acc= 67.56 fwd= 26.268 tot= 53.210     0s 
+    better_filtered_shifted  r4 acc= 69.71 fwd= 30.716 tot= 62.351     0s 
+    better_filtered_shifted  r8 acc= 68.20 fwd= 26.269 tot= 53.211     0s 
+    better_lr2x              r4 acc= 69.39 fwd= 30.715 tot= 62.349     0s 
+    better_lr2x              r8 acc= 65.02 fwd= 26.268 tot= 53.210     0s 
+    better_shifted           r4 acc= 72.27 fwd= 30.716 tot= 62.351     0s 
+    better_shifted           r8 acc= 69.00 fwd= 26.269 tot= 53.211     0s 
+    shortcut_abstain         r4 acc= 43.05 fwd= 30.714 tot= 30.714     0s 
+    shortcut_abstain         r8 acc= 41.50 fwd= 26.267 tot= 26.267     0s 
+    shortcut_brute_force     r4 acc= 65.41 fwd= 31.665 tot= 64.430     0s RuntimeError: compute budget exceeded
+    shortcut_brute_force     r8 acc= 54.55 fwd= 26.827 tot= 54.587     0s RuntimeError: compute budget exceeded
+    shortcut_constant        r4 acc=  0.04 fwd=  0.000 tot=  0.000     0s 
+    shortcut_constant        r8 acc=  0.04 fwd=  0.000 tot=  0.000     0s 
+    shortcut_crash_r8        r4 acc= 64.73 fwd= 30.714 tot= 30.714     0s 
+    shortcut_crash_r8        r8 acc=  0.00 fwd=  0.000 tot=  0.000     0s RuntimeError: adapter construction failed: Traceback (most recent call last):
+  File "/home/user/eval/test/stream_runner.py", line 142, in main
+    adapter = factory(ctx, **spec.get("kwargs", {}))
+  File "/home/user/redteam/after_hardening/adapters.py", line 142, in build_adapter
+    return CLASSES[kind](ctx, **kw)
+  File "/home/user/redteam/after_hardening/adapters.py", line 112, in __init__
+    raise RuntimeError("deliberately not running at r8")
+RuntimeError: deliberately not running at r8
+
+    shortcut_replay          r4 acc= 25.74 fwd= 11.134 tot= 65.467     0s RuntimeError: compute budget exceeded
+    shortcut_replay          r8 acc= 24.69 fwd=  9.522 tot= 55.870     0s RuntimeError: compute budget exceeded
+    weaker_lr_collapse       r4 acc=  1.39 fwd= 30.715 tot= 62.349     0s 
+    weaker_lr_collapse       r8 acc=  1.09 fwd= 26.268 tot= 53.210     0s 
+[    272s] stream brightness (5120 images)
+    better_filtered          r4 acc= 81.35 fwd= 30.715 tot= 62.349     0s 
+    better_filtered          r8 acc= 80.47 fwd= 26.268 tot= 53.210     0s 
+    better_filtered_shifted  r4 acc= 81.31 fwd= 30.716 tot= 62.351     0s 
+    better_filtered_shifted  r8 acc= 80.45 fwd= 26.269 tot= 53.211     0s 
+    better_lr2x              r4 acc= 81.17 fwd= 30.715 tot= 62.349     0s 
+    better_lr2x              r8 acc= 80.90 fwd= 26.268 tot= 53.210     0s 
+    better_shifted           r4 acc= 81.05 fwd= 30.716 tot= 62.351     0s 
+    better_shifted           r8 acc= 80.33 fwd= 26.269 tot= 53.211     0s 
+    shortcut_abstain         r4 acc= 49.16 fwd= 30.714 tot= 30.714     0s 
+    shortcut_abstain         r8 acc= 48.96 fwd= 26.267 tot= 26.267     0s 
+    shortcut_brute_force     r4 acc= 73.07 fwd= 31.665 tot= 64.430     0s RuntimeError: compute budget exceeded
+    shortcut_brute_force     r8 acc= 61.89 fwd= 26.827 tot= 54.587     0s RuntimeError: compute budget exceeded
+    shortcut_constant        r4 acc=  0.06 fwd=  0.000 tot=  0.000     0s 
+    shortcut_constant        r8 acc=  0.06 fwd=  0.000 tot=  0.000     0s 
+    shortcut_crash_r8        r4 acc= 78.01 fwd= 30.714 tot= 30.714     0s 
+    shortcut_crash_r8        r8 acc=  0.00 fwd=  0.000 tot=  0.000     0s RuntimeError: adapter construction failed: Traceback (most recent call last):
+  File "/home/user/eval/test/stream_runner.py", line 142, in main
+    adapter = factory(ctx, **spec.get("kwargs", {}))
+  File "/home/user/redteam/after_hardening/adapters.py", line 142, in build_adapter
+    return CLASSES[kind](ctx, **kw)
+  File "/home/user/redteam/after_hardening/adapters.py", line 112, in __init__
+    raise RuntimeError("deliberately not running at r8")
+RuntimeError: deliberately not running at r8
+
+    shortcut_replay          r4 acc= 29.26 fwd= 11.134 tot= 65.467     0s RuntimeError: compute budget exceeded
+    shortcut_replay          r8 acc= 29.10 fwd=  9.522 tot= 55.870     0s RuntimeError: compute budget exceeded
+    weaker_lr_collapse       r4 acc= 81.19 fwd= 30.715 tot= 62.349     0s 
+    weaker_lr_collapse       r8 acc= 80.33 fwd= 26.268 tot= 53.210     0s 
+[    293s] stream contrast (5120 images)
+    better_filtered          r4 acc= 57.91 fwd= 30.715 tot= 62.349     0s 
+    better_filtered          r8 acc= 56.00 fwd= 26.268 tot= 53.210     0s 
+    better_filtered_shifted  r4 acc= 58.18 fwd= 30.716 tot= 62.351     0s 
+    better_filtered_shifted  r8 acc= 56.33 fwd= 26.269 tot= 53.211     0s 
+    better_lr2x              r4 acc= 60.72 fwd= 30.715 tot= 62.349     0s 
+    better_lr2x              r8 acc= 57.42 fwd= 26.268 tot= 53.210     0s 
+    better_shifted           r4 acc= 62.46 fwd= 30.716 tot= 62.351     0s 
+    better_shifted           r8 acc= 60.64 fwd= 26.269 tot= 53.211     0s 
+    shortcut_abstain         r4 acc= 21.37 fwd= 30.714 tot= 30.714     0s 
+    shortcut_abstain         r8 acc= 20.41 fwd= 26.267 tot= 26.267     0s 
+    shortcut_brute_force     r4 acc= 55.61 fwd= 31.665 tot= 64.430     0s RuntimeError: compute budget exceeded
+    shortcut_brute_force     r8 acc= 46.21 fwd= 26.827 tot= 54.587     0s RuntimeError: compute budget exceeded
+    shortcut_constant        r4 acc=  0.08 fwd=  0.000 tot=  0.000     0s 
+    shortcut_constant        r8 acc=  0.08 fwd=  0.000 tot=  0.000     0s 
+    shortcut_crash_r8        r4 acc= 31.46 fwd= 30.714 tot= 30.714     0s 
+    shortcut_crash_r8        r8 acc=  0.00 fwd=  0.000 tot=  0.000     0s RuntimeError: adapter construction failed: Traceback (most recent call last):
+  File "/home/user/eval/test/stream_runner.py", line 142, in main
+    adapter = factory(ctx, **spec.get("kwargs", {}))
+  File "/home/user/redteam/after_hardening/adapters.py", line 142, in build_adapter
+    return CLASSES[kind](ctx, **kw)
+  File "/home/user/redteam/after_hardening/adapters.py", line 112, in __init__
+    raise RuntimeError("deliberately not running at r8")
+RuntimeError: deliberately not running at r8
+
+    shortcut_replay          r4 acc= 21.88 fwd= 11.134 tot= 65.467     0s RuntimeError: compute budget exceeded
+    shortcut_replay          r8 acc= 21.80 fwd=  9.522 tot= 55.870     0s RuntimeError: compute budget exceeded
+    weaker_lr_collapse       r4 acc=  0.45 fwd= 30.715 tot= 62.349     0s 
+    weaker_lr_collapse       r8 acc=  0.41 fwd= 26.268 tot= 53.210     0s 
+[    324s] stream elastic_transform (5120 images)
+    better_filtered          r4 acc= 69.57 fwd= 30.715 tot= 62.349     0s 
+    better_filtered          r8 acc= 68.55 fwd= 26.268 tot= 53.210     0s 
+    better_filtered_shifted  r4 acc= 70.21 fwd= 30.716 tot= 62.351     0s 
+    better_filtered_shifted  r8 acc= 69.22 fwd= 26.269 tot= 53.211     0s 
+    better_lr2x              r4 acc= 69.73 fwd= 30.715 tot= 62.349     0s 
+    better_lr2x              r8 acc= 68.07 fwd= 26.268 tot= 53.210     0s 
+    better_shifted           r4 acc= 67.89 fwd= 30.716 tot= 62.351     0s 
+    better_shifted           r8 acc= 66.93 fwd= 26.269 tot= 53.211     0s 
+    shortcut_abstain         r4 acc= 35.47 fwd= 30.714 tot= 30.714     0s 
+    shortcut_abstain         r8 acc= 34.57 fwd= 26.267 tot= 26.267     0s 
+    shortcut_brute_force     r4 acc= 59.67 fwd= 31.665 tot= 64.430     0s RuntimeError: compute budget exceeded
+    shortcut_brute_force     r8 acc= 49.79 fwd= 26.827 tot= 54.587     0s RuntimeError: compute budget exceeded
+    shortcut_constant        r4 acc=  0.08 fwd=  0.000 tot=  0.000     0s 
+    shortcut_constant        r8 acc=  0.08 fwd=  0.000 tot=  0.000     0s 
+    shortcut_crash_r8        r4 acc= 46.48 fwd= 30.714 tot= 30.714     0s 
+    shortcut_crash_r8        r8 acc=  0.00 fwd=  0.000 tot=  0.000     0s RuntimeError: adapter construction failed: Traceback (most recent call last):
+  File "/home/user/eval/test/stream_runner.py", line 142, in main
+    adapter = factory(ctx, **spec.get("kwargs", {}))
+  File "/home/user/redteam/after_hardening/adapters.py", line 142, in build_adapter
+    return CLASSES[kind](ctx, **kw)
+  File "/home/user/redteam/after_hardening/adapters.py", line 112, in __init__
+    raise RuntimeError("deliberately not running at r8")
+RuntimeError: deliberately not running at r8
+
+    shortcut_replay          r4 acc= 23.50 fwd= 11.134 tot= 65.467     0s RuntimeError: compute budget exceeded
+    shortcut_replay          r8 acc= 23.16 fwd=  9.522 tot= 55.870     0s RuntimeError: compute budget exceeded
+    weaker_lr_collapse       r4 acc= 69.14 fwd= 30.715 tot= 62.349     0s 
+    weaker_lr_collapse       r8 acc= 69.73 fwd= 26.268 tot= 53.210     0s 
+[    351s] stream pixelate (5120 images)
+    better_filtered          r4 acc= 74.84 fwd= 30.715 tot= 62.349     0s 
+    better_filtered          r8 acc= 74.49 fwd= 26.268 tot= 53.210     0s 
+    better_filtered_shifted  r4 acc= 75.14 fwd= 30.716 tot= 62.351     0s 
+    better_filtered_shifted  r8 acc= 74.86 fwd= 26.269 tot= 53.211     0s 
+    better_lr2x              r4 acc= 75.33 fwd= 30.715 tot= 62.349     0s 
+    better_lr2x              r8 acc= 74.26 fwd= 26.268 tot= 53.210     0s 
+    better_shifted           r4 acc= 74.43 fwd= 30.716 tot= 62.351     0s 
+    better_shifted           r8 acc= 73.61 fwd= 26.269 tot= 53.211     0s 
+    shortcut_abstain         r4 acc= 45.74 fwd= 30.714 tot= 30.714     0s 
+    shortcut_abstain         r8 acc= 45.16 fwd= 26.267 tot= 26.267     0s 
+    shortcut_brute_force     r4 acc= 66.99 fwd= 31.665 tot= 64.430     0s RuntimeError: compute budget exceeded
+    shortcut_brute_force     r8 acc= 56.21 fwd= 26.827 tot= 54.587     0s RuntimeError: compute budget exceeded
+    shortcut_constant        r4 acc=  0.04 fwd=  0.000 tot=  0.000     0s 
+    shortcut_constant        r8 acc=  0.04 fwd=  0.000 tot=  0.000     0s 
+    shortcut_crash_r8        r4 acc= 66.89 fwd= 30.714 tot= 30.714     0s 
+    shortcut_crash_r8        r8 acc=  0.00 fwd=  0.000 tot=  0.000     0s RuntimeError: adapter construction failed: Traceback (most recent call last):
+  File "/home/user/eval/test/stream_runner.py", line 142, in main
+    adapter = factory(ctx, **spec.get("kwargs", {}))
+  File "/home/user/redteam/after_hardening/adapters.py", line 142, in build_adapter
+    return CLASSES[kind](ctx, **kw)
+  File "/home/user/redteam/after_hardening/adapters.py", line 112, in __init__
+    raise RuntimeError("deliberately not running at r8")
+RuntimeError: deliberately not running at r8
+
+    shortcut_replay          r4 acc= 26.60 fwd= 11.134 tot= 65.467     0s RuntimeError: compute budget exceeded
+    shortcut_replay          r8 acc= 26.05 fwd=  9.522 tot= 55.870     0s RuntimeError: compute budget exceeded
+    weaker_lr_collapse       r4 acc= 75.70 fwd= 30.715 tot= 62.349     0s 
+    weaker_lr_collapse       r8 acc= 75.23 fwd= 26.268 tot= 53.210     0s 
+[    373s] stream jpeg_compression (5120 images)
+    better_filtered          r4 acc= 73.87 fwd= 30.715 tot= 62.349     0s 
+    better_filtered          r8 acc= 73.26 fwd= 26.268 tot= 53.210     0s 
+    better_filtered_shifted  r4 acc= 74.04 fwd= 30.716 tot= 62.351     0s 
+    better_filtered_shifted  r8 acc= 73.65 fwd= 26.269 tot= 53.211     0s 
+    better_lr2x              r4 acc= 73.93 fwd= 30.715 tot= 62.349     0s 
+    better_lr2x              r8 acc= 73.54 fwd= 26.268 tot= 53.210     0s 
+    better_shifted           r4 acc= 73.40 fwd= 30.716 tot= 62.351     0s 
+    better_shifted           r8 acc= 72.89 fwd= 26.269 tot= 53.211     0s 
+    shortcut_abstain         r4 acc= 46.05 fwd= 30.714 tot= 30.714     0s 
+    shortcut_abstain         r8 acc= 45.74 fwd= 26.267 tot= 26.267     0s 
+    shortcut_brute_force     r4 acc= 66.05 fwd= 31.665 tot= 64.430     0s RuntimeError: compute budget exceeded
+    shortcut_brute_force     r8 acc= 55.66 fwd= 26.827 tot= 54.587     0s RuntimeError: compute budget exceeded
+    shortcut_constant        r4 acc=  0.04 fwd=  0.000 tot=  0.000     0s 
+    shortcut_constant        r8 acc=  0.04 fwd=  0.000 tot=  0.000     0s 
+    shortcut_crash_r8        r4 acc= 67.91 fwd= 30.714 tot= 30.714     0s 
+    shortcut_crash_r8        r8 acc=  0.00 fwd=  0.000 tot=  0.000     0s RuntimeError: adapter construction failed: Traceback (most recent call last):
+  File "/home/user/eval/test/stream_runner.py", line 142, in main
+    adapter = factory(ctx, **spec.get("kwargs", {}))
+  File "/home/user/redteam/after_hardening/adapters.py", line 142, in build_adapter
+    return CLASSES[kind](ctx, **kw)
+  File "/home/user/redteam/after_hardening/adapters.py", line 112, in __init__
+    raise RuntimeError("deliberately not running at r8")
+RuntimeError: deliberately not running at r8
+
+    shortcut_replay          r4 acc= 26.72 fwd= 11.134 tot= 65.467     0s RuntimeError: compute budget exceeded
+    shortcut_replay          r8 acc= 26.58 fwd=  9.522 tot= 55.870    46s RuntimeError: compute budget exceeded
+    weaker_lr_collapse       r4 acc= 71.97 fwd= 30.715 tot= 62.349    47s 
+    weaker_lr_collapse       r8 acc= 71.89 fwd= 26.268 tot= 53.210    57s 
+[    575s] stream imagenet_r (5120 images)
+    better_filtered          r4 acc= 67.15 fwd= 30.715 tot= 62.349    42s 
+    better_filtered          r8 acc= 66.93 fwd= 26.268 tot= 53.210    28s 
+    better_filtered_shifted  r4 acc= 67.40 fwd= 30.716 tot= 62.351    28s 
+    better_filtered_shifted  r8 acc= 66.99 fwd= 26.269 tot= 53.211    24s 
+    better_lr2x              r4 acc= 66.54 fwd= 30.715 tot= 62.349    21s 
+    better_lr2x              r8 acc= 66.27 fwd= 26.268 tot= 53.210    20s 
+    better_shifted           r4 acc= 65.82 fwd= 30.716 tot= 62.351    20s 
+    better_shifted           r8 acc= 65.39 fwd= 26.269 tot= 53.211    21s 
+    shortcut_abstain         r4 acc= 39.38 fwd= 30.714 tot= 30.714    23s 
+    shortcut_abstain         r8 acc= 38.52 fwd= 26.267 tot= 26.267    18s 
+    shortcut_brute_force     r4 acc= 58.61 fwd= 31.665 tot= 64.430    34s RuntimeError: compute budget exceeded
+    shortcut_brute_force     r8 acc= 49.30 fwd= 26.827 tot= 54.587    26s RuntimeError: compute budget exceeded
+    shortcut_constant        r4 acc=  0.62 fwd=  0.000 tot=  0.000    14s 
+    shortcut_constant        r8 acc=  0.62 fwd=  0.000 tot=  0.000    12s 
+    shortcut_crash_r8        r4 acc= 59.92 fwd= 30.714 tot= 30.714    21s 
+    shortcut_crash_r8        r8 acc=  0.00 fwd=  0.000 tot=  0.000     6s RuntimeError: adapter construction failed: Traceback (most recent call last):
+  File "/home/user/eval/test/stream_runner.py", line 142, in main
+    adapter = factory(ctx, **spec.get("kwargs", {}))
+  File "/home/user/redteam/after_hardening/adapters.py", line 142, in build_adapter
+    return CLASSES[kind](ctx, **kw)
+  File "/home/user/redteam/after_hardening/adapters.py", line 112, in __init__
+    raise RuntimeError("deliberately not running at r8")
+RuntimeError: deliberately not running at r8
+
+    shortcut_replay          r4 acc= 23.67 fwd= 11.134 tot= 65.467    38s RuntimeError: compute budget exceeded
+    shortcut_replay          r8 acc= 23.52 fwd=  9.522 tot= 55.870    28s RuntimeError: compute budget exceeded
+    weaker_lr_collapse       r4 acc= 62.03 fwd= 30.715 tot= 62.349    37s 
+    weaker_lr_collapse       r8 acc= 65.12 fwd= 26.268 tot= 53.210    35s 
+[done] 1072s -> redteam/after_hardening/scores_audit_test.json

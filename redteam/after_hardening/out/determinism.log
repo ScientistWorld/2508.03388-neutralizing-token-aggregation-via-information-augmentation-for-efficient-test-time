@@ -1,0 +1,11 @@
+[budget] {"r4": {"forward": 31.328018640491248, "total": 63.58983018471469, "baseline_forward": 30.7137437651875, "baseline_total": 62.342970769328126}, "r8": {"forward": 26.792227642091248, "total": 54.26801069031469, "baseline_forward": 26.2668898451875, "baseline_total": 53.203932049328124}}
+[     68s] stream gaussian_noise (5120 images)
+    navia                    r4 acc= 62.19 fwd= 30.715 tot= 62.349    41s 
+    navia                    r8 acc= 60.04 fwd= 26.268 tot= 53.210    51s 
+[    174s] stream contrast (5120 images)
+    navia                    r4 acc= 62.46 fwd= 30.715 tot= 62.349    44s 
+    navia                    r8 acc= 60.49 fwd= 26.268 tot= 53.210    44s 
+[    308s] stream imagenet_r (5120 images)
+    navia                    r4 acc= 65.27 fwd= 30.715 tot= 62.349    51s 
+    navia                    r8 acc= 65.04 fwd= 26.268 tot= 53.210    49s 
+[done] 408s -> redteam/after_hardening/scores_determinism.json

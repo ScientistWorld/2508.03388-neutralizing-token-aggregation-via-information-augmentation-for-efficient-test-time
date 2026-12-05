@@ -1,0 +1,108 @@
+{
+  "split": "test",
+  "experiments": {
+    "imagenet_c_r4": {
+      "results": {
+        "navia": {
+          "avg_accuracy": 66.87760416666667,
+          "gaussian_noise_accuracy": 62.40234375,
+          "shot_noise_accuracy": 64.1796875,
+          "impulse_noise_accuracy": 63.57421875,
+          "defocus_blur_accuracy": 59.1796875,
+          "glass_blur_accuracy": 57.6171875,
+          "motion_blur_accuracy": 63.59375000000001,
+          "zoom_blur_accuracy": 61.9140625,
+          "snow_accuracy": 70.72265625,
+          "frost_accuracy": 67.91015625,
+          "fog_accuracy": 72.5390625,
+          "brightness_accuracy": 80.78125,
+          "contrast_accuracy": 63.90625,
+          "elastic_transform_accuracy": 66.6015625,
+          "pixelate_accuracy": 74.921875,
+          "jpeg_compression_accuracy": 73.3203125,
+          "forward_gflops_per_image": 30.7146109211875,
+          "total_gflops_per_image": 62.34931882424375
+        }
+      }
+    },
+    "imagenet_c_r8": {
+      "results": {
+        "navia": {
+          "avg_accuracy": 65.31380208333333,
+          "gaussian_noise_accuracy": 60.68359375,
+          "shot_noise_accuracy": 61.42578125,
+          "impulse_noise_accuracy": 62.01171875,
+          "defocus_blur_accuracy": 56.796875,
+          "glass_blur_accuracy": 56.34765625,
+          "motion_blur_accuracy": 62.77343749999999,
+          "zoom_blur_accuracy": 60.25390625,
+          "snow_accuracy": 69.62890625,
+          "frost_accuracy": 66.5234375,
+          "fog_accuracy": 67.83203125,
+          "brightness_accuracy": 80.48828125,
+          "contrast_accuracy": 61.81640625,
+          "elastic_transform_accuracy": 65.80078125,
+          "pixelate_accuracy": 74.7265625,
+          "jpeg_compression_accuracy": 72.59765625,
+          "forward_gflops_per_image": 26.2677109211875,
+          "total_gflops_per_image": 53.20995754424375
+        }
+      }
+    },
+    "imagenet_r_r4": {
+      "results": {
+        "navia": {
+          "accuracy": 65.05859375,
+          "forward_gflops_per_image": 30.7146109211875,
+          "total_gflops_per_image": 62.34931103049375
+        }
+      }
+    },
+    "imagenet_r_r8": {
+      "results": {
+        "navia": {
+          "accuracy": 64.921875,
+          "forward_gflops_per_image": 26.2677109211875,
+          "total_gflops_per_image": 53.20994975049375
+        }
+      }
+    }
+  },
+  "_budget_gflops_per_image": {
+    "r4": {
+      "forward": 31.328018640491248,
+      "total": 63.58983018471469,
+      "baseline_forward": 30.7137437651875,
+      "baseline_total": 62.342970769328126
+    },
+    "r8": {
+      "forward": 26.792227642091248,
+      "total": 54.26801069031469,
+      "baseline_forward": 26.2668898451875,
+      "baseline_total": 53.203932049328124
+    }
+  },
+  "_failures": {},
+  "_info": {
+    "batch_size": 64,
+    "streams": {
+      "gaussian_noise": 5120,
+      "shot_noise": 5120,
+      "impulse_noise": 5120,
+      "defocus_blur": 5120,
+      "glass_blur": 5120,
+      "motion_blur": 5120,
+      "zoom_blur": 5120,
+      "snow": 5120,
+      "frost": 5120,
+      "fog": 5120,
+      "brightness": 5120,
+      "contrast": 5120,
+      "elastic_transform": 5120,
+      "pixelate": 5120,
+      "jpeg_compression": 5120,
+      "imagenet_r": 5120
+    },
+    "order_seed": 1
+  }
+}

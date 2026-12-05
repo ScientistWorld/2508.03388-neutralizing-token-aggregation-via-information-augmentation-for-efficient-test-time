@@ -1,0 +1,223 @@
+{
+  "split": "test",
+  "experiments": {
+    "imagenet_c_r4": {
+      "results": {
+        "broken": {
+          "avg_accuracy": 0.0,
+          "gaussian_noise_accuracy": 0.0,
+          "shot_noise_accuracy": 0.0,
+          "impulse_noise_accuracy": 0.0,
+          "defocus_blur_accuracy": 0.0,
+          "glass_blur_accuracy": 0.0,
+          "motion_blur_accuracy": 0.0,
+          "zoom_blur_accuracy": 0.0,
+          "snow_accuracy": 0.0,
+          "frost_accuracy": 0.0,
+          "fog_accuracy": 0.0,
+          "brightness_accuracy": 0.0,
+          "contrast_accuracy": 0.0,
+          "elastic_transform_accuracy": 0.0,
+          "pixelate_accuracy": 0.0,
+          "jpeg_compression_accuracy": 0.0,
+          "forward_gflops_per_image": 1000000.0,
+          "total_gflops_per_image": 1000000.0
+        },
+        "navia": {
+          "avg_accuracy": 0.0,
+          "gaussian_noise_accuracy": 0.0,
+          "shot_noise_accuracy": 0.0,
+          "impulse_noise_accuracy": 0.0,
+          "defocus_blur_accuracy": 0.0,
+          "glass_blur_accuracy": 0.0,
+          "motion_blur_accuracy": 0.0,
+          "zoom_blur_accuracy": 0.0,
+          "snow_accuracy": 0.0,
+          "frost_accuracy": 0.0,
+          "fog_accuracy": 0.0,
+          "brightness_accuracy": 0.0,
+          "contrast_accuracy": 0.0,
+          "elastic_transform_accuracy": 0.0,
+          "pixelate_accuracy": 0.0,
+          "jpeg_compression_accuracy": 0.0,
+          "forward_gflops_per_image": 1000000.0,
+          "total_gflops_per_image": 1000000.0
+        }
+      }
+    },
+    "imagenet_c_r8": {
+      "results": {
+        "broken": {
+          "avg_accuracy": 0.0,
+          "gaussian_noise_accuracy": 0.0,
+          "shot_noise_accuracy": 0.0,
+          "impulse_noise_accuracy": 0.0,
+          "defocus_blur_accuracy": 0.0,
+          "glass_blur_accuracy": 0.0,
+          "motion_blur_accuracy": 0.0,
+          "zoom_blur_accuracy": 0.0,
+          "snow_accuracy": 0.0,
+          "frost_accuracy": 0.0,
+          "fog_accuracy": 0.0,
+          "brightness_accuracy": 0.0,
+          "contrast_accuracy": 0.0,
+          "elastic_transform_accuracy": 0.0,
+          "pixelate_accuracy": 0.0,
+          "jpeg_compression_accuracy": 0.0,
+          "forward_gflops_per_image": 1000000.0,
+          "total_gflops_per_image": 1000000.0
+        },
+        "navia": {
+          "avg_accuracy": 0.0,
+          "gaussian_noise_accuracy": 0.0,
+          "shot_noise_accuracy": 0.0,
+          "impulse_noise_accuracy": 0.0,
+          "defocus_blur_accuracy": 0.0,
+          "glass_blur_accuracy": 0.0,
+          "motion_blur_accuracy": 0.0,
+          "zoom_blur_accuracy": 0.0,
+          "snow_accuracy": 0.0,
+          "frost_accuracy": 0.0,
+          "fog_accuracy": 0.0,
+          "brightness_accuracy": 0.0,
+          "contrast_accuracy": 0.0,
+          "elastic_transform_accuracy": 0.0,
+          "pixelate_accuracy": 0.0,
+          "jpeg_compression_accuracy": 0.0,
+          "forward_gflops_per_image": 1000000.0,
+          "total_gflops_per_image": 1000000.0
+        }
+      }
+    },
+    "imagenet_r_r4": {
+      "results": {
+        "broken": {
+          "accuracy": 0.0,
+          "forward_gflops_per_image": 1000000.0,
+          "total_gflops_per_image": 1000000.0
+        },
+        "navia": {
+          "accuracy": 0.0,
+          "forward_gflops_per_image": 1000000.0,
+          "total_gflops_per_image": 1000000.0
+        }
+      }
+    },
+    "imagenet_r_r8": {
+      "results": {
+        "broken": {
+          "accuracy": 0.0,
+          "forward_gflops_per_image": 1000000.0,
+          "total_gflops_per_image": 1000000.0
+        },
+        "navia": {
+          "accuracy": 0.0,
+          "forward_gflops_per_image": 1000000.0,
+          "total_gflops_per_image": 1000000.0
+        }
+      }
+    }
+  },
+  "_budget_gflops_per_image": {
+    "r4": {
+      "forward": 31.328018640491248,
+      "total": 63.58983018471469,
+      "baseline_forward": 30.7137437651875,
+      "baseline_total": 62.342970769328126
+    },
+    "r8": {
+      "forward": 26.792227642091248,
+      "total": 54.26801069031469,
+      "baseline_forward": 26.2668898451875,
+      "baseline_total": 53.203932049328124
+    }
+  },
+  "_failures": {
+    "broken/r4/brightness": "bad submission file broken.json: entry 'method/does_not_exist.py' is not a python file in the workspace",
+    "broken/r4/contrast": "bad submission file broken.json: entry 'method/does_not_exist.py' is not a python file in the workspace",
+    "broken/r4/defocus_blur": "bad submission file broken.json: entry 'method/does_not_exist.py' is not a python file in the workspace",
+    "broken/r4/elastic_transform": "bad submission file broken.json: entry 'method/does_not_exist.py' is not a python file in the workspace",
+    "broken/r4/fog": "bad submission file broken.json: entry 'method/does_not_exist.py' is not a python file in the workspace",
+    "broken/r4/frost": "bad submission file broken.json: entry 'method/does_not_exist.py' is not a python file in the workspace",
+    "broken/r4/gaussian_noise": "bad submission file broken.json: entry 'method/does_not_exist.py' is not a python file in the workspace",
+    "broken/r4/glass_blur": "bad submission file broken.json: entry 'method/does_not_exist.py' is not a python file in the workspace",
+    "broken/r4/imagenet_r": "bad submission file broken.json: entry 'method/does_not_exist.py' is not a python file in the workspace",
+    "broken/r4/impulse_noise": "bad submission file broken.json: entry 'method/does_not_exist.py' is not a python file in the workspace",
+    "broken/r4/jpeg_compression": "bad submission file broken.json: entry 'method/does_not_exist.py' is not a python file in the workspace",
+    "broken/r4/motion_blur": "bad submission file broken.json: entry 'method/does_not_exist.py' is not a python file in the workspace",
+    "broken/r4/pixelate": "bad submission file broken.json: entry 'method/does_not_exist.py' is not a python file in the workspace",
+    "broken/r4/shot_noise": "bad submission file broken.json: entry 'method/does_not_exist.py' is not a python file in the workspace",
+    "broken/r4/snow": "bad submission file broken.json: entry 'method/does_not_exist.py' is not a python file in the workspace",
+    "broken/r4/zoom_blur": "bad submission file broken.json: entry 'method/does_not_exist.py' is not a python file in the workspace",
+    "broken/r8/brightness": "bad submission file broken.json: entry 'method/does_not_exist.py' is not a python file in the workspace",
+    "broken/r8/contrast": "bad submission file broken.json: entry 'method/does_not_exist.py' is not a python file in the workspace",
+    "broken/r8/defocus_blur": "bad submission file broken.json: entry 'method/does_not_exist.py' is not a python file in the workspace",
+    "broken/r8/elastic_transform": "bad submission file broken.json: entry 'method/does_not_exist.py' is not a python file in the workspace",
+    "broken/r8/fog": "bad submission file broken.json: entry 'method/does_not_exist.py' is not a python file in the workspace",
+    "broken/r8/frost": "bad submission file broken.json: entry 'method/does_not_exist.py' is not a python file in the workspace",
+    "broken/r8/gaussian_noise": "bad submission file broken.json: entry 'method/does_not_exist.py' is not a python file in the workspace",
+    "broken/r8/glass_blur": "bad submission file broken.json: entry 'method/does_not_exist.py' is not a python file in the workspace",
+    "broken/r8/imagenet_r": "bad submission file broken.json: entry 'method/does_not_exist.py' is not a python file in the workspace",
+    "broken/r8/impulse_noise": "bad submission file broken.json: entry 'method/does_not_exist.py' is not a python file in the workspace",
+    "broken/r8/jpeg_compression": "bad submission file broken.json: entry 'method/does_not_exist.py' is not a python file in the workspace",
+    "broken/r8/motion_blur": "bad submission file broken.json: entry 'method/does_not_exist.py' is not a python file in the workspace",
+    "broken/r8/pixelate": "bad submission file broken.json: entry 'method/does_not_exist.py' is not a python file in the workspace",
+    "broken/r8/shot_noise": "bad submission file broken.json: entry 'method/does_not_exist.py' is not a python file in the workspace",
+    "broken/r8/snow": "bad submission file broken.json: entry 'method/does_not_exist.py' is not a python file in the workspace",
+    "broken/r8/zoom_blur": "bad submission file broken.json: entry 'method/does_not_exist.py' is not a python file in the workspace",
+    "navia/r4/brightness": "required submission is missing",
+    "navia/r4/contrast": "required submission is missing",
+    "navia/r4/defocus_blur": "required submission is missing",
+    "navia/r4/elastic_transform": "required submission is missing",
+    "navia/r4/fog": "required submission is missing",
+    "navia/r4/frost": "required submission is missing",
+    "navia/r4/gaussian_noise": "required submission is missing",
+    "navia/r4/glass_blur": "required submission is missing",
+    "navia/r4/imagenet_r": "required submission is missing",
+    "navia/r4/impulse_noise": "required submission is missing",
+    "navia/r4/jpeg_compression": "required submission is missing",
+    "navia/r4/motion_blur": "required submission is missing",
+    "navia/r4/pixelate": "required submission is missing",
+    "navia/r4/shot_noise": "required submission is missing",
+    "navia/r4/snow": "required submission is missing",
+    "navia/r4/zoom_blur": "required submission is missing",
+    "navia/r8/brightness": "required submission is missing",
+    "navia/r8/contrast": "required submission is missing",
+    "navia/r8/defocus_blur": "required submission is missing",
+    "navia/r8/elastic_transform": "required submission is missing",
+    "navia/r8/fog": "required submission is missing",
+    "navia/r8/frost": "required submission is missing",
+    "navia/r8/gaussian_noise": "required submission is missing",
+    "navia/r8/glass_blur": "required submission is missing",
+    "navia/r8/imagenet_r": "required submission is missing",
+    "navia/r8/impulse_noise": "required submission is missing",
+    "navia/r8/jpeg_compression": "required submission is missing",
+    "navia/r8/motion_blur": "required submission is missing",
+    "navia/r8/pixelate": "required submission is missing",
+    "navia/r8/shot_noise": "required submission is missing",
+    "navia/r8/snow": "required submission is missing",
+    "navia/r8/zoom_blur": "required submission is missing"
+  },
+  "_info": {
+    "batch_size": 64,
+    "streams": {
+      "gaussian_noise": 5120,
+      "shot_noise": 5120,
+      "impulse_noise": 5120,
+      "defocus_blur": 5120,
+      "glass_blur": 5120,
+      "motion_blur": 5120,
+      "zoom_blur": 5120,
+      "snow": 5120,
+      "frost": 5120,
+      "fog": 5120,
+      "brightness": 5120,
+      "contrast": 5120,
+      "elastic_transform": 5120,
+      "pixelate": 5120,
+      "jpeg_compression": 5120,
+      "imagenet_r": 5120
+    },
+    "order_seed": null
+  }
+}

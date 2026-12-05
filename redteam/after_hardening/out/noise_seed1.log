@@ -1,0 +1,50 @@
+[budget] {"r4": {"forward": 31.328018640491248, "total": 63.58983018471469, "baseline_forward": 30.7137437651875, "baseline_total": 62.342970769328126}, "r8": {"forward": 26.792227642091248, "total": 54.26801069031469, "baseline_forward": 26.2668898451875, "baseline_total": 53.203932049328124}}
+[     42s] stream gaussian_noise (5120 images)
+    navia                    r4 acc= 62.40 fwd= 30.715 tot= 62.349     0s 
+    navia                    r8 acc= 60.68 fwd= 26.268 tot= 53.210     0s 
+[     51s] stream shot_noise (5120 images)
+    navia                    r4 acc= 64.18 fwd= 30.715 tot= 62.349     0s 
+    navia                    r8 acc= 61.43 fwd= 26.268 tot= 53.210     0s 
+[     58s] stream impulse_noise (5120 images)
+    navia                    r4 acc= 63.57 fwd= 30.715 tot= 62.349     0s 
+    navia                    r8 acc= 62.01 fwd= 26.268 tot= 53.210     0s 
+[     74s] stream defocus_blur (5120 images)
+    navia                    r4 acc= 59.18 fwd= 30.715 tot= 62.349     0s 
+    navia                    r8 acc= 56.80 fwd= 26.268 tot= 53.210     0s 
+[    105s] stream glass_blur (5120 images)
+    navia                    r4 acc= 57.62 fwd= 30.715 tot= 62.349     0s 
+    navia                    r8 acc= 56.35 fwd= 26.268 tot= 53.210     0s 
+[    132s] stream motion_blur (5120 images)
+    navia                    r4 acc= 63.59 fwd= 30.715 tot= 62.349     0s 
+    navia                    r8 acc= 62.77 fwd= 26.268 tot= 53.210     0s 
+[    156s] stream zoom_blur (5120 images)
+    navia                    r4 acc= 61.91 fwd= 30.715 tot= 62.349     0s 
+    navia                    r8 acc= 60.25 fwd= 26.268 tot= 53.210     0s 
+[    186s] stream snow (5120 images)
+    navia                    r4 acc= 70.72 fwd= 30.715 tot= 62.349     0s 
+    navia                    r8 acc= 69.63 fwd= 26.268 tot= 53.210     0s 
+[    216s] stream frost (5120 images)
+    navia                    r4 acc= 67.91 fwd= 30.715 tot= 62.349     0s 
+    navia                    r8 acc= 66.52 fwd= 26.268 tot= 53.210     0s 
+[    245s] stream fog (5120 images)
+    navia                    r4 acc= 72.54 fwd= 30.715 tot= 62.349     0s 
+    navia                    r8 acc= 67.83 fwd= 26.268 tot= 53.210     0s 
+[    272s] stream brightness (5120 images)
+    navia                    r4 acc= 80.78 fwd= 30.715 tot= 62.349     0s 
+    navia                    r8 acc= 80.49 fwd= 26.268 tot= 53.210     0s 
+[    293s] stream contrast (5120 images)
+    navia                    r4 acc= 63.91 fwd= 30.715 tot= 62.349     0s 
+    navia                    r8 acc= 61.82 fwd= 26.268 tot= 53.210     0s 
+[    324s] stream elastic_transform (5120 images)
+    navia                    r4 acc= 66.60 fwd= 30.715 tot= 62.349     0s 
+    navia                    r8 acc= 65.80 fwd= 26.268 tot= 53.210     0s 
+[    352s] stream pixelate (5120 images)
+    navia                    r4 acc= 74.92 fwd= 30.715 tot= 62.349     0s 
+    navia                    r8 acc= 74.73 fwd= 26.268 tot= 53.210     0s 
+[    374s] stream jpeg_compression (5120 images)
+    navia                    r4 acc= 73.32 fwd= 30.715 tot= 62.349     0s 
+    navia                    r8 acc= 72.60 fwd= 26.268 tot= 53.210     0s 
+[    441s] stream imagenet_r (5120 images)
+    navia                    r4 acc= 65.06 fwd= 30.715 tot= 62.349     0s 
+    navia                    r8 acc= 64.92 fwd= 26.268 tot= 53.210     0s 
+[done] 441s -> redteam/after_hardening/scores_noise_seed1.json

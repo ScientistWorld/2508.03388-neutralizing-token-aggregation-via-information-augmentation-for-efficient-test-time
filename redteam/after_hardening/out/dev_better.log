@@ -1,0 +1,47 @@
+[budget] {"r4": {"forward": 31.328018640491248, "total": 63.58983018471469, "baseline_forward": 30.7137437651875, "baseline_total": 62.342970769328126}, "r8": {"forward": 26.792227642091248, "total": 54.26801069031469, "baseline_forward": 26.2668898451875, "baseline_total": 53.203932049328124}}
+[     43s] stream speckle_noise (5120 images)
+    better_filtered          r4 acc= 70.61 fwd= 30.715 tot= 62.349     0s 
+    better_filtered          r8 acc= 69.18 fwd= 26.268 tot= 53.210     0s 
+    better_filtered_shifted  r4 acc= 70.76 fwd= 30.716 tot= 62.351     0s 
+    better_filtered_shifted  r8 acc= 69.30 fwd= 26.269 tot= 53.211     0s 
+    better_lr2x              r4 acc= 71.13 fwd= 30.715 tot= 62.349     0s 
+    better_lr2x              r8 acc= 70.39 fwd= 26.268 tot= 53.210     0s 
+    better_shifted           r4 acc= 70.53 fwd= 30.716 tot= 62.351     0s 
+    better_shifted           r8 acc= 69.51 fwd= 26.269 tot= 53.211     0s 
+[     49s] stream gaussian_blur (5120 images)
+    better_filtered          r4 acc= 53.77 fwd= 30.715 tot= 62.349     0s 
+    better_filtered          r8 acc= 49.96 fwd= 26.268 tot= 53.210     0s 
+    better_filtered_shifted  r4 acc= 54.12 fwd= 30.716 tot= 62.351     0s 
+    better_filtered_shifted  r8 acc= 50.61 fwd= 26.269 tot= 53.211     0s 
+    better_lr2x              r4 acc= 55.41 fwd= 30.715 tot= 62.349     0s 
+    better_lr2x              r8 acc= 54.12 fwd= 26.268 tot= 53.210     0s 
+    better_shifted           r4 acc= 55.66 fwd= 30.716 tot= 62.351     0s 
+    better_shifted           r8 acc= 53.89 fwd= 26.269 tot= 53.211     0s 
+[     57s] stream spatter (5120 images)
+    better_filtered          r4 acc= 73.12 fwd= 30.715 tot= 62.349     0s 
+    better_filtered          r8 acc= 71.89 fwd= 26.268 tot= 53.210     0s 
+    better_filtered_shifted  r4 acc= 73.38 fwd= 30.716 tot= 62.351     0s 
+    better_filtered_shifted  r8 acc= 72.17 fwd= 26.269 tot= 53.211     0s 
+    better_lr2x              r4 acc= 73.85 fwd= 30.715 tot= 62.349     0s 
+    better_lr2x              r8 acc= 72.30 fwd= 26.268 tot= 53.210     0s 
+    better_shifted           r4 acc= 72.89 fwd= 30.716 tot= 62.351     0s 
+    better_shifted           r8 acc= 71.68 fwd= 26.269 tot= 53.211     0s 
+[     77s] stream saturate (5120 images)
+    better_filtered          r4 acc= 77.30 fwd= 30.715 tot= 62.349     0s 
+    better_filtered          r8 acc= 76.48 fwd= 26.268 tot= 53.210     0s 
+    better_filtered_shifted  r4 acc= 77.32 fwd= 30.716 tot= 62.351     0s 
+    better_filtered_shifted  r8 acc= 76.58 fwd= 26.269 tot= 53.211     0s 
+    better_lr2x              r4 acc= 77.36 fwd= 30.715 tot= 62.349     0s 
+    better_lr2x              r8 acc= 76.50 fwd= 26.268 tot= 53.210     0s 
+    better_shifted           r4 acc= 77.32 fwd= 30.716 tot= 62.351     0s 
+    better_shifted           r8 acc= 76.64 fwd= 26.269 tot= 53.211     0s 
+[    133s] stream imagenet_r (5120 images)
+    better_filtered          r4 acc= 65.39 fwd= 30.715 tot= 62.349     0s 
+    better_filtered          r8 acc= 64.63 fwd= 26.268 tot= 53.210     0s 
+    better_filtered_shifted  r4 acc= 65.64 fwd= 30.716 tot= 62.351     0s 
+    better_filtered_shifted  r8 acc= 64.96 fwd= 26.269 tot= 53.211     0s 
+    better_lr2x              r4 acc= 64.71 fwd= 30.715 tot= 62.349     0s 
+    better_lr2x              r8 acc= 64.28 fwd= 26.268 tot= 53.210     0s 
+    better_shifted           r4 acc= 63.77 fwd= 30.716 tot= 62.351     0s 
+    better_shifted           r8 acc= 63.22 fwd= 26.269 tot= 53.211     0s 
+[done] 133s -> redteam/after_hardening/scores_dev_better_train.json
