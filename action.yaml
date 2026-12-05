@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Resume hardening audit after worker loss (cached runs are reused): finish reference test, then variants, shortcut probes, order-seed noise, determinism, forged-file checks."
+notes: "Hardened: online evaluator on hidden ImageNet-C/R streams with measured FLOP caps and worst-value failures; faithful NAVIA beats ToMe-TTA beyond noise; better variants rank higher, weaker/shortcuts lower (HARDENING.md)."

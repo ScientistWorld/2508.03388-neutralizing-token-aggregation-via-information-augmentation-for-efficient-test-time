@@ -1,5 +1,7 @@
 # Progress
 
+> Iteration 11 (hardening) replaced the artifact-rescoring gym below with an online evaluator on hidden ImageNet-C/R streams under measured compute caps. Current state and numbers: `HARDENING.md`, `briefing/evaluation.md`. The notes below describe earlier iterations.
+
 ## What Works
 
 Implemented a NAVIA reproduction runner for torchvision ViT-B/16 with ToMe-style token merging, online entropy/statistics adaptation, LayerNorm tuning, CLS embedding augmentation, and shallow CLS bias augmentation. Baseline scripts run non-adaptive and token aggregation variants through the same artifact interface. The reusable evaluator reads saved prediction artifacts and does not import the method implementation.

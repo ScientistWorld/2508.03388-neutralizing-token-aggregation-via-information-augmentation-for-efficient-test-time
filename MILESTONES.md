@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-12-05] - core_claim_plus (iteration 11, hardening)
+- Rebuilt the gym: the evaluator runs submissions online on hidden ImageNet-C (15 corruptions, severity 5) and ImageNet-R streams under measured FLOP caps (ToMe r=4 / r=8 cost); failures and missing slots get worst values.
+- Restored the paper's settings (timm ViT-B/16 augreg2, FOA-BP Eq. 7 on per-layer [CLS] features, SGD momentum 0.9, batch 64, paper's hyper-parameter selection) and the paper's ToMe-TTA baseline.
+- Hidden test: NAVIA 66.67 / 65.35 (IN-C r4/r8), 65.27 / 65.04 (IN-R) vs ToMe-TTA 64.09 / 62.14 / 64.24 / 63.87; order-seed std <= 0.21. Component ablation: shallow biases carry the gain (embedding-only < both ~ shallow-only). Details in HARDENING.md.
+
 ### [2026-06-13 04:55] - core_claim_plus
 - Completed final verifier pass for structure, scoring, train/test wiring, URL portability, and method-agnostic documentation.
 - Tightened scoring documentation and local-reference notes; removed generated job logs from git tracking.
